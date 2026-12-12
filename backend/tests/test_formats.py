@@ -107,6 +107,18 @@ def test_index_like_format_ids_are_not_shown_as_names():
     assert _label_for_video({"format_id": "1-0", "height": 480}) == "480p"
 
 
+def test_direct_file_without_codec_information_is_a_video():
+    # yt-dlp reports a plain .mp4 link with no vcodec/acodec keys at all
+    from formats import build_video_options, stream_kind
+    fmt = {"format_id": "0", "url": "https://example.com/clip.mp4", "ext": "mp4"}
+    assert stream_kind(fmt) == "video"
+    assert stream_kind({**fmt, "vcodec": None, "acodec": None}) == "video"
+    assert stream_kind({"format_id": "1", "url": "https://example.com/a.mp3", "ext": "mp3"}) == "audio"
+    assert stream_kind({**fmt, "vcodec": "none", "acodec": "none"}) is None
+    opts = build_video_options({"formats": [fmt], "duration": None})
+    assert len(opts) == 1 and opts[0]["label"] == "Original" and opts[0]["ext"] == "mp4" and opts[0]["has_audio"]
+
+
 def test_playlist_entries():
     raw = yt_dlp._playlist("https://www.youtube.com/playlist?list=PLx")
     info = build_info(raw, "https://www.youtube.com/playlist?list=PLx")

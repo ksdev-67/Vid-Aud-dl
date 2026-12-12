@@ -105,8 +105,10 @@ def stream_kind(fmt: dict) -> str | None:
     if "storyboard" in str(fmt.get("format_note") or "").lower():
         return None
     v, a = fmt.get("vcodec"), fmt.get("acodec")
-    v_none = str(v).lower() == "none"
-    a_none = str(a).lower() == "none"
+    # Only an explicit "none" means "has no video / no audio". A missing value means "unknown"
+    # (direct links to .mp4 files carry no codec information at all).
+    v_none = v is not None and str(v).lower() == "none"
+    a_none = a is not None and str(a).lower() == "none"
     if v_none and a_none:
         return None
     if v_none:
