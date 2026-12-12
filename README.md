@@ -130,7 +130,7 @@ Open http://127.0.0.1:5000, go to **Settings → Server** and enter `http://127.
 ## Tests
 
 ```bash
-cd backend && pip install pytest && python3 -m pytest -q    # 88 tests, no network or yt-dlp needed
+cd backend && pip install pytest && python3 -m pytest -q    # 89 tests, no network or yt-dlp needed
 ```
 
 ## Design notes

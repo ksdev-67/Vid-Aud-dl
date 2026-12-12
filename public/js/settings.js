@@ -174,8 +174,8 @@ function serverDesktop() {
       <div class="s-block">
         <p class="s-help">VidAud runs its own downloader on this PC. Links and files go straight between this PC and the site you download from.</p>
         <label class="s-label">Saved files go to</label>
-        <div class="tpl-row">
-          <code class="dep-cmd" data-save-dir>…</code>
+        <div class="tpl-row save-dir-row">
+          <code class="save-dir" data-save-dir>…</code>
           <button type="button" class="btn btn-primary btn-sm" data-act="open-save-folder">${icon("folder", { size: 16 })}Open folder</button>
         </div>
         <div class="s-result" data-server-result aria-live="polite"></div>

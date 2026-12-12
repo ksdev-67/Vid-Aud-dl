@@ -1,7 +1,7 @@
 // VidAud service worker: keeps the app shell available offline.
 // It only handles this site's own files. Calls to the download server are on
 // another origin and are never intercepted or cached.
-const CACHE = "vidaud-shell-v3";
+const CACHE = "vidaud-shell-v4";
 const SHELL = [
   "./",
   "index.html",

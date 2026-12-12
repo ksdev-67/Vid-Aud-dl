@@ -443,7 +443,15 @@ kbd {
   border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
 }
 .s-actions-inline { margin-top: 12px; }
+.save-dir-row { flex-wrap: wrap; }
+.save-dir {
+  flex: 1 1 260px; min-width: 0; padding: 9px 12px; border-radius: 9px; background: var(--bg-soft); border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--text-2);
+  overflow-wrap: anywhere; word-break: break-all;
+}
+.save-dir-row .btn { flex: 0 0 auto; }
 @media (max-width: 640px) {
+  .save-dir { flex: 0 0 auto; }
   .dep { padding: 12px; gap: 12px; }
   .dep-cmd { grid-template-columns: minmax(0, 1fr) auto; }
   .dep-cmd > span { grid-column: 1 / -1; }
