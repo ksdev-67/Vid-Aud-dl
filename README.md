@@ -103,7 +103,7 @@ The Windows app carries its own downloader, so nothing has to be hosted. It is t
 3. Tauri builds the installer (`VidAud_<version>_x64-setup.exe`).
 4. The installer is installed silently, and the installed copy is tested again, including starting the real app and making sure the downloader stops when the app closes.
 
-To get an installer: **Actions → Windows app → Run workflow**, then open the finished run and download *VidAud-windows-installer*. To publish one for the website's **Get the app** page, push a tag:
+To get an installer: **Actions → Windows app → Run workflow**, then open the finished run and download *VidAud-windows-installer*. To publish one for the website's **Get the app** page, run the same workflow with **Publish as a release** ticked (it creates the release and attaches the installer), or push a tag:
 
 ```bash
 git tag v1.1.0
