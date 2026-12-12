@@ -1,4 +1,4 @@
-# Builds the downloader that ships inside the Windows app: build/server/
+# Builds the downloader that ships inside the Windows app: src-tauri/server/
 #
 #   server/python/   a private copy of Python with yt-dlp and the server's packages
 #   server/app/      the VidAud server (backend/*.py)
@@ -6,7 +6,7 @@
 #
 # Run on Windows (GitHub Actions does this). Needs internet access.
 param(
-  [string]$Out = "build/server",
+  [string]$Out = "src-tauri/server",
   [string]$PythonVersion = "3.12.10"
 )
 $ErrorActionPreference = "Stop"

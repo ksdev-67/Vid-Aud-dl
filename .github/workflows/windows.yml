@@ -34,7 +34,7 @@ jobs:
 
       - name: Check the bundled downloader (real yt-dlp and FFmpeg)
         shell: pwsh
-        run: python ./scripts/smoke_test.py build/server
+        run: python ./scripts/smoke_test.py src-tauri/server
 
       - name: Install the app tooling
         run: npm install
@@ -76,12 +76,12 @@ jobs:
       - name: Check the installed downloader
         shell: pwsh
         run: |
-          $py = Get-ChildItem $env:LOCALAPPDATA -Recurse -Filter python.exe -ErrorAction SilentlyContinue |
-                Where-Object { $_.FullName -like "*VidAud*server*python*" } | Select-Object -First 1
-          if (-not $py) { throw "the installed app has no bundled Python" }
-          $server = $py.Directory.Parent.FullName
+          $app = Get-ChildItem $env:LOCALAPPDATA -Directory | Where-Object { $_.Name -like "VidAud*" } | Select-Object -First 1
+          $server = Join-Path $app.FullName "server"
           Write-Host "Installed downloader folder: $server"
-          Get-ChildItem $server | ForEach-Object { Write-Host "  $($_.Name)" }
+          Get-ChildItem $app.FullName | ForEach-Object { Write-Host "  $($_.Name)" }
+          Get-ChildItem $server | ForEach-Object { Write-Host "    server/$($_.Name)" }
+          if (-not (Test-Path (Join-Path $server "python/python.exe"))) { throw "the installed app has no bundled Python" }
           python ./scripts/smoke_test.py $server
 
       # Starts the real app window. Windows runners can show it, but if a runner cannot, this step only warns.
