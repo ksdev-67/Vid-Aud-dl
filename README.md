@@ -1,0 +1,145 @@
+# VidAud
+
+Download videos and audio from YouTube, Instagram and over a thousand other sites. VidAud shows the title, thumbnail and the **video size and audio size** of every quality before anything downloads.
+
+By KS. Developer and owner: Kaviru Sadil.
+
+```
+public/    the website / PWA (static files, no build step) -> Firebase Hosting
+backend/   the download server (Python, yt-dlp, ffmpeg)    -> any Docker host
+dev/       a demo server with fake data, for trying the UI without yt-dlp
+```
+
+The website is one set of files that runs as a website, an installable phone/PC app (PWA), and can be wrapped as an Android APK or desktop app. Firebase **anonymous sign-in** gives every visitor a private account without a password, and **Firestore** keeps their history and settings.
+
+## Why the backend isn't on Cloudflare Workers
+
+yt-dlp needs a real operating system: ffmpeg to merge video and audio and make MP3s, a JavaScript runtime (Deno) for YouTube's challenges, and a process that can run for minutes. Cloudflare Workers on the free plan allow 10 ms of CPU per request, 128 MB of memory and no system programs, so yt-dlp cannot run there. The backend is therefore a small Python web server in a Docker image, which any free container host can run. Cloudflare can still sit in front of it as a proxy or custom domain.
+
+## Setup in four steps
+
+### 1. Put the backend online
+
+The `backend/` folder is a ready Docker app (Starlette + yt-dlp + ffmpeg + Deno). Any host that runs a Docker image works. Render's own docs say a free service needs no payment method, but some accounts are asked for a card anyway. If yours is, use "Server inside the PC" below instead. The Render steps:
+
+1. Put the contents of `backend/` in a GitHub repository (so `Dockerfile` is at the top), or put the whole project in one and set **Root Directory** to `backend` on Render.
+2. On render.com choose **New → Web Service**, connect the repository, set **Language** to **Docker** and **Instance Type** to **Free**.
+3. Under **Environment Variables** add `SECRET_KEY` (any long random text) and `MAX_CONCURRENT_JOBS` = `1` (the free plan has only 512 MB of memory). Set **Health Check Path** to `/api/health`.
+4. Create the service. When the build finishes, open `https://<service-name>.onrender.com/api/health`; you should see `"ok": true`.
+
+The free plan sleeps after about 15 minutes without traffic and takes about a minute to wake, and it is slow (0.1 CPU). Hugging Face Spaces now asks for a PRO subscription for Docker Spaces, so it is no longer a free option. Free tiers and their limits change, so check the current terms. Also check your host's rules about video downloaders before you deploy.
+
+Environment variables are listed in `backend/README.md`. The defaults suit this project (Firebase project `ks-anymouse`, allowed site `vidaud.web.app`).
+
+**Expect YouTube to block some cloud servers.** YouTube often refuses traffic from data-centre IP addresses. If fetching a video says "Sign in to confirm you're not a bot", give the server a `cookies.txt` from a throw-away Google account (`YTDLP_COOKIES`) or route it through a proxy (`YTDLP_PROXY`). See `backend/README.md`. Instagram usually needs cookies from a signed-in account for anything private.
+
+### 2. Tell the website where the server is
+
+Either edit `DEFAULT_API_BASE` in `public/js/config.js` to your server address, or leave it and type the address in the app under **Settings → Server** (the **Test** button checks it and reports ffmpeg, the JavaScript runtime and cookies).
+
+### 3. Set up Firebase (project `ks-anymouse`)
+
+In the [Firebase console](https://console.firebase.google.com/):
+
+1. **Build → Authentication → Sign-in method → Anonymous → Enable.**
+2. **Build → Firestore Database → Create database** (any region).
+3. Add your site to **Authentication → Settings → Authorized domains** if you use a custom domain (`vidaud.web.app` is added for you).
+
+Until Anonymous sign-in is enabled, the server (which requires sign-in by default) rejects requests, and the app shows a message saying what to switch on. If Firestore is missing, history is kept in the browser instead, and **Settings → Account** says why. For a quick test you can run the server with `REQUIRE_AUTH=0`.
+
+### 4. Deploy the website
+
+```bash
+npm install -g firebase-tools
+firebase login
+firebase hosting:sites:create vidaud      # only if the "vidaud" site doesn't exist yet
+firebase deploy --only hosting:vidaud
+```
+
+**Firestore rules.** `firestore.rules` lets each person read and write only their own data. If `ks-anymouse` has no other rules, publish it as it is (`firebase deploy --only firestore:rules`). If the project already has rules, **do not deploy this file, because it replaces them**. Paste the two `match /users/...` blocks from it into your existing rules, inside `match /databases/{database}/documents { ... }`, and leave out the final `match /{document=**}` block.
+
+## Phone and PC apps
+
+- **Install from the browser.** Once the site is on HTTPS, VidAud shows an install bar (and **Settings → About → Install**). On iPhone and iPad it explains Share → Add to Home Screen instead, because Safari has no install prompt. The install bar needs `mainimg.png` in place (see below), because browsers refuse to offer installation without a valid app icon.
+- **Windows app.** A real installer that carries its own downloader (see *Windows app* below). Needs no server.
+- **Android APK.** Not built yet (see *Android* below).
+
+## Your images
+
+Both are in `public/`:
+
+| File | Used for |
+| --- | --- |
+| `mainimg.png` (and `icon-192.png`) | The VidAud icon: browser tab, installed app icon, Settings → About. The Windows installer and app icons in `src-tauri/icons/` are made from the same artwork. |
+| `ks.png` | The "By KS" mark in the side menu and About page. |
+
+The interface itself shows the **Vid**Aud text wordmark, as designed.
+
+## What's new in 1.1
+
+- **Any site** (`#/generic`). Paste any page that has a video tag, or a link ending in `.mp4` or `.m3u8`. The result is a table of Ext, Type, Resolution, Codec and Size. Pages with several videos list them all, with **Download All**; an entry with nothing playable says so and is skipped. Reach it from the side menu on a PC, or from the *Popular sites | Any site* switch on **Others** on a phone. Most pages do not state a file size, so those rows say **Unknown** instead of guessing.
+- **Drop a URL file** on YouTube, Instagram and Others. Drop (or pick) one `.txt`, `.csv`, `.xml` or `.md` file, or drag links onto the page, and every URL in it is loaded as a batch (up to 100 links, 1 MB).
+- **Schedule** a download from the single-video screen. Pick a quick time or an exact one, up to 14 days ahead. Scheduled items wait under **Queue → Scheduled** with *Start now* and *Remove*.
+  - **A scheduled download only starts while VidAud is open** (a browser tab, the installed app or the PC app). If VidAud was closed at that time, the item shows as *Missed* and waits for you. The page asks before you close it while something is scheduled.
+- **Download button feedback.** The button shows *pending*, then *added* or *failed* according to what the server actually answered, ignores double clicks, and the Queue badge counts with a small roll animation.
+- **Required components** in **Settings → Server**: yt-dlp and FFmpeg are checked on the server you connected to, with a copy button for the install command (`winget install Gyan.FFmpeg` on Windows).
+
+## Windows app (no server)
+
+The Windows app carries its own downloader, so nothing has to be hosted. It is the same web app, shown in a window, with a small server (Python, yt-dlp, FFmpeg and Deno) installed next to it.
+
+- It listens on `127.0.0.1` only, on a random port, and the window sends a private key (new on every launch) with each request. A web page in a browser cannot use it.
+- Finished files are saved straight into `Downloads\VidAud`. The Queue shows **Show in folder**.
+- History and settings stay on the PC. There is no sign-in and no Firebase in the app.
+- yt-dlp updates itself in the background when the PC is online (checked every 12 hours, used on the next start), because sites change often.
+- The server writes `downloader.log` into the app's data folder (`%LOCALAPPDATA%\app.ksdev.vidaud\downloader`); open it if downloads fail.
+
+### Building it on GitHub
+
+`.github/workflows/windows.yml` does everything on a Windows machine:
+
+1. `scripts/build-server-bundle.ps1` downloads a private Python, installs the server packages, FFmpeg and Deno into `build/server`.
+2. `scripts/smoke_test.py` starts that downloader and really uses it: reads a video link, downloads it, converts it to MP3, and checks that requests without the key are refused.
+3. Tauri builds the installer (`VidAud_<version>_x64-setup.exe`).
+4. The installer is installed silently, and the installed copy is tested again, including starting the real app and making sure the downloader stops when the app closes.
+
+To get an installer: **Actions → Windows app → Run workflow**, then open the finished run and download *VidAud-windows-installer*. To publish one for the website's **Get the app** page, push a tag:
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The website button finds the newest release by itself (the repository must be public for that). The installer is not code-signed yet, so Windows shows "Windows protected your PC": choose **More info**, then **Run anyway**.
+
+`.github/workflows/website.yml` publishes `public/` to Firebase Hosting. Add the repository secret `FIREBASE_SERVICE_ACCOUNT` once, then run it from the Actions tab.
+
+### Android
+
+Not built yet. It is planned the same way (the downloader runs on the phone), with one risk: YouTube needs a JavaScript runtime that is hard to get on Android, so YouTube may be unreliable there while other sites work. The Android library that would be used is GPL-3.0, so that app's source has to be public.
+
+## Try it without yt-dlp
+
+```bash
+python3 dev/run_demo_backend.py            # the real API, with fake video data, on :7860
+python3 -m http.server 5000 -d public      # the website on :5000
+```
+
+Open http://127.0.0.1:5000, go to **Settings → Server** and enter `http://127.0.0.1:7860`.
+
+## Tests
+
+```bash
+cd backend && pip install pytest && python3 -m pytest -q    # 88 tests, no network or yt-dlp needed
+```
+
+## Design notes
+
+- **White means video, blue means audio.** The same two colours run through the size bars, the progress bars and the totals, so a glance tells you what a download is made of.
+- **Quality list, not a card grid.** Each quality is one ruled row with its video size, audio size and total, scaled against the largest option.
+- **Buttons never turn blue.** Primary buttons are white (ink in the light theme), focus rings are neutral, tap highlight and text selection are neutralised, and presses are a small scale-down.
+- Sizes shown with `~` are estimates the site did not state exactly.
+
+## Responsible use
+
+Only download content you own or have permission to save. VidAud is an independent tool and is not affiliated with YouTube, Instagram or any other site.

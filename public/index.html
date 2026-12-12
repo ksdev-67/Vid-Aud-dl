@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VidAud</title>
+  <meta name="description" content="VidAud downloads videos and audio from YouTube, Instagram and over a thousand other sites. See the title, thumbnail and file sizes before you download.">
+  <meta name="theme-color" content="#080b14">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="VidAud">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VidAud">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="mainimg.png">
+  <link rel="apple-touch-icon" href="mainimg.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+
+  <script>
+    // Apply the saved theme before the first paint so there is no flash.
+    try {
+      var s = JSON.parse(localStorage.getItem("vidaud:settings") || "{}");
+      var t = s.theme || "dark";
+      if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+      if (s.railCollapsed) document.documentElement.dataset.rail = "collapsed";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="rail" aria-label="Main navigation">
+      <div class="rail-head">
+        <a class="brand" href="#/youtube" aria-label="VidAud home">
+          <span class="wordmark wordmark-full" role="img" aria-label="VidAud"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></span>
+          <span class="wordmark wordmark-short" aria-hidden="true"><span class="wm-vid">V</span><span class="wm-aud">A</span></span>
+        </a>
+        <button type="button" class="icon-btn rail-toggle" id="rail-toggle" aria-label="Collapse sidebar" data-icon="sidebar"></button>
+      </div>
+
+      <nav class="nav-group" aria-label="Download">
+        <p class="nav-group-title">Download</p>
+        <a class="nav-link" href="#/youtube" data-route="youtube"><span class="nav-ic" data-icon="youtube"></span><span class="nav-label">YouTube</span></a>
+        <a class="nav-link" href="#/instagram" data-route="instagram"><span class="nav-ic" data-icon="instagram"></span><span class="nav-label">Instagram</span></a>
+        <a class="nav-link" href="#/other" data-route="other"><span class="nav-ic" data-icon="globe"></span><span class="nav-label">Others</span></a>
+        <a class="nav-link" href="#/generic" data-route="generic"><span class="nav-ic" data-icon="scan"></span><span class="nav-label">Any site</span></a>
+      </nav>
+      <nav class="nav-group" aria-label="Library">
+        <p class="nav-group-title">Library</p>
+        <a class="nav-link" href="#/queue" data-route="queue"><span class="nav-ic" data-icon="queue"></span><span class="nav-label">Queue</span><span class="nav-badge" data-queue-badge hidden>0</span></a>
+        <a class="nav-link" href="#/history" data-route="history"><span class="nav-ic" data-icon="history"></span><span class="nav-label">History</span></a>
+      </nav>
+
+      <div class="rail-foot">
+        <a class="nav-link" href="#/get" data-route="get" data-web-only><span class="nav-ic" data-icon="download"></span><span class="nav-label">Get the app</span></a>
+        <a class="nav-link" href="#/settings" data-route="settings"><span class="nav-ic" data-icon="settings"></span><span class="nav-label">Settings</span></a>
+        <a class="byks" href="#/settings/about" title="About VidAud">
+          <img class="byks-mark" src="ks.png" alt="KS" data-text-fallback="KS" data-text-fallback-class="byks-mark" width="32" height="32">
+          <span class="byks-text"><b>By KS</b><span>Kaviru Sadil</span></span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="#/youtube" aria-label="VidAud home">
+          <span class="wordmark" role="img" aria-label="VidAud"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></span>
+          <span class="topbar-by">by KS</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="icon-btn" href="#/settings" data-route="settings" aria-label="Settings"><span data-icon="settings"></span></a>
+        </div>
+      </header>
+
+      <div class="install-bar" id="install-bar" hidden></div>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+
+    <nav class="tabbar" id="tabbar" aria-label="Main navigation">
+      <span class="tabbar-ind" aria-hidden="true"></span>
+      <a class="tab-link" href="#/youtube" data-route="youtube"><span class="nav-ic" data-icon="youtube"></span><span>YouTube</span></a>
+      <a class="tab-link" href="#/instagram" data-route="instagram"><span class="nav-ic" data-icon="instagram"></span><span>Instagram</span></a>
+      <a class="tab-link" href="#/other" data-route="other"><span class="nav-ic" data-icon="globe"></span><span>Others</span></a>
+      <a class="tab-link" href="#/queue" data-route="queue"><span class="nav-ic" data-icon="queue"></span><span>Queue</span><span class="nav-badge" data-queue-badge hidden>0</span></a>
+      <a class="tab-link" href="#/history" data-route="history"><span class="nav-ic" data-icon="history"></span><span>History</span></a>
+    </nav>
+  </div>
+
+  <div id="toasts" class="toasts" role="region" aria-label="Notifications"></div>
+  <div id="overlay-root"></div>
+
+  <noscript><p style="padding:24px;font-family:sans-serif">VidAud needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+starlette>=0.40
+uvicorn[standard]>=0.30
+# The [default] extra pulls in yt-dlp-ejs, which YouTube needs together with deno.
+yt-dlp[default]
+google-auth>=2.30
+requests>=2.31

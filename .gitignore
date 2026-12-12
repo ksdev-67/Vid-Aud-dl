@@ -1,0 +1,9 @@
+node_modules/
+build/
+src-tauri/target/
+src-tauri/gen/
+__pycache__/
+.pytest_cache/
+.demo-data/
+*.pyc
+.DS_Store

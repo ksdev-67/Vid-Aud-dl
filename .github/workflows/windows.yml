@@ -1,0 +1,115 @@
+name: Windows app
+
+# Builds the VidAud Windows installer.
+#   - Run it by hand (Actions tab -> Windows app -> Run workflow) to get the installer as a download.
+#   - Push a tag like v1.2.0 to publish it as a GitHub Release that the website's "Get the app" page links to.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Bundle the downloader (Python, yt-dlp, FFmpeg, Deno)
+        shell: pwsh
+        run: ./scripts/build-server-bundle.ps1
+
+      - name: Check the bundled downloader (real yt-dlp and FFmpeg)
+        shell: pwsh
+        run: python ./scripts/smoke_test.py build/server
+
+      - name: Install the app tooling
+        run: npm install
+
+      - name: Build the installer and publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "VidAud ${{ github.ref_name }}"
+          releaseBody: "Windows installer. Download the file ending in -setup.exe and run it. Windows may warn that the app is unsigned: choose More info, then Run anyway."
+          releaseDraft: false
+          prerelease: false
+
+      - name: Build the installer
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Keep the installer as a download of this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: VidAud-windows-installer
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+
+      # Install it the way a user would and make sure the installed copy really works.
+      - name: Install the installer silently
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Write-Host "Installing $($exe.Name) ($([math]::Round($exe.Length / 1MB, 1)) MB)"
+          Start-Process -FilePath $exe.FullName -ArgumentList "/S" -Wait
+          Get-ChildItem $env:LOCALAPPDATA -Directory | Where-Object { $_.Name -like "VidAud*" } | ForEach-Object { Write-Host "Installed at $($_.FullName)" }
+
+      - name: Check the installed downloader
+        shell: pwsh
+        run: |
+          $py = Get-ChildItem $env:LOCALAPPDATA -Recurse -Filter python.exe -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -like "*VidAud*server*python*" } | Select-Object -First 1
+          if (-not $py) { throw "the installed app has no bundled Python" }
+          $server = $py.Directory.Parent.FullName
+          Write-Host "Installed downloader folder: $server"
+          Get-ChildItem $server | ForEach-Object { Write-Host "  $($_.Name)" }
+          python ./scripts/smoke_test.py $server
+
+      # Starts the real app window. Windows runners can show it, but if a runner cannot, this step only warns.
+      - name: Start the installed app
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $app = Get-ChildItem $env:LOCALAPPDATA -Recurse -Filter vidaud.exe -ErrorAction SilentlyContinue |
+                 Where-Object { $_.FullName -like "*VidAud*" } | Select-Object -First 1
+          if (-not $app) { throw "vidaud.exe not found" }
+          $env:VIDAUD_PORT = "17861"; $env:VIDAUD_TOKEN = "ci-key"
+          $p = Start-Process -FilePath $app.FullName -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 2
+            try {
+              $h = Invoke-RestMethod -Uri "http://127.0.0.1:17861/api/health" -TimeoutSec 3
+              if ($h.ok) { $ok = $true; Write-Host "App started its own downloader: yt-dlp $($h.yt_dlp), save folder $($h.save_dir)"; break }
+            } catch { }
+          }
+          $alive = -not $p.HasExited
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          $left = $false
+          try { Invoke-RestMethod -Uri "http://127.0.0.1:17861/api/health" -TimeoutSec 2 | Out-Null; $left = $true } catch { }
+          Write-Host "window process alive: $alive; downloader left running after the app closed: $left"
+          if (-not $ok) {
+            Get-ChildItem $env:LOCALAPPDATA -Recurse -Filter downloader.log -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "--- $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
+            throw "the installed app did not start its downloader"
+          }
+          if ($left) { throw "the downloader kept running after the app closed" }

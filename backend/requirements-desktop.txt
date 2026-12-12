@@ -1,0 +1,8 @@
+# What the Windows app installs into its own Python. No Docker, no uvloop or httptools:
+# the plain pure-Python versions are plenty for one person on one PC.
+starlette>=0.40
+uvicorn>=0.30
+# [default] pulls yt-dlp-ejs, which YouTube needs together with deno.
+yt-dlp[default]
+google-auth>=2.30
+requests>=2.31

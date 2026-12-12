@@ -1,0 +1,19 @@
+name: Website
+
+# Publishes public/ to Firebase Hosting (site "vidaud" in project ks-anymouse).
+# One-time setup: create a Firebase service account key and save it as the repository
+# secret FIREBASE_SERVICE_ACCOUNT (Settings -> Secrets and variables -> Actions).
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ks-anymouse
+          channelId: live

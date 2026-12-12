@@ -1,0 +1,43 @@
+{
+  "name": "VidAud",
+  "short_name": "VidAud",
+  "description": "Video and audio downloader for YouTube, Instagram and more. By KS.",
+  "start_url": "./#/youtube",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "icons": [
+    {
+      "src": "mainimg.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "YouTube",
+      "url": "./#/youtube"
+    },
+    {
+      "name": "Instagram",
+      "url": "./#/instagram"
+    },
+    {
+      "name": "Queue",
+      "url": "./#/queue"
+    },
+    {
+      "name": "History",
+      "url": "./#/history"
+    }
+  ]
+}
