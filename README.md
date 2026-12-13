@@ -43,7 +43,7 @@ In the [Firebase console](https://console.firebase.google.com/):
 
 1. **Build → Authentication → Sign-in method → Anonymous → Enable.**
 2. **Build → Firestore Database → Create database** (any region).
-3. Add your site to **Authentication → Settings → Authorized domains** if you use a custom domain (`vidaud.web.app` is added for you).
+3. Add your site to **Authentication → Settings → Authorized domains** if you use another address (`vidaud.web.app` is added for you). For the Cloudflare Pages site, add `vidaud.pages.dev`.
 
 Until Anonymous sign-in is enabled, the server (which requires sign-in by default) rejects requests, and the app shows a message saying what to switch on. If Firestore is missing, history is kept in the browser instead, and **Settings → Account** says why. For a quick test you can run the server with `REQUIRE_AUTH=0`.
 
@@ -55,6 +55,18 @@ firebase login
 firebase hosting:sites:create vidaud      # only if the "vidaud" site doesn't exist yet
 firebase deploy --only hosting:vidaud
 ```
+
+**Or put it on Cloudflare Pages** (free, no command line, redeploys on every push). In the Cloudflare dashboard open **Workers & Pages → Create → Pages → Connect to Git**, pick this repository, and use:
+
+| Setting | Value |
+|---|---|
+| Project name | `vidaud` (gives `vidaud.pages.dev`) |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | *(leave empty)* |
+| Build output directory | `public` |
+
+Then add `vidaud.pages.dev` to Firebase **Authorized domains** (step 3). The site is plain files, so there is nothing to build.
 
 **Firestore rules.** `firestore.rules` lets each person read and write only their own data. If `ks-anymouse` has no other rules, publish it as it is (`firebase deploy --only firestore:rules`). If the project already has rules, **do not deploy this file, because it replaces them**. Paste the two `match /users/...` blocks from it into your existing rules, inside `match /databases/{database}/documents { ... }`, and leave out the final `match /{document=**}` block.
 
