@@ -32,6 +32,9 @@ function friendlyAuthError(err) {
   if (code.includes("operation-not-allowed") || code.includes("admin-restricted")) {
     return "Anonymous sign-in is switched off for this Firebase project. In the Firebase console open Authentication, then Sign-in method, and enable Anonymous.";
   }
+  if (code.includes("unauthorized-domain")) {
+    return "Cloud sync is off for this web address. To turn it on, add it in the Firebase console under Authentication, Settings, Authorized domains. Your history is saved on this device.";
+  }
   if (code.includes("network") || code === "timeout") return "Could not reach Firebase. Your history is saved on this device for now.";
   return "Cloud sync is unavailable right now. Your history is saved on this device.";
 }
