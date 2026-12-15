@@ -47,7 +47,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: android-actions/setup-android@v3
+      - name: Prepare the Android SDK that comes with the runner
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          {
+            echo "sdk: $sdk"
+            ls "$sdk" "$sdk/platforms" "$sdk/build-tools" "$sdk/cmdline-tools" || true
+            sm="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            [ -x "$sm" ] || sm="$(ls "$sdk"/cmdline-tools/*/bin/sdkmanager | head -1)"
+            yes | "$sm" --licenses > /dev/null || true
+            "$sm" "platforms;android-34" "build-tools;34.0.0" || true
+          } 2>&1 | tee -a build.log
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -60,7 +72,7 @@ jobs:
         run: |
           set -o pipefail
           gradle -p android assembleRelease assembleDebug \
-            -PvidaudVersion="$APP_VERSION" -PvidaudCode="$APP_CODE" --stacktrace --console=plain 2>&1 | tee build.log
+            -PvidaudVersion="$APP_VERSION" -PvidaudCode="$APP_CODE" --stacktrace --console=plain 2>&1 | tee -a build.log
 
       - name: Collect the APKs
         run: |
