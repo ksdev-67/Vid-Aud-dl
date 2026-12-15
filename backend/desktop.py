@@ -53,3 +53,26 @@ def reveal(path: Path) -> None:
         subprocess.Popen(["open", "-R", str(path)] if path.is_file() else ["open", str(path)])
     else:
         subprocess.Popen(["xdg-open", str(path.parent if path.is_file() else path)])
+
+
+# Only things a media player or viewer handles are opened directly. Anything else
+# (a program, a script, a shortcut...) is shown in the folder instead of being run.
+MEDIA_EXTS = {
+    ".mp4", ".m4v", ".mkv", ".webm", ".mov", ".avi", ".flv", ".3gp", ".ts", ".mpg", ".mpeg", ".ogv",
+    ".mp3", ".m4a", ".aac", ".opus", ".ogg", ".oga", ".flac", ".wav", ".wma", ".weba",
+    ".jpg", ".jpeg", ".png", ".webp", ".gif",
+}
+
+
+def open_path(path: Path) -> bool:
+    """Open a saved media file in the default player. Returns False when it was only revealed."""
+    if path.suffix.lower() not in MEDIA_EXTS or not path.is_file():
+        reveal(path)
+        return False
+    if sys.platform == "win32":
+        os.startfile(str(path))  # type: ignore[attr-defined]
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", str(path)])
+    else:
+        subprocess.Popen(["xdg-open", str(path)])
+    return True

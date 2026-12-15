@@ -6,6 +6,7 @@ import requests
 import conftest  # noqa: F401
 
 import config
+import desktop
 from desktop import unique_path
 
 YT = "https://www.youtube.com/watch?v=abcdefghijk"
@@ -95,8 +96,37 @@ def test_show_in_folder(server, monkeypatch, tmp_path):
     assert requests.post(server["base"] + "/api/open-folder", json={"job_id": "nope"}, headers=h, timeout=10).status_code == 404
 
 
+def test_view_opens_the_file_itself(server, monkeypatch, tmp_path):
+    desktop_on(monkeypatch, tmp_path)
+    h = {"X-VidAud-Token": TOKEN}
+    opened = []
+    monkeypatch.setattr(server["app"], "open_path", lambda p: opened.append(p) or True)
+    job = start_job(server, h).json()
+    done = wait_done(server, job["id"], h)
+
+    r = requests.post(server["base"] + "/api/open-file", json={"job_id": job["id"]}, headers=h, timeout=10)
+    assert r.status_code == 200 and r.json() == {"ok": True, "opened": True}
+    assert opened[-1].name == done["filename"]
+    assert requests.post(server["base"] + "/api/open-file", json={"job_id": job["id"]}, timeout=10).status_code == 401
+    assert requests.post(server["base"] + "/api/open-file", json={"job_id": "nope"}, headers=h, timeout=10).status_code == 404
+    assert requests.post(server["base"] + "/api/open-file", json={}, headers=h, timeout=10).status_code == 404
+
+
+def test_open_path_only_plays_media(monkeypatch, tmp_path):
+    started, revealed = [], []
+    monkeypatch.setattr(desktop.subprocess, "Popen", lambda cmd, *a, **k: started.append(cmd))
+    monkeypatch.setattr(desktop, "reveal", lambda p: revealed.append(p))
+    video, program = tmp_path / "clip.MP4", tmp_path / "setup.exe"
+    video.write_bytes(b"1"); program.write_bytes(b"1")
+    assert desktop.open_path(video) is True and started and str(video) in started[-1]
+    started.clear()
+    assert desktop.open_path(program) is False and not started and revealed == [program]  # never run a program
+    assert desktop.open_path(tmp_path / "missing.mp4") is False
+
+
 def test_not_available_outside_desktop_mode(server):
     assert requests.post(server["base"] + "/api/open-folder", json={}, timeout=10).status_code == 404
+    assert requests.post(server["base"] + "/api/open-file", json={"job_id": "x"}, timeout=10).status_code == 404
 
 
 def test_normal_mode_still_serves_the_file(server):

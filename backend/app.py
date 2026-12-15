@@ -25,7 +25,7 @@ from starlette.routing import Route
 
 import config
 import yt_dlp
-from desktop import reveal
+from desktop import open_path, reveal
 from errors import ApiError
 from extract import fetch_info, prepare_cookies
 from jobs import JobManager, normalize_request
@@ -201,6 +201,20 @@ async def open_folder(request: Request):
     return JSONResponse({"ok": True})
 
 
+@api
+async def open_file(request: Request):
+    """Desktop mode: open a finished download in the default video or audio player."""
+    if not config.DESKTOP:
+        raise ApiError(404, "not_found", "Not available.")
+    ident = await authenticate(request)
+    body = await read_json(request)
+    job = MANAGER.get(str(body.get("job_id") or ""), ident)
+    if not job or not job.saved_path or not Path(job.saved_path).exists():
+        raise ApiError(404, "job_not_found", "That file is no longer in the save folder.")
+    opened = await run_in_threadpool(open_path, Path(job.saved_path))
+    return JSONResponse({"ok": True, "opened": opened})
+
+
 def _fetch_thumbnail(url: str) -> tuple[bytes, str]:
     headers = {"User-Agent": "Mozilla/5.0 (compatible; VidAud/1.0)"}
     current = url
@@ -267,6 +281,7 @@ routes = [
     Route("/api/files/{job_id}", file_download),
     Route("/api/thumb", thumb),
     Route("/api/open-folder", open_folder, methods=["POST"]),
+    Route("/api/open-file", open_file, methods=["POST"]),
 ]
 
 middleware = [

@@ -1,5 +1,5 @@
 // Download queue: starts server jobs, follows their progress, hands files over.
-import { abs, cancelJob, createJob, getJob, getJobLog, revealInFolder } from "./api.js";
+import { abs, cancelJob, createJob, getJob, getJobLog, openSavedFile, revealInFolder } from "./api.js";
 import { historyStore } from "./firebase.js";
 import { icon } from "./icons.js";
 import { bus, settings } from "./state.js";
@@ -374,6 +374,7 @@ function itemTemplate(item) {
       <p class="q-error" hidden></p>
       <div class="q-actions">
         <button type="button" class="btn btn-primary btn-sm" data-q="save">${icon("download", { size: 16 })}Save file</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-q="folder" hidden>${icon("folder", { size: 16 })}Show in folder</button>
         <button type="button" class="btn btn-ghost btn-sm" data-q="retry">${icon("retry", { size: 16 })}Try again</button>
         <button type="button" class="btn btn-ghost btn-sm" data-q="cancel">Cancel</button>
         <button type="button" class="btn btn-quiet btn-sm" data-q="log">${icon("terminal", { size: 16 })}Log</button>
@@ -446,13 +447,14 @@ function updateItem(item) {
   show("save", item.state === "done" && !expired);
   const saveBtn = el.querySelector('[data-q="save"]');
   if (saveBtn) {
-    const label = item.savedPath ? "Show in folder" : "Save file";
-    const ic = item.savedPath ? "folder" : "download";
+    const label = item.savedPath ? "View" : "Save file";
+    const ic = item.savedPath ? "play" : "download";
     if (saveBtn.dataset.label !== label) {
       saveBtn.dataset.label = label;
       saveBtn.innerHTML = `${icon(ic, { size: 16 })}${label}`;
     }
   }
+  show("folder", item.state === "done" && !!item.savedPath);
   show("retry", item.state === "failed" || expired);
   show("cancel", !TERMINAL.has(item.state));
   show("log", !!item.jobId);
@@ -529,9 +531,10 @@ export function mountQueuePage(root) {
     if (!item) return;
     const act = btn.dataset.q;
     if (act === "save") {
-      if (item.savedPath) revealInFolder(item.jobId).catch((err) => toast(err?.message || "Could not open the folder.", { type: "error" }));
+      if (item.savedPath) openSavedFile(item.jobId).catch((err) => toast(err?.message || "Could not open the file.", { type: "error" }));
       else saveFile(item);
     }
+    else if (act === "folder") revealInFolder(item.jobId).catch((err) => toast(err?.message || "Could not open the folder.", { type: "error" }));
     else if (act === "retry") retryItem(item);
     else if (act === "cancel") cancelItem(item);
     else if (act === "remove") removeItem(item);

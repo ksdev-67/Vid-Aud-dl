@@ -2,7 +2,7 @@ import conftest  # noqa: F401  (sets sys.path)
 
 import yt_dlp
 from formats import (
-    build_info, platform_of, safe_template, stream_size, DEFAULT_VIDEO_TEMPLATE,
+    build_info, display_title, platform_of, safe_template, stream_size, DEFAULT_VIDEO_TEMPLATE,
 )
 
 
@@ -154,3 +154,44 @@ def test_safe_template_blocks_paths_and_unknown_fields():
     assert safe_template("100% %(title)s").startswith("100%% ")
     assert safe_template("no tokens here") == DEFAULT_VIDEO_TEMPLATE
     assert safe_template("%(title).50s [%(height)sp]").startswith("%(title).50s [%(height)sp]")
+
+
+IG = {"extractor_key": "Instagram", "webpage_url": "https://www.instagram.com/reel/abc/", "id": "C9xStub"}
+
+
+def test_instagram_title_uses_the_caption_not_video_by_user():
+    got = display_title({**IG, "title": "Video by hill.country.lk",
+                         "description": "Sunrise from the hills\n\nmore words here #lk #sunrise"})
+    assert got == "Sunrise from the hills"
+    assert display_title({**IG, "title": "C9xStub", "description": "Tea estate at dawn #travel"}) == "Tea estate at dawn"
+    page = display_title({**IG, "title": 'hill on Instagram: "Golden hour at the estate"'})
+    assert page == "Golden hour at the estate"
+
+
+def test_instagram_title_long_caption_is_cut_at_a_word():
+    caption = "A very long caption " * 12
+    shown = display_title({**IG, "title": "Video by x", "description": caption})
+    assert shown.endswith("\u2026") and len(shown) <= 101 and "  " not in shown
+    assert not display_title({**IG, "title": "Video by x", "description": caption}, for_file=True).endswith("\u2026")
+
+
+def test_instagram_title_fallbacks_and_real_titles_are_kept():
+    assert display_title({**IG, "title": "Video by hill"}) == "Video by hill"
+    assert display_title({**IG, "title": "", "uploader": "hill"}) == "Instagram post by hill"
+    assert display_title({**IG, "title": "Instagram"}) == "Instagram post"
+    assert display_title({**IG, "title": "Sunrise reel from the hills"}) == "Sunrise reel from the hills"
+    # other sites are never touched
+    assert display_title({"title": "Video by someone", "extractor_key": "Youtube", "description": "x"}) == "Video by someone"
+    assert display_title({"title": "", "extractor_key": "Generic"}) == "Untitled"
+
+
+def test_instagram_carousel_items_share_the_post_caption():
+    parent = {**IG, "description": "Weekend trip\n#friends"}
+    raw = {"_type": "playlist", "title": "Post by hill", "description": "Weekend trip\n#friends",
+           "extractor_key": "Instagram", "webpage_url": IG["webpage_url"],
+           "entries": [{"id": "1", "title": "Video 1", "extractor_key": "Instagram"},
+                       {"id": "2", "title": "Video 2", "extractor_key": "Instagram"}]}
+    out = build_info(raw, IG["webpage_url"])
+    assert out["title"] == "Weekend trip"
+    assert [e["title"] for e in out["entries"]] == ["Weekend trip (1)", "Weekend trip (2)"]
+    assert parent  # sample reused above

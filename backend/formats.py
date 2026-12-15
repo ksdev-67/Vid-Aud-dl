@@ -341,6 +341,56 @@ def pick_thumbnail(info: dict) -> str | None:
     return str(thumbs[-1]["url"])
 
 
+# ------------------------------------------------------------------ titles
+# Instagram rarely has a real title. yt-dlp then gives "Video by <user>", "Post by <user>",
+# the bare post id, or "Video 1" for carousel items. The caption is what people recognise.
+_IG_PLACEHOLDER = re.compile(
+    r"^(?:(?:video|reel|post|photo|image|story|clip)(?:\s*\d+)?(?:\s+by\s+.*)?|instagram)$", re.I
+)
+_IG_PAGE_TITLE = re.compile(r"^.+?\s+on\s+Instagram:\s*[\"\u201c](?P<cap>.*?)[\"\u201d]?\s*$", re.S | re.I)
+_TRAILING_TAGS = re.compile(r"(?:\s*[#@][\w.]+)+\s*$")
+
+
+def _caption_line(text: str, limit: int, ellipsis: bool) -> str:
+    """First useful line of a caption, tidied and cut at a word."""
+    line = next((ln.strip() for ln in str(text or "").splitlines() if ln.strip()), "")
+    line = re.sub(r"\s+", " ", line)
+    line = _TRAILING_TAGS.sub("", line).strip() or line
+    if len(line) > limit:
+        line = (line[:limit].rsplit(" ", 1)[0] or line[:limit]).rstrip(" ,.;:-\u2013\u2014")
+        if ellipsis:
+            line += "\u2026"
+    return line
+
+
+def display_title(info: dict, *, parent: dict | None = None, index: int | None = None,
+                  for_file: bool = False) -> str:
+    """The title to show (and to use in file names). Only Instagram placeholders are replaced."""
+    title = str(info.get("title") or info.get("fulltitle") or "").strip()
+    platform = platform_of(info.get("extractor_key") or info.get("extractor"),
+                           info.get("webpage_url") or (parent or {}).get("webpage_url"))
+    if platform != "instagram":
+        return title or "Untitled"
+
+    ident = str(info.get("id") or "")
+    caption = ""
+    page = _IG_PAGE_TITLE.match(title)
+    if page and page.group("cap").strip():          # Name on Instagram: "caption"
+        caption = page.group("cap")
+    elif title and title != ident and not _IG_PLACEHOLDER.match(title):
+        return _caption_line(title, 120, not for_file) or title  # a real title: keep it
+    if not caption:
+        caption = str(info.get("description") or (parent or {}).get("description") or "")
+    text = _caption_line(caption, 100, not for_file)
+    if text:
+        return f"{text} ({index})" if index and parent is not None and not info.get("description") else text
+    who = str(info.get("uploader") or info.get("channel") or info.get("uploader_id")
+              or (parent or {}).get("uploader") or "").strip()
+    if title and _IG_PLACEHOLDER.match(title) and " by " in title.lower():
+        return title
+    return f"Instagram post by {who}" if who else "Instagram post"
+
+
 # ------------------------------------------------------------------- info
 def _duration_string(seconds: Any) -> str:
     s = _num(seconds)
@@ -360,7 +410,7 @@ def build_single(info: dict, url: str) -> dict:
         "url": info.get("webpage_url") or url,
         "extractor": info.get("extractor_key") or info.get("extractor"),
         "platform": platform,
-        "title": info.get("title") or info.get("fulltitle") or "Untitled",
+        "title": display_title(info),
         "uploader": info.get("uploader") or info.get("channel") or info.get("uploader_id") or "",
         "thumbnail": pick_thumbnail(info),
         "duration": info.get("duration"),
@@ -397,7 +447,9 @@ def build_info(raw: dict, url: str, max_entries: int = 100) -> dict:
                 "id": e.get("id"),
                 "url": _entry_url(e, url),
                 "use_index": full,
-                "title": e.get("title") or f"Item {idx}",
+                "title": display_title(e, parent=raw, index=idx) if platform_of(
+                    e.get("extractor_key") or e.get("extractor") or raw.get("extractor_key") or raw.get("extractor"), url
+                ) == "instagram" else (e.get("title") or f"Item {idx}"),
                 "uploader": e.get("uploader") or e.get("channel") or "",
                 "thumbnail": pick_thumbnail(e),
                 "duration": e.get("duration"),
@@ -412,7 +464,7 @@ def build_info(raw: dict, url: str, max_entries: int = 100) -> dict:
             "is_playlist": True,
             "url": url,
             "platform": platform,
-            "title": raw.get("title") or "Playlist",
+            "title": display_title(raw) if platform == "instagram" else (raw.get("title") or "Playlist"),
             "uploader": raw.get("uploader") or raw.get("channel") or "",
             "thumbnail": pick_thumbnail(raw) or next((e["thumbnail"] for e in entries if e["thumbnail"]), None),
             "playlist_count": raw.get("playlist_count") or len(entries),

@@ -17,7 +17,7 @@ import yt_dlp
 import config
 from errors import ApiError, friendly_ytdlp_error
 from extract import cookie_copy
-from formats import MP3_BITRATES, safe_template
+from formats import MP3_BITRATES, display_title, safe_template
 from security import sign_file_token
 from desktop import unique_path
 
@@ -137,6 +137,24 @@ def format_selector(req: dict) -> str | None:
     if not video:
         return "bestvideo*+bestaudio/best"
     return f"{video}+{audio}" if audio else video
+
+
+def _use_display_titles(ydl) -> None:
+    """Name Instagram files after the caption, the same way the app shows the title."""
+    try:
+        from yt_dlp.postprocessor.common import PostProcessor
+    except Exception:  # not the real yt-dlp (tests)
+        return
+
+    class DisplayTitle(PostProcessor):
+        def run(self, info):
+            try:
+                info["title"] = display_title(info, for_file=True)
+            except Exception:
+                pass
+            return [], info
+
+    ydl.add_post_processor(DisplayTitle(), when="pre_process")
 
 
 def build_download_opts(req: dict, workdir: Path, *, logger, progress_hook, pp_hook, cookiefile=None) -> dict:
@@ -383,6 +401,7 @@ class JobManager:
                 cookiefile=cookiefile,
             )
             with yt_dlp.YoutubeDL(opts) as ydl:
+                _use_display_titles(ydl)
                 # "Any site" links skip the site-specific extractors and only
                 # look for a video tag or a direct .mp4 / .m3u8 file.
                 info = ydl.extract_info(job.url, download=True, ie_key="Generic" if job.req["generic"] else None)

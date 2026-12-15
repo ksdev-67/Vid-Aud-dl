@@ -93,5 +93,7 @@ export async function health(base) {
 }
 
 /** Desktop app: show a saved file (or the whole save folder) in File Explorer. */
+export const openSavedFile = (jobId) =>
+  request("/api/open-file", { method: "POST", body: { job_id: jobId } });
 export const revealInFolder = (jobId) =>
   request("/api/open-folder", { method: "POST", body: jobId ? { job_id: jobId } : {} });
