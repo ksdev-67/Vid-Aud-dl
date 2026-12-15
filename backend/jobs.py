@@ -162,6 +162,7 @@ def build_download_opts(req: dict, workdir: Path, *, logger, progress_hook, pp_h
     template = safe_template(o["filename_template"], kind)
 
     opts: dict[str, Any] = {
+        **config.tool_opts(),
         "outtmpl": str(workdir / template),
         "noplaylist": req["playlist_index"] is None,
         "quiet": True,
@@ -316,6 +317,7 @@ class Job:
         self.limit_error: str | None = None
         self.path: Path | None = None
         self.saved_path: str | None = None  # desktop mode: where the file was saved on this PC
+        self.saved_dir: str | None = None   # folder shown to the user (Android: "Movies/VidAud")
         self.filename = ""
         self.filesize = 0
         self.streams: dict[str, tuple[int, int]] = {}
@@ -346,7 +348,7 @@ class Job:
         }
         if self.saved_path:
             data["saved_path"] = self.saved_path
-            data["saved_dir"] = str(Path(self.saved_path).parent)
+            data["saved_dir"] = self.saved_dir or str(Path(self.saved_path).parent)
         if self.status == "done":
             remaining = max(0, int(self.finished + config.FILE_TTL - time.time())) if self.finished else 0
             data["download_url"] = f"/api/files/{self.id}?t={sign_file_token(self.id, remaining + 60)}"
@@ -425,6 +427,10 @@ class JobManager:
                 try:
                     job.path = save_to_folder(path)
                     job.filename, job.saved_path = job.path.name, str(job.path)
+                    if config.ON_SAVED:  # Android: move it into Movies / Music so other apps can play it
+                        shown = config.ON_SAVED(job.path, job.req["kind"])
+                        if shown:
+                            job.saved_path, job.saved_dir = shown
                 except OSError as exc:  # keep the file served by the API instead
                     job.log.append(f"WARNING: could not save to {config.SAVE_DIR}: {exc}")
             job.percent, job.progress_known, job.speed, job.eta = 100.0, True, 0.0, 0

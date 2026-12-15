@@ -1,4 +1,5 @@
 // Download queue: starts server jobs, follows their progress, hands files over.
+import { isAndroid, nativeOpen, nativeShare } from "./desktop.js";
 import { abs, cancelJob, createJob, getJob, getJobLog, openSavedFile, revealInFolder } from "./api.js";
 import { historyStore } from "./firebase.js";
 import { icon } from "./icons.js";
@@ -455,6 +456,11 @@ function updateItem(item) {
     }
   }
   show("folder", item.state === "done" && !!item.savedPath);
+  const folderBtn = el.querySelector('[data-q="folder"]');
+  if (folderBtn && folderBtn.dataset.ready !== "1") {
+    folderBtn.dataset.ready = "1";
+    folderBtn.innerHTML = isAndroid ? `${icon("share", { size: 16 })}Share` : `${icon("folder", { size: 16 })}Show in folder`;
+  }
   show("retry", item.state === "failed" || expired);
   show("cancel", !TERMINAL.has(item.state));
   show("log", !!item.jobId);
@@ -531,9 +537,12 @@ export function mountQueuePage(root) {
     if (!item) return;
     const act = btn.dataset.q;
     if (act === "save") {
-      if (item.savedPath) openSavedFile(item.jobId).catch((err) => toast(err?.message || "Could not open the file.", { type: "error" }));
+      if (item.savedPath && isAndroid) {
+        nativeOpen(item.savedPath).then((ok) => { if (!ok) toast("No app on this phone can play this file.", { type: "error" }); });
+      } else if (item.savedPath) openSavedFile(item.jobId).catch((err) => toast(err?.message || "Could not open the file.", { type: "error" }));
       else saveFile(item);
     }
+    else if (act === "folder" && isAndroid) nativeShare(item.savedPath);
     else if (act === "folder") revealInFolder(item.jobId).catch((err) => toast(err?.message || "Could not open the folder.", { type: "error" }));
     else if (act === "retry") retryItem(item);
     else if (act === "cancel") cancelItem(item);

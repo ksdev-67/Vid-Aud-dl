@@ -78,6 +78,7 @@ def fetch_info(url: str, allow_playlist: bool, generic: bool = False) -> dict:
     work = tempfile.mkdtemp(prefix="info-", dir=config.DATA_DIR)
     try:
         opts = {
+            **config.tool_opts(),
             "quiet": True,
             "no_warnings": True,
             "noprogress": True,

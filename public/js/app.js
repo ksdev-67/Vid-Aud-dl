@@ -1,7 +1,7 @@
 // VidAud: boot, routing, shell behaviour.
 import { cloud, initCloud, loadRemoteSettings, onCloud, saveRemoteSettings } from "./firebase.js";
 import { initButtonPressMotion, setRollingText } from "./fx.js";
-import { isDesktop } from "./desktop.js";
+import { isAndroid, isDesktop } from "./desktop.js";
 import { icon } from "./icons.js";
 import { prefill, mountDownloader } from "./downloader.js";
 import { mountQueuePage, enqueue } from "./queue.js";
@@ -109,6 +109,20 @@ async function route() {
     console.error(err);
     page.innerHTML = `<div class="notice notice-error" role="alert"><span class="notice-ic">${icon("alert", { size: 20 })}</span><div class="notice-body"><b>This page didn't load</b><p>Check your connection and reload the page.</p></div></div>`;
   }
+}
+
+// Android: a link shared to VidAud (from YouTube, Instagram, the browser...) opens on the right page.
+function openSharedLink(text) {
+  const [link] = extractUrls(text || "");
+  if (!link) return;
+  const cat = platformOfUrl(link) || "other";
+  prefill(cat, link);
+  if (location.hash === `#/${cat}`) route(); else location.hash = `#/${cat}`;
+}
+window.vidaudShared = openSharedLink;
+if (isAndroid) {
+  const shared = new URLSearchParams(location.search).get("shared");
+  if (shared) { history.replaceState(null, "", location.pathname + location.hash); openSharedLink(shared); }
 }
 
 window.addEventListener("hashchange", route);

@@ -1,4 +1,5 @@
 // A category page: paste a link, fetch its details, choose a quality, download.
+import { isAndroid, nativePaste } from "./desktop.js";
 import { ApiError, abs, getInfo, isConfigured } from "./api.js";
 import {
   bestAudio, bestVideo, buildJob, findOption, mp3Option, optionLabels, optionSizes, pickPreset,
@@ -100,7 +101,7 @@ export function mountDownloader(root, catId) {
   root.querySelector("[data-composer]").addEventListener("submit", (e) => { e.preventDefault(); fetchNow(); });
   root.querySelector("[data-paste]").addEventListener("click", async () => {
     try {
-      const text = await navigator.clipboard.readText();
+      const text = isAndroid ? await nativePaste() : await navigator.clipboard.readText();
       if (!text.trim()) { toast("The clipboard is empty."); return; }
       input.value = text.trim();
       s.url = input.value;
@@ -667,7 +668,7 @@ export function mountDownloader(root, catId) {
   if (s.pendingFetch) { s.pendingFetch = false; queueMicrotask(() => fetchNow()); }
 
   if (settings.get("autoPaste") && !s.url) {
-    navigator.clipboard?.readText?.().then((text) => {
+    (isAndroid ? nativePaste() : navigator.clipboard?.readText?.()).then((text) => {
       const [first] = extractUrls(text || "");
       if (first && !input.value) { input.value = first; s.url = first; autosize(); renderHint(); fetchNow(); }
     }).catch(() => {});

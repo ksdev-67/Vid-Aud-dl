@@ -28,6 +28,15 @@ APP_VERSION = "1.1.0"
 DESKTOP = _flag("VIDAUD_DESKTOP", False)
 DESKTOP_TOKEN = os.environ.get("VIDAUD_TOKEN") or None
 
+# Android mode: the same in-app server, running inside the phone app (see android_main.py).
+# It also serves the app's screens, and hands finished files to the phone's media store.
+ANDROID = _flag("VIDAUD_ANDROID", False)
+STATIC_DIR = Path(os.environ["VIDAUD_STATIC_DIR"]) if os.environ.get("VIDAUD_STATIC_DIR") else None
+QUICKJS_PATH = os.environ.get("VIDAUD_QUICKJS") or None   # JavaScript runtime YouTube needs
+FFMPEG_PATH = os.environ.get("VIDAUD_FFMPEG") or None     # ffmpeg shipped inside the app
+# Set by android_main: called with a finished file; returns (where it is now, folder label) or None.
+ON_SAVED = None
+
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/tmp/vidaud"))
 JOBS_DIR = DATA_DIR / "jobs"
 
@@ -80,12 +89,26 @@ def _default_save_dir() -> Path | None:
 SAVE_DIR: Path | None = Path(os.environ["VIDAUD_SAVE_DIR"]) if os.environ.get("VIDAUD_SAVE_DIR") else _default_save_dir()
 
 
+def _is_file(path: str | None) -> bool:
+    return bool(path) and Path(path).is_file()
+
+
 def ffmpeg_available() -> bool:
-    return shutil.which("ffmpeg") is not None
+    return shutil.which("ffmpeg") is not None or _is_file(FFMPEG_PATH)
 
 
 def js_runtime() -> str | None:
     for name in ("deno", "node", "bun"):
         if shutil.which(name):
             return name
-    return None
+    return "quickjs" if _is_file(QUICKJS_PATH) else None
+
+
+def tool_opts() -> dict:
+    """yt-dlp options that point at the tools shipped inside the Android app (empty elsewhere)."""
+    out: dict = {}
+    if _is_file(FFMPEG_PATH):
+        out["ffmpeg_location"] = FFMPEG_PATH
+    if _is_file(QUICKJS_PATH):
+        out["js_runtimes"] = {"quickjs": {"path": QUICKJS_PATH}}
+    return out

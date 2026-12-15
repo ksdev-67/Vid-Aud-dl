@@ -21,7 +21,7 @@ from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, Response
-from starlette.routing import Route
+from starlette.routing import Mount, Route
 
 import config
 import yt_dlp
@@ -115,6 +115,7 @@ async def health(request: Request):
         "js_runtime": config.js_runtime(),
         "auth_required": config.REQUIRE_AUTH,
         "desktop": config.DESKTOP,
+        "android": config.ANDROID,
         "save_dir": str(config.SAVE_DIR) if config.SAVE_DIR else None,
         "cookies": config.COOKIES_FILE.is_file(),
         "proxy": bool(config.PROXY),
@@ -283,6 +284,13 @@ routes = [
     Route("/api/open-folder", open_folder, methods=["POST"]),
     Route("/api/open-file", open_file, methods=["POST"]),
 ]
+
+if config.STATIC_DIR:
+    # Android: the app's own screens are served by the in-app server (last, so /api/... wins).
+    from starlette.staticfiles import StaticFiles
+
+    routes[:] = [r for r in routes if getattr(r, "path", None) != "/"]  # the app's index page replaces the JSON banner
+    routes.append(Mount("/", app=StaticFiles(directory=str(config.STATIC_DIR), html=True), name="web"))
 
 middleware = [
     Middleware(

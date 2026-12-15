@@ -2,7 +2,7 @@
 import { APP_VERSION, DEFAULT_API_BASE } from "./config.js";
 import { cloud, getStats, historyStore, onCloud } from "./firebase.js";
 import { apiBase, health, isConfigured, revealInFolder } from "./api.js";
-import { isDesktop } from "./desktop.js";
+import { deviceName, isAndroid, isDesktop } from "./desktop.js";
 import { icon } from "./icons.js";
 import { enableNotifications, notify } from "./notify.js";
 import { canInstall, isInstalled, promptInstall } from "./pwa.js";
@@ -172,11 +172,11 @@ function serverDesktop() {
   return `
     ${group("Built-in downloader", `
       <div class="s-block">
-        <p class="s-help">VidAud runs its own downloader on this PC. Links and files go straight between this PC and the site you download from.</p>
+        <p class="s-help">VidAud runs its own downloader on this ${deviceName}. Links and files go straight between this ${deviceName} and the site you download from.</p>
         <label class="s-label">Saved files go to</label>
         <div class="tpl-row save-dir-row">
           <code class="save-dir" data-save-dir>…</code>
-          <button type="button" class="btn btn-primary btn-sm" data-act="open-save-folder">${icon("folder", { size: 16 })}Open folder</button>
+          ${isAndroid ? "" : `<button type="button" class="btn btn-primary btn-sm" data-act="open-save-folder">${icon("folder", { size: 16 })}Open folder</button>`}
         </div>
         <div class="s-result" data-server-result aria-live="polite"></div>
       </div>
@@ -413,7 +413,7 @@ export function mountSettings(root, sub) {
 
   const paintComponents = (h) => {
     const dir = body.querySelector("[data-save-dir]");
-    if (dir) dir.textContent = h?.save_dir || "Downloads\\VidAud";
+    if (dir) dir.textContent = isAndroid ? "Videos: Movies/VidAud. Audio: Music/VidAud." : (h?.save_dir || "Downloads\\VidAud");
     const deps = body.querySelector("[data-deps]");
     if (deps) deps.innerHTML = componentsHtml(h);
   };
@@ -460,7 +460,7 @@ export function mountSettings(root, sub) {
       ? `<span class="tag tag-ok">Synced</span>` : cloud.state === "connecting" ? `<span class="tag">Connecting</span>` : `<span class="tag ${isDesktop ? "" : "tag-warn"}">This device only</span>`;
     const created = cloud.createdAtMs ? new Date(cloud.createdAtMs).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
     target.innerHTML = `
-      ${row("Sync", online ? "Your history and settings follow you on any device that uses this account." : (isDesktop ? "History and settings are saved on this PC." : "History and settings are saved in this browser only."), status)}
+      ${row("Sync", online ? "Your history and settings follow you on any device that uses this account." : (isDesktop ? `History and settings are saved on this ${deviceName}.` : "History and settings are saved in this browser only."), status)}
       ${cloud.error && !online ? `<div class="s-block"><p class="res res-bad">${icon("alert", { size: 16 })}${esc(cloud.error)}</p></div>` : ""}
       ${row("Account ID", "An anonymous ID, with no name or email attached.", cloud.uid ? `<span class="uid">${esc(cloud.uid.slice(0, 8))}…${esc(cloud.uid.slice(-4))}</span><button type="button" class="icon-btn" data-act="copy-uid" aria-label="Copy account ID">${icon("copy", { size: 18 })}</button>` : `<span class="muted">Not signed in</span>`)}
       ${created ? row("Created", "", `<span class="s-value">${esc(created)}</span>`) : ""}
