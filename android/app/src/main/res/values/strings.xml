@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VidAud</string>
+    <string name="channel_name">Downloader</string>
+    <string name="notif_title">VidAud is ready</string>
+    <string name="notif_text">Downloads keep going while the app is closed.</string>
+    <string name="notif_stop">Stop</string>
+</resources>
