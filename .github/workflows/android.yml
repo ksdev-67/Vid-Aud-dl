@@ -31,8 +31,44 @@ env:
   APP_CODE: "3"
 
 jobs:
+  native:
+    name: Build FFmpeg and QuickJS (${{ matrix.abi }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+
+      # The programs only change when the build script does, so they are kept between runs.
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: native-out/${{ matrix.abi }}
+          key: native-${{ matrix.abi }}-${{ hashFiles('scripts/build-android-native.sh') }}
+
+      - name: Build FFmpeg (with LAME) and QuickJS
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          bash scripts/build-android-native.sh "${{ matrix.abi }}" "native-out/${{ matrix.abi }}" 2>&1 | tee native.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.abi }}
+          path: native-out/${{ matrix.abi }}/*.so
+
+      - name: Keep the log where it can be read
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/ci-publish-logs.sh android-native-${{ matrix.abi }} native.log
+
   build:
     name: Build the APK
+    needs: native
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -65,8 +101,19 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-arm64-v8a
+          path: android/app/src/main/jniLibs/arm64-v8a
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-x86_64
+          path: android/app/src/main/jniLibs/x86_64
+
       - name: Copy the downloader and the app screens into the project
-        run: bash scripts/prepare-android.sh
+        run: |
+          ls -la android/app/src/main/jniLibs/*
+          bash scripts/prepare-android.sh
 
       - name: Build (release for phones, debug for the emulator test)
         run: |
@@ -125,13 +172,13 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          script: bash scripts/android-emulator-test.sh test-x86_64-debug.apk
+          script: bash scripts/android-emulator-test.sh test-x86_64-debug.apk --ffmpeg --js
 
       - name: Keep the results where they can be read
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/ci-publish-logs.sh android-emulator smoke.log logcat.txt storage.txt screenshot.png
+        run: bash scripts/ci-publish-logs.sh android-emulator smoke.log tools.log logcat.txt storage.txt screenshot.png
 
   release:
     name: Publish the release

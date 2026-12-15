@@ -9,6 +9,9 @@ adb shell am start -n app.ksdev.vidaud/.MainActivity --ei vidaud_port $PORT --es
 adb forward tcp:$PORT tcp:$PORT
 python3 scripts/android_smoke.py "http://127.0.0.1:$PORT" "$KEY" "$@" | tee smoke.log
 status=${PIPESTATUS[0]}
+bash scripts/android-tools-test.sh x86_64 | tee tools.log
+tools=${PIPESTATUS[0]}
+[ "$status" -eq 0 ] && status=$tools
 sleep 3
 adb exec-out screencap -p > screenshot.png || true
 adb logcat -d > logcat-full.txt || true

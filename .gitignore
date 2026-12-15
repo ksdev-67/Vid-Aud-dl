@@ -18,3 +18,7 @@ android/app/build/
 android/local.properties
 *.apk
 *.aab
+
+# Android: programs built in CI and copied into the project
+native-out/
+android/app/src/main/jniLibs/

@@ -152,7 +152,22 @@ def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=
     _server = uvicorn.Server(cfg)
     threading.Thread(target=_server.run, daemon=True, name="vidaud-server").start()
     threading.Thread(target=update_ytdlp, args=(data,), daemon=True, name="ytdlp-update").start()
+    threading.Thread(target=_log_tools, daemon=True, name="tool-check").start()
     log(f"server starting on 127.0.0.1:{int(port)}")
+
+
+def _log_tools() -> None:
+    """Write what the app carries, and what yt-dlp makes of it, to the log. Helps when something does not work."""
+    try:
+        import config
+
+        log(f"ffmpeg: {config.FFMPEG_PATH or 'not bundled'}; quickjs: {config.QUICKJS_PATH or 'not bundled'}")
+        if config.QUICKJS_PATH:
+            from yt_dlp.utils._jsruntime import QuickJsRuntime
+
+            log(f"yt-dlp's view of QuickJS: {QuickJsRuntime(path=config.QUICKJS_PATH).info}")
+    except Exception as exc:  # diagnostics only
+        log(f"tool check skipped ({exc})")
 
 
 def stop() -> None:
