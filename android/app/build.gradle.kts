@@ -20,13 +20,17 @@ android {
         versionName = appVersion
     }
 
-    // One APK per processor type: phones use arm64-v8a, the test emulator uses x86_64.
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "x86_64")
-            isUniversalApk = false
+    // One APK per processor type: phones use arm64, the test emulator uses x64 (x86_64).
+    // Chaquopy needs the ABI list on a flavor, so this is done with flavors instead of APK splits.
+    flavorDimensions += "abi"
+    productFlavors {
+        create("arm64") {
+            dimension = "abi"
+            ndk { abiFilters += "arm64-v8a" }
+        }
+        create("x64") {
+            dimension = "abi"
+            ndk { abiFilters += "x86_64" }
         }
     }
 
