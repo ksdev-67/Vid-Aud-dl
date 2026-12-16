@@ -1,7 +1,7 @@
-programs in /data/app/~~y8r2vvkm7rCjZl8L1lVsWA==/app.ksdev.vidaud-Vi20XtmoSOEVHqJGviXalw==/lib/x86_64:
+programs in /data/app/~~pIKDEHa0vpqP-Nd3G78TYQ==/app.ksdev.vidaud-X3t0XELjIp-7uQ3nEQEWCw==/lib/x86_64:
 total 33960
-drwxr-xr-x 2 system system     4096 2026-12-15 08:56 .
-drwxr-xr-x 3 system system     4096 2026-12-15 08:56 ..
+drwxr-xr-x 2 system system     4096 2026-12-16 03:31 .
+drwxr-xr-x 3 system system     4096 2026-12-16 03:31 ..
 -rwxr-xr-x 1 system system   163480 1981-01-01 01:01 libchaquopy_java.so
 -rwxr-xr-x 1 system system     3424 1981-01-01 01:01 libcrypto_chaquopy.so
 -rwxr-xr-x 1 system system  3788656 1981-01-01 01:01 libcrypto_python.so
@@ -16,15 +16,15 @@ drwxr-xr-x 3 system system     4096 2026-12-15 08:56 ..
 QuickJS-ng version 0.18.0
 usage: qjs [options] [file [args]]
 PASS QuickJS starts
-FAIL QuickJS runs a script  [files/t.js: No such file or directory]
+PASS QuickJS runs a script
 ffmpeg version 7.1.6 Copyright (c) 2000-2026 the FFmpeg developers
 built with Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)
 configuration: --prefix=/tmp/tmp.jEiDjmMYfq/ffmpeg-out --enable-cross-compile --target-os=android --arch=x86_64 --cc=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android29-clang --cxx=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android29-clang++ --ar=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar --nm=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm --ranlib=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib --strip=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --disable-gpl --disable-nonfree --disable-autodetect --disable-doc --disable-debug --disable-network --disable-ffplay --disable-avdevice --disable-postproc --disable-hwaccels --disable-indevs --disable-outdevs --disable-encoders --disable-decoders --disable-filters --disable-protocols --enable-libmp3lame --enable-zlib --enable-pic --enable-encoder='libmp3lame,aac,flac,mjpeg,png,srt,subrip,webvtt,ass,ssa,mov_text,pcm_s16le' --enable-decoder='aac,aac_latm,ac3,eac3,mp3,mp3float,mp2,mp2float,vorbis,opus,flac,alac' --enable-decoder='pcm_s16le,pcm_s16be,pcm_s24le,pcm_f32le,pcm_u8' --enable-decoder='h264,hevc,vp8,vp9,mpeg4,mjpeg,png,webp,gif,bmp' --enable-decoder='webvtt,subrip,srt,ass,ssa,movtext' --enable-filter='aresample,aformat,anull,abuffer,abuffersink,buffer,buffersink,format,null,scale,crop,pad,trim,atrim,setpts,asetpts,fps,copy' --enable-protocol='file,pipe,fd,data' --extra-cflags='-I/tmp/tmp.jEiDjmMYfq/lame-out/include -fPIC' --extra-ldflags='-L/tmp/tmp.jEiDjmMYfq/lame-out/lib -Wl,-z,max-page-size=16384' --disable-x86asm
 PASS FFmpeg starts
 PASS FFmpeg is the LGPL build
 PASS MP3 encoder present
-FAIL makes an MP3  [ size=/system/bin/sh:can'topenfiles/t.mp3:Nosuchfileordirectory]
+PASS makes an MP3 (33061 bytes)
 PASS FFprobe reads it
-FAIL makes an AAC file  [ size=/system/bin/sh:can'topenfiles/t.m4a:Nosuchfileordirectory]
+FAIL makes an AAC file  [ size=1703]
 PASS joins two files without re-encoding
 PASS writes an MP4 container

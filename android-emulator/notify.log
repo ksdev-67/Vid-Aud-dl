@@ -1,0 +1,6 @@
+PASS no notification while idle
+FAIL download in progress is shown  []
+PASS notification is gone when the download ends
+FAIL alarm is set for the scheduled download  [not in dumpsys alarm]
+FAIL "ready" shows when a scheduled download is due  []
+FAIL it names the download  []
