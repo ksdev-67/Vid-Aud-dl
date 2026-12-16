@@ -10,7 +10,7 @@ adb forward tcp:$PORT tcp:$PORT
 # While the smoke test downloads, watch for the "Downloading" notification (informational: it can be brief).
 rm -f seen-downloading.flag
 ( while true; do
-    adb shell dumpsys notification --noredact 2>/dev/null | grep -q "android.title=.*Downloading" && echo seen > seen-downloading.flag
+    n="$(adb shell dumpsys notification --noredact 2>/dev/null)"; case "$n" in *"android.title="*Downloading*) echo seen > seen-downloading.flag ;; esac
     sleep 0.5
   done ) &
 watcher=$!
@@ -20,9 +20,9 @@ kill $watcher 2>/dev/null
 [ -f seen-downloading.flag ] && echo "INFO a Downloading notification was shown during the downloads" | tee -a smoke.log \
   || echo "INFO no Downloading notification was caught during the downloads (they may be too short)" | tee -a smoke.log
 sleep 3
-adb shell dumpsys notification --noredact | tr -d '\r' | grep -q "NotificationRecord(.*pkg=app.ksdev.vidaud" \
-  && { echo "FAIL a VidAud notification is still showing after the downloads finished" | tee -a smoke.log; status=1; } \
-  || echo "PASS no notification after the downloads finish" | tee -a smoke.log
+shown="$(adb shell dumpsys notification --noredact | tr -d '\r' | grep "NotificationRecord(.*pkg=app.ksdev.vidaud")"
+if [ -n "$shown" ]; then echo "FAIL a VidAud notification is still showing after the downloads finished" | tee -a smoke.log; status=1
+else echo "PASS no notification after the downloads finish" | tee -a smoke.log; fi
 bash scripts/android-tools-test.sh x86_64 | tee tools.log
 tools=${PIPESTATUS[0]}
 [ "$status" -eq 0 ] && status=$tools
