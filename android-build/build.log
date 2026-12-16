@@ -61,9 +61,9 @@ Warning: Python version 3.12 may have fewer packages available. If you experienc
 > Task :app:createArm64ReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksArm64Release
 > Task :app:parseArm64ReleaseLocalResources
-> Task :app:mergeArm64ReleaseResources
 > Task :app:processArm64ReleaseMainManifest
 > Task :app:processArm64ReleaseManifest
+> Task :app:mergeArm64ReleaseResources
 > Task :app:extractArm64ReleasePythonBuildPackages
 
 > Task :app:generateArm64ReleasePythonRequirements
@@ -72,7 +72,7 @@ Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
 Collecting starlette<1.0,>=0.37
   Downloading starlette-0.52.1-py3-none-any.whl (74 kB)
 Collecting uvicorn<1.0,>=0.30
-  Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+  Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
 Collecting requests>=2.31
   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
 Collecting certifi
@@ -89,20 +89,20 @@ Collecting h11>=0.8
   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
 Collecting click>=7.0
   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Collecting idna<4,>=2.5
+  Downloading idna-3.22-py3-none-any.whl (70 kB)
 Collecting charset_normalizer<4,>=2
   Downloading charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
 Collecting urllib3<3,>=1.26
   Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
-Collecting idna<4,>=2.5
-  Downloading idna-3.22-py3-none-any.whl (70 kB)
-Installing collected packages: idna, typing-extensions, anyio, starlette, h11, click, uvicorn, charset-normalizer, urllib3, certifi, requests, yt-dlp, yt-dlp-ejs
-Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.57.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
+Installing collected packages: typing-extensions, idna, anyio, starlette, h11, click, uvicorn, charset-normalizer, urllib3, certifi, requests, yt-dlp, yt-dlp-ejs
+Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.58.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
 
 > Task :app:mergeArm64ReleasePythonSources
 > Task :app:generateArm64ReleasePythonProxies
-> Task :app:extractProguardFiles
-> Task :app:javaPreCompileArm64Release
 > Task :app:processArm64ReleaseManifestForPackage
+> Task :app:javaPreCompileArm64Release
+> Task :app:extractProguardFiles
 > Task :app:generateArm64ReleasePythonJniLibs
 > Task :app:processArm64ReleaseResources
 > Task :app:mergeArm64ReleaseJniLibFolders
@@ -128,11 +128,11 @@ Unable to strip the following libraries, packaging them as they are: libchaquopy
 > Task :app:extractArm64ReleaseVersionControlInfo
 > Task :app:compressArm64ReleaseAssets
 > Task :app:collectArm64ReleaseDependencies
-> Task :app:optimizeArm64ReleaseResources
 > Task :app:sdkArm64ReleaseDependencyData
 > Task :app:validateSigningArm64Release
 > Task :app:writeArm64ReleaseAppMetadata
 > Task :app:writeArm64ReleaseSigningConfigVersions
+> Task :app:optimizeArm64ReleaseResources
 > Task :app:preX64DebugBuild UP-TO-DATE
 > Task :app:mergeX64DebugNativeDebugMetadata NO-SOURCE
 > Task :app:generateX64DebugBuildConfig
@@ -144,21 +144,22 @@ Unable to strip the following libraries, packaging them as they are: libchaquopy
 > Task :app:parseX64DebugLocalResources
 > Task :app:createX64DebugCompatibleScreenManifests
 > Task :app:extractDeepLinksX64Debug
+> Task :app:mergeX64DebugResources
 > Task :app:processX64DebugMainManifest
 > Task :app:processX64DebugManifest
-> Task :app:processX64DebugManifestForPackage
-> Task :app:mergeX64DebugResources
 > Task :app:extractX64DebugPythonBuildPackages
-> Task :app:processX64DebugResources
-> Task :app:mergeExtDexArm64Release
 
 > Task :app:generateX64DebugPythonRequirements
 Chaquopy: Installing for x86_64
+
+> Task :app:mergeExtDexArm64Release
+
+> Task :app:generateX64DebugPythonRequirements
 Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
 Collecting starlette<1.0,>=0.37
   Using cached starlette-0.52.1-py3-none-any.whl (74 kB)
 Collecting uvicorn<1.0,>=0.30
-  Using cached uvicorn-0.57.0-py3-none-any.whl (89 kB)
+  Using cached uvicorn-0.58.0-py3-none-any.whl (89 kB)
 Collecting requests>=2.31
   Using cached requests-2.34.2-py3-none-any.whl (73 kB)
 Collecting certifi
@@ -167,29 +168,30 @@ Collecting yt-dlp
   Using cached yt_dlp-2026.12.12-py3-none-any.whl (3.2 MB)
 Collecting yt-dlp-ejs
   Using cached yt_dlp_ejs-0.9.0-py3-none-any.whl (48 kB)
-Collecting typing-extensions>=4.10.0; python_version < "3.13"
-  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting anyio<5,>=3.6.2
   Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
-Collecting h11>=0.8
-  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting typing-extensions>=4.10.0; python_version < "3.13"
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting click>=7.0
   Using cached click-8.5.1-py3-none-any.whl (126 kB)
-Collecting charset_normalizer<4,>=2
-  Using cached charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
+Collecting h11>=0.8
+  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
 Collecting urllib3<3,>=1.26
   Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
 Collecting idna<4,>=2.5
   Using cached idna-3.22-py3-none-any.whl (70 kB)
-Installing collected packages: typing-extensions, idna, anyio, starlette, h11, click, uvicorn, charset-normalizer, certifi, urllib3, requests, yt-dlp, yt-dlp-ejs
 
 > Task :app:compileArm64ReleaseKotlin
 
 > Task :app:generateX64DebugPythonRequirements
-Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.57.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
+Collecting charset_normalizer<4,>=2
+  Using cached charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
+Installing collected packages: idna, typing-extensions, anyio, starlette, click, h11, uvicorn, certifi, urllib3, charset-normalizer, requests, yt-dlp, yt-dlp-ejs
+Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.58.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
 
 > Task :app:compileArm64ReleaseJavaWithJavac
 > Task :app:generateArm64ReleaseLintVitalReportModel
+> Task :app:processX64DebugManifestForPackage
 > Task :app:dexBuilderArm64Release
 > Task :app:mergeArm64ReleaseGlobalSynthetics
 > Task :app:processArm64ReleaseJavaRes
@@ -197,41 +199,42 @@ Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 
 > Task :app:mergeX64DebugPythonSources
 > Task :app:generateX64DebugPythonProxies
 > Task :app:javaPreCompileX64Debug
-> Task :app:mergeDexArm64Release
+> Task :app:processX64DebugResources
 > Task :app:mergeX64DebugShaders
 > Task :app:compileX64DebugShaders NO-SOURCE
 > Task :app:generateX64DebugAssets UP-TO-DATE
-> Task :app:compileArm64ReleaseArtProfile
 > Task :app:generateX64DebugPythonMiscAssets
+> Task :app:mergeDexArm64Release
 > Task :app:generateX64DebugPythonRequirementsAssets
 > Task :app:generateX64DebugPythonSourceAssets
 > Task :app:generateX64DebugPythonBuildAssets
 > Task :app:mergeX64DebugAssets
 > Task :app:compressX64DebugAssets
+> Task :app:checkX64DebugDuplicateClasses
+> Task :app:compileArm64ReleaseArtProfile
+> Task :app:desugarX64DebugFileDependencies
+> Task :app:mergeX64DebugStartupProfile
 > Task :app:packageArm64Release
 > Task :app:createArm64ReleaseApkListingFileRedirect
-> Task :app:checkX64DebugDuplicateClasses
-> Task :app:mergeX64DebugStartupProfile
 > Task :app:mergeLibDexX64Debug
-> Task :app:generateX64DebugPythonJniLibs
-> Task :app:mergeX64DebugJniLibFolders
-> Task :app:desugarX64DebugFileDependencies
-> Task :app:mergeX64DebugNativeLibs
 > Task :app:compileX64DebugKotlin
-
-> Task :app:stripX64DebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libffmpeg.so, libffprobe.so, libpython3.12.so, libqjs.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
-
+> Task :app:mergeExtDexX64Debug
+> Task :app:generateX64DebugPythonJniLibs
 > Task :app:compileX64DebugJavaWithJavac
 > Task :app:dexBuilderX64Debug
-> Task :app:mergeProjectDexX64Debug
 > Task :app:mergeX64DebugGlobalSynthetics
 > Task :app:processX64DebugJavaRes
+> Task :app:mergeProjectDexX64Debug
+> Task :app:mergeX64DebugJniLibFolders
 > Task :app:validateSigningX64Debug
 > Task :app:writeX64DebugAppMetadata
 > Task :app:writeX64DebugSigningConfigVersions
 > Task :app:mergeX64DebugJavaResource
-> Task :app:mergeExtDexX64Debug
+> Task :app:mergeX64DebugNativeLibs
+
+> Task :app:stripX64DebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libffmpeg.so, libffprobe.so, libpython3.12.so, libqjs.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
+
 > Task :app:packageX64Debug
 > Task :app:createX64DebugApkListingFileRedirect
 > Task :app:assembleX64Debug
@@ -239,7 +242,7 @@ Unable to strip the following libraries, packaging them as they are: libchaquopy
 > Task :app:lintVitalReportArm64Release
 > Task :app:lintVitalArm64Release
 > Task :app:assembleArm64Release
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797391706025.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797425949694.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -247,5 +250,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 59s
+BUILD SUCCESSFUL in 1m 9s
 107 actionable tasks: 107 executed
