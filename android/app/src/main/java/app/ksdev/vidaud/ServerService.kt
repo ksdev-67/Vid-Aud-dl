@@ -35,7 +35,8 @@ class ServerService : Service() {
             android.os.Process.killProcess(android.os.Process.myPid())
             return START_NOT_STICKY
         }
-        val count = intent?.getIntExtra(EXTRA_COUNT, 1)?.coerceAtLeast(1) ?: 1
+        val count = intent?.getIntExtra(EXTRA_COUNT, 1) ?: 1
+        val shown = count.coerceAtLeast(1)
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE,
@@ -47,7 +48,7 @@ class ServerService : Service() {
             .setSmallIcon(R.drawable.ic_stat)                       // Android draws this one in one colour, always
             .setColor(getColor(R.color.vidaud_accent))              // ...the accent colour tints it in the notification shade
             .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.notif_large)) // the full-colour app icon
-            .setContentTitle(resources.getQuantityString(R.plurals.notif_downloading, count, count))
+            .setContentTitle(resources.getQuantityString(R.plurals.notif_downloading, shown, shown))
             .setContentText(getString(R.string.notif_text))
             .setProgress(0, 0, true)
             .setContentIntent(open)
@@ -60,6 +61,12 @@ class ServerService : Service() {
             this, NOTIF_ID, notification,
             if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0,
         )
+        if (count <= 0) {
+            // Nothing is downloading any more. (Android wants startForeground() answered first, then this.)
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         Server.ensureStarted(this)
         return START_NOT_STICKY
     }

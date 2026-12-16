@@ -14,11 +14,20 @@ on:
       tag:
         description: "Release tag (used when publishing)"
         default: "v1.2.0"
+  # Used by the "Release VidAud" workflow, which builds the Windows and Android apps together.
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+      tag:
+        type: string
+        default: "v1.2.0"
   push:
     branches: [main]
     paths:
       - "android/**"
-      - "backend/android_main.py"
+      - "backend/**"
       - ".github/workflows/android.yml"
       - "scripts/*android*"
       - "scripts/ci-publish-logs.sh"

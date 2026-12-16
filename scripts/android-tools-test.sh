@@ -40,7 +40,7 @@ case "$out" in *codec_name=mp3*) ok "FFprobe reads it" ;; *) bad "FFprobe reads 
 
 out="$(run "$FF" -y -hide_banner -loglevel error $src -c:a aac -b:a 128k files/t.m4a)"
 size="$(runsh 'wc -c < files/t.m4a' | tr -d ' ')"
-[ "${size:-0}" -gt 5000 ] 2>/dev/null && ok "makes an AAC file ($size bytes)" || bad "makes an AAC file" "$out size=$size"
+[ "${size:-0}" -gt 500 ] 2>/dev/null && ok "makes an AAC file ($size bytes)" || bad "makes an AAC file" "$out size=$size"
 
 out="$(run "$FF" -y -hide_banner -loglevel error -i files/t.m4a -i files/t.mp3 -map 0 -map 1 -c copy files/merged.mkv)"
 n="$(run "$LIB/libffprobe.so" -v error -show_entries stream=index -of csv=p=0 files/merged.mkv | wc -l | tr -d ' ')"

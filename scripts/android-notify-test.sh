@@ -10,17 +10,24 @@ ok()  { echo "PASS $1"; }
 bad() { echo "FAIL $1  [$2]"; fail=1; }
 # Only notifications that are showing right now ("NotificationRecord"); removed ones are listed elsewhere.
 posted() { adb shell dumpsys notification --noredact | tr -d '\r' | grep -A40 "NotificationRecord(.*pkg=$PKG" ; }
-debug() { adb shell "am broadcast -n $PKG/.DebugReceiver $*" >/dev/null 2>&1; }
+debug() { adb shell "am broadcast -n $PKG/.DebugReceiver $*" 2>&1 | tr -d '\r' | tail -1; }
 
+# The app must be on screen and its downloader running before anything is pretended.
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
-adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 2
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
+for _ in $(seq 1 40); do
+  adb shell dumpsys activity activities | tr -d '\r' | grep -E "(mResumedActivity|topResumedActivity).*$PKG" >/dev/null && break
+  sleep 1
+done
+sleep 5
+adb shell dumpsys activity activities | tr -d '\r' | grep -E "(mResumedActivity|topResumedActivity)" | head -2
 
 [ -z "$(posted)" ] && ok "no notification while idle" || bad "no notification while idle" "$(posted | head -5)"
 
-debug --es do busy --ei n 2; sleep 3
+debug --es do busy --ei n 2; sleep 5   # a notification only shows after 1.5 s of work
 out="$(posted)"
 case "$out" in *"Downloading 2 files"*) ok "download in progress is shown" ;; *) bad "download in progress is shown" "$(echo "$out" | head -8)" ;; esac
-debug --es do busy --ei n 0; sleep 3
+debug --es do busy --ei n 0; sleep 4
 [ -z "$(posted)" ] && ok "notification is gone when the download ends" || bad "notification is gone when the download ends" "$(posted | head -5)"
 
 # A scheduled download comes due while VidAud is not on screen.
