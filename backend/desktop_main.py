@@ -34,6 +34,7 @@ def log(msg: str) -> None:
 def prepare_environment() -> None:
     os.environ.setdefault("VIDAUD_DESKTOP", "1")
     os.environ.setdefault("DATA_DIR", str(DATA / "work"))
+    os.environ.setdefault("VIDAUD_CACHE_DIR", str(DATA / "ytdlp-cache"))  # what yt-dlp learns about a site is kept
     (DATA / "work").mkdir(parents=True, exist_ok=True)
 
     bin_dir = os.environ.get("VIDAUD_BIN_DIR")
@@ -87,6 +88,20 @@ def update_ytdlp() -> None:
         log(f"yt-dlp update skipped: {exc}")
 
 
+def warm_up() -> None:
+    """Load yt-dlp's site readers now, so the first link is not slowed down by that."""
+    started = time.time()
+    try:
+        import yt_dlp
+        import yt_dlp.extractor.extractors  # noqa: F401
+        import yt_dlp.extractor.youtube  # noqa: F401
+
+        yt_dlp.YoutubeDL({"quiet": True, "logger": None, "cachedir": False}).close()
+        log(f"yt-dlp ready in {time.time() - started:.1f}s")
+    except Exception as exc:  # only a head start
+        log(f"warm-up skipped ({exc})")
+
+
 def main() -> None:
     prepare_environment()
     import uvicorn
@@ -97,6 +112,7 @@ def main() -> None:
     parent = os.environ.get("VIDAUD_PARENT_PID")
     if parent and parent.isdigit():
         threading.Thread(target=watch_parent, args=(int(parent),), daemon=True, name="parent-watch").start()
+    threading.Thread(target=warm_up, daemon=True, name="warm-up").start()
     if os.environ.get("VIDAUD_NO_UPDATE") != "1":
         threading.Thread(target=update_ytdlp, daemon=True, name="ytdlp-update").start()
 

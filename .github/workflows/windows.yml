@@ -7,6 +7,16 @@ name: Windows app
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    # A change to the app builds and tests it (no release). The installer is kept as a download of the run.
+    paths:
+      - "src-tauri/**"
+      - "scripts/build-server-bundle.ps1"
+      - "scripts/smoke_test.py"
+      - "scripts/ci-screenshot.ps1"
+      - "scripts/ci-publish-logs.sh"
+      - "package.json"
+      - ".github/workflows/windows.yml"
   workflow_dispatch:
     inputs:
       release:
@@ -16,7 +26,16 @@ on:
       tag:
         description: "Release tag (used when publishing by hand)"
         type: string
-        default: "v1.1.0"
+        default: "v1.2.0"
+  # Used by the "Release VidAud" workflow, which builds the Windows and Android apps together.
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+      tag:
+        type: string
+        default: "v1.2.0"
 
 permissions:
   contents: write
@@ -123,3 +142,36 @@ jobs:
             throw "the installed app did not start its downloader"
           }
           if ($left) { throw "the downloader kept running after the app closed" }
+
+      # Opens the real installer window and the app's start-up screen, and keeps pictures of them.
+      # Only looks: a runner may not show windows, and then this step only warns.
+      - name: Look at the installer and the start-up screen
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path shots | Out-Null
+          $un = Join-Path $env:LOCALAPPDATA "VidAud\uninstall.exe"
+          if (Test-Path $un) { Start-Process $un -ArgumentList "/S"; Start-Sleep -Seconds 12 }
+          $exe = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          foreach ($t in 2, 4, 6) {
+            Start-Sleep -Seconds 2
+            ./scripts/ci-screenshot.ps1 "shots/installer-$t.png"
+          }
+          $null = $p.WaitForExit(150000)
+          Write-Host "installer finished: $($p.HasExited)"
+          foreach ($t in 1, 2, 3, 5, 9) {
+            Start-Sleep -Seconds 1
+            ./scripts/ci-screenshot.ps1 "shots/app-$t.png"
+          }
+          Get-Process vidaud -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "app is running: $($_.Id)" }
+          Get-Process vidaud -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object { $_.ExecutablePath -like "*VidAud*" } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+
+      - name: Keep the pictures where they can be read
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/ci-publish-logs.sh windows-ui shots/*.png

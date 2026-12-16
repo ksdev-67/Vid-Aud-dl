@@ -8,10 +8,12 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::fs::{self, File};
-use std::net::TcpListener;
+use std::io::{Read, Write};
+use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
+use std::time::{Duration, Instant};
 
 use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
@@ -110,6 +112,26 @@ fn start_server(app: &AppHandle, port: u16, key: &str) -> Result<Child, String> 
     cmd.spawn().map_err(|e| format!("could not start the downloader: {e}"))
 }
 
+/// True once the downloader answers `/api/health` on this PC.
+fn server_ready(port: u16) -> bool {
+    let addr: SocketAddr = ([127, 0, 0, 1], port).into();
+    let Ok(mut stream) = TcpStream::connect_timeout(&addr, Duration::from_millis(300)) else {
+        return false;
+    };
+    let _ = stream.set_read_timeout(Some(Duration::from_millis(900)));
+    if stream
+        .write_all(b"GET /api/health HTTP/1.0\r\nHost: 127.0.0.1\r\n\r\n")
+        .is_err()
+    {
+        return false;
+    }
+    let mut buf = [0u8; 64];
+    match stream.read(&mut buf) {
+        Ok(n) if n > 0 => String::from_utf8_lossy(&buf[..n]).contains(" 200 "),
+        _ => false,
+    }
+}
+
 fn main() {
     let app = tauri::Builder::default()
         .setup(|app| {
@@ -117,27 +139,68 @@ fn main() {
             let port = pick_port();
             let key = random_key();
 
-            match start_server(&handle, port, &key) {
+            let started = match start_server(&handle, port, &key) {
                 Ok(child) => {
                     app.manage(Server(Mutex::new(Some(child))));
+                    true
                 }
                 Err(message) => {
                     // The window still opens; its first download explains that the downloader is not running.
                     eprintln!("VidAud: {message}");
                     app.manage(Server(Mutex::new(None)));
+                    false
                 }
-            }
+            };
 
             let init = format!(
                 "window.__VIDAUD_DESKTOP__ = {{ url: 'http://127.0.0.1:{port}', token: '{key}', version: '{}', platform: 'windows' }};",
                 env!("CARGO_PKG_VERSION")
             );
+
+            // A small branded window shows while the downloader starts (a few seconds the first time,
+            // when antivirus scans it). The real window loads behind it and appears when everything is ready.
+            let splash = WebviewWindowBuilder::new(app, "splash", WebviewUrl::App("splash.html".into()))
+                .title("VidAud")
+                .inner_size(460.0, 300.0)
+                .decorations(false)
+                .resizable(false)
+                .transparent(true)
+                .shadow(false)
+                .center()
+                .focused(true)
+                .build()
+                .ok();
+
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("VidAud")
                 .inner_size(1200.0, 800.0)
                 .min_inner_size(420.0, 560.0)
+                .center()
+                .visible(splash.is_none())
                 .initialization_script(&init)
                 .build()?;
+
+            if splash.is_some() {
+                let handle = app.handle().clone();
+                std::thread::spawn(move || {
+                    let began = Instant::now();
+                    // Wait for the downloader (at most 60 s), and never flash the splash for less than 1.6 s.
+                    while started && began.elapsed() < Duration::from_secs(60) && !server_ready(port) {
+                        std::thread::sleep(Duration::from_millis(200));
+                    }
+                    let shown = Duration::from_millis(1600);
+                    if began.elapsed() < shown {
+                        std::thread::sleep(shown - began.elapsed());
+                    }
+                    if let Some(main) = handle.get_webview_window("main") {
+                        let _ = main.show();
+                        let _ = main.set_focus();
+                    }
+                    if let Some(splash) = handle.get_webview_window("splash") {
+                        let _ = splash.close();
+                    }
+                });
+            }
             Ok(())
         })
         .build(tauri::generate_context!())

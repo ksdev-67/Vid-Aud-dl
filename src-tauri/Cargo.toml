@@ -1,6 +1,6 @@
 [package]
 name = "vidaud"
-version = "1.1.0"
+version = "1.2.0"
 description = "VidAud: download videos and audio, with the downloader built in"
 authors = ["Kaviru Sadil (KS)"]
 edition = "2021"

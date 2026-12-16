@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidAud</title>
+<style>
+  /* Shown by the Windows app while its downloader starts. Not part of the website. */
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-user-select: none; user-select: none; cursor: default; }
+  .card {
+    box-sizing: border-box; width: 100%; height: 100%; border-radius: 22px;
+    background: radial-gradient(120% 90% at 50% 0%, #101a38 0%, #080b14 62%);
+    border: 1px solid #1d2748;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  }
+  .logo { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 10px 34px rgba(40, 90, 255, 0.32); animation: rise 0.7s cubic-bezier(.2,.8,.2,1) both; }
+  .word { margin-top: 20px; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; color: #f5f7ff; line-height: 1; animation: rise 0.7s 0.08s cubic-bezier(.2,.8,.2,1) both; }
+  .word b { color: #5898f8; font-weight: 800; }
+  .by { margin-top: 6px; font-size: 12.5px; color: #8b95b3; animation: rise 0.7s 0.14s cubic-bezier(.2,.8,.2,1) both; }
+  .track { position: relative; width: 176px; height: 4px; margin-top: 34px; border-radius: 4px; background: #131b36; overflow: hidden; animation: rise 0.7s 0.2s both; }
+  .track i { position: absolute; top: 0; bottom: 0; width: 44%; border-radius: 4px; animation: slide 1.5s ease-in-out infinite; }
+  .track .v { background: #f5f7ff; }
+  .track .a { background: #5898f8; animation-delay: 0.22s; }
+  .status { margin-top: 16px; font-size: 13px; color: #8b95b3; animation: rise 0.7s 0.26s both; }
+  @keyframes slide { 0% { left: -46%; } 100% { left: 102%; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; } .track i { left: 28%; } }
+</style>
+</head>
+<body>
+  <div class="card" data-tauri-drag-region>
+    <img class="logo" src="mainimg.png" alt="" draggable="false">
+    <div class="word">Vid<b>Aud</b></div>
+    <div class="by">by KS</div>
+    <div class="track" aria-hidden="true"><i class="v"></i><i class="a"></i></div>
+    <div class="status" role="status">Starting the downloader…</div>
+  </div>
+</body>
+</html>
