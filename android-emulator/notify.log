@@ -1,6 +1,10 @@
+    topResumedActivity=ActivityRecord{afe2f84 u0 app.ksdev.vidaud/.MainActivity} t9}
 PASS no notification while idle
+Broadcast completed: result=0
 FAIL download in progress is shown  []
+Broadcast completed: result=0
 PASS notification is gone when the download ends
+Broadcast completed: result=0
 FAIL alarm is set for the scheduled download  [not in dumpsys alarm]
 FAIL "ready" shows when a scheduled download is due  []
 FAIL it names the download  []

@@ -1,5 +1,4 @@
 --- Movies
-total 776
--rwxrwx--- 1 u0_a159 media_rw 788493 2026-12-16 03:32 mov_bbb [NAp].mp4
+ls: /sdcard/Movies/VidAud/: No such file or directory
 --- Music
 ls: /sdcard/Music/VidAud/: No such file or directory
