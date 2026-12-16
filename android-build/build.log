@@ -40,6 +40,8 @@ android-37.2
 android-37.2-beta1
 android-37.2-beta2
 android-37.2-beta3
+android-37.2-ext25
+android-38.0-beta1
 yes: standard output: Broken pipe
 Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
 
@@ -58,12 +60,12 @@ Warning: Python version 3.12 may have fewer packages available. If you experienc
 > Task :app:mapArm64ReleaseSourceSetPaths
 > Task :app:generateArm64ReleaseResources
 > Task :app:packageArm64ReleaseResources
+> Task :app:mergeArm64ReleaseResources
 > Task :app:createArm64ReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksArm64Release
 > Task :app:parseArm64ReleaseLocalResources
 > Task :app:processArm64ReleaseMainManifest
 > Task :app:processArm64ReleaseManifest
-> Task :app:mergeArm64ReleaseResources
 > Task :app:extractArm64ReleasePythonBuildPackages
 
 > Task :app:generateArm64ReleasePythonRequirements
@@ -85,52 +87,52 @@ Collecting typing-extensions>=4.10.0; python_version < "3.13"
   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting anyio<5,>=3.6.2
   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
-Collecting h11>=0.8
-  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
 Collecting click>=7.0
   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Collecting h11>=0.8
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
 Collecting urllib3<3,>=1.26
   Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
 Collecting idna<4,>=2.5
   Downloading idna-3.22-py3-none-any.whl (70 kB)
-Collecting charset_normalizer<4,>=2
-  Downloading charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
-Installing collected packages: typing-extensions, idna, anyio, starlette, h11, click, uvicorn, urllib3, charset-normalizer, certifi, requests, yt-dlp, yt-dlp-ejs
+Installing collected packages: typing-extensions, idna, anyio, starlette, click, h11, uvicorn, charset-normalizer, certifi, urllib3, requests, yt-dlp, yt-dlp-ejs
 Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.58.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
 
 > Task :app:mergeArm64ReleasePythonSources
+> Task :app:processArm64ReleaseManifestForPackage
 > Task :app:generateArm64ReleasePythonProxies
 > Task :app:javaPreCompileArm64Release
 > Task :app:extractProguardFiles
 > Task :app:generateArm64ReleasePythonJniLibs
+> Task :app:processArm64ReleaseResources
 > Task :app:mergeArm64ReleaseJniLibFolders
 > Task :app:mergeArm64ReleaseArtProfile
-> Task :app:mergeArm64ReleaseNativeLibs
-> Task :app:processArm64ReleaseManifestForPackage
 > Task :app:checkArm64ReleaseDuplicateClasses
 > Task :app:mergeArm64ReleaseStartupProfile
 > Task :app:mergeArm64ReleaseShaders
 > Task :app:compileArm64ReleaseShaders NO-SOURCE
 > Task :app:generateArm64ReleaseAssets UP-TO-DATE
+> Task :app:mergeArm64ReleaseNativeLibs
+> Task :app:generateArm64ReleasePythonMiscAssets
 
 > Task :app:stripArm64ReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libffmpeg.so, libffprobe.so, libpython3.12.so, libqjs.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
 
-> Task :app:processArm64ReleaseResources
-> Task :app:generateArm64ReleasePythonMiscAssets
-> Task :app:extractArm64ReleaseNativeSymbolTables
-> Task :app:desugarArm64ReleaseFileDependencies
 > Task :app:generateArm64ReleasePythonRequirementsAssets
-> Task :app:mergeArm64ReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:desugarArm64ReleaseFileDependencies
+> Task :app:extractArm64ReleaseNativeSymbolTables
 > Task :app:generateArm64ReleasePythonSourceAssets
+> Task :app:mergeArm64ReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateArm64ReleasePythonBuildAssets
 > Task :app:mergeArm64ReleaseAssets
 > Task :app:extractArm64ReleaseVersionControlInfo
 > Task :app:compressArm64ReleaseAssets
 > Task :app:collectArm64ReleaseDependencies
 > Task :app:sdkArm64ReleaseDependencyData
-> Task :app:validateSigningArm64Release
 > Task :app:optimizeArm64ReleaseResources
+> Task :app:validateSigningArm64Release
 > Task :app:writeArm64ReleaseAppMetadata
 > Task :app:writeArm64ReleaseSigningConfigVersions
 > Task :app:preX64DebugBuild UP-TO-DATE
@@ -144,10 +146,12 @@ Unable to strip the following libraries, packaging them as they are: libchaquopy
 > Task :app:parseX64DebugLocalResources
 > Task :app:createX64DebugCompatibleScreenManifests
 > Task :app:extractDeepLinksX64Debug
-> Task :app:mergeX64DebugResources
 > Task :app:processX64DebugMainManifest
 > Task :app:processX64DebugManifest
+> Task :app:processX64DebugManifestForPackage
+> Task :app:mergeX64DebugResources
 > Task :app:extractX64DebugPythonBuildPackages
+> Task :app:processX64DebugResources
 > Task :app:mergeExtDexArm64Release
 
 > Task :app:generateX64DebugPythonRequirements
@@ -165,73 +169,71 @@ Collecting yt-dlp
   Using cached yt_dlp-2026.12.12-py3-none-any.whl (3.2 MB)
 Collecting yt-dlp-ejs
   Using cached yt_dlp_ejs-0.9.0-py3-none-any.whl (48 kB)
-Collecting typing-extensions>=4.10.0; python_version < "3.13"
-  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting anyio<5,>=3.6.2
   Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Collecting typing-extensions>=4.10.0; python_version < "3.13"
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting click>=7.0
   Using cached click-8.5.1-py3-none-any.whl (126 kB)
 Collecting h11>=0.8
   Using cached h11-0.16.0-py3-none-any.whl (37 kB)
-Collecting charset_normalizer<4,>=2
-  Using cached charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
-
-> Task :app:compileArm64ReleaseKotlin
-
-> Task :app:generateX64DebugPythonRequirements
 Collecting idna<4,>=2.5
   Using cached idna-3.22-py3-none-any.whl (70 kB)
 Collecting urllib3<3,>=1.26
   Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
-Installing collected packages: typing-extensions, idna, anyio, starlette, click, h11, uvicorn, charset-normalizer, certifi, urllib3, requests, yt-dlp, yt-dlp-ejs
+Collecting charset_normalizer<4,>=2
+  Using cached charset_normalizer-3.5.3-py3-none-any.whl (68 kB)
+Installing collected packages: typing-extensions, idna, anyio, starlette, click, h11, uvicorn, urllib3, certifi, charset-normalizer, requests, yt-dlp, yt-dlp-ejs
+
+> Task :app:compileArm64ReleaseKotlin
+
+> Task :app:generateX64DebugPythonRequirements
 Successfully installed anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 h11-0.16.0 idna-3.22 requests-2.34.2 starlette-0.52.1 typing-extensions-4.16.0 urllib3-2.8.1 uvicorn-0.58.0 yt-dlp-2026.12.12 yt-dlp-ejs-0.9.0
 
 > Task :app:compileArm64ReleaseJavaWithJavac
 > Task :app:generateArm64ReleaseLintVitalReportModel
 > Task :app:dexBuilderArm64Release
-> Task :app:processX64DebugManifestForPackage
 > Task :app:mergeArm64ReleaseGlobalSynthetics
 > Task :app:processArm64ReleaseJavaRes
 > Task :app:mergeArm64ReleaseJavaResource
 > Task :app:mergeX64DebugPythonSources
 > Task :app:generateX64DebugPythonProxies
 > Task :app:javaPreCompileX64Debug
+> Task :app:mergeDexArm64Release
 > Task :app:mergeX64DebugShaders
-> Task :app:processX64DebugResources
 > Task :app:compileX64DebugShaders NO-SOURCE
 > Task :app:generateX64DebugAssets UP-TO-DATE
-> Task :app:mergeDexArm64Release
-> Task :app:generateX64DebugPythonMiscAssets
 > Task :app:compileArm64ReleaseArtProfile
+> Task :app:generateX64DebugPythonMiscAssets
 > Task :app:generateX64DebugPythonRequirementsAssets
 > Task :app:generateX64DebugPythonSourceAssets
 > Task :app:generateX64DebugPythonBuildAssets
 > Task :app:mergeX64DebugAssets
-> Task :app:compressX64DebugAssets
-> Task :app:checkX64DebugDuplicateClasses
-> Task :app:desugarX64DebugFileDependencies
-> Task :app:mergeX64DebugStartupProfile
 > Task :app:packageArm64Release
 > Task :app:createArm64ReleaseApkListingFileRedirect
-> Task :app:mergeExtDexX64Debug
+> Task :app:checkX64DebugDuplicateClasses
+> Task :app:compressX64DebugAssets
+> Task :app:mergeX64DebugStartupProfile
 > Task :app:mergeLibDexX64Debug
-> Task :app:compileX64DebugKotlin
 > Task :app:generateX64DebugPythonJniLibs
-> Task :app:compileX64DebugJavaWithJavac
-> Task :app:dexBuilderX64Debug
-> Task :app:mergeX64DebugGlobalSynthetics
-> Task :app:processX64DebugJavaRes
-> Task :app:mergeProjectDexX64Debug
 > Task :app:mergeX64DebugJniLibFolders
-> Task :app:validateSigningX64Debug
-> Task :app:writeX64DebugAppMetadata
-> Task :app:writeX64DebugSigningConfigVersions
-> Task :app:mergeX64DebugJavaResource
+> Task :app:desugarX64DebugFileDependencies
 > Task :app:mergeX64DebugNativeLibs
+> Task :app:compileX64DebugKotlin
 
 > Task :app:stripX64DebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libffmpeg.so, libffprobe.so, libpython3.12.so, libqjs.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
 
+> Task :app:compileX64DebugJavaWithJavac
+> Task :app:dexBuilderX64Debug
+> Task :app:mergeProjectDexX64Debug
+> Task :app:mergeX64DebugGlobalSynthetics
+> Task :app:processX64DebugJavaRes
+> Task :app:validateSigningX64Debug
+> Task :app:writeX64DebugAppMetadata
+> Task :app:writeX64DebugSigningConfigVersions
+> Task :app:mergeX64DebugJavaResource
+> Task :app:mergeExtDexX64Debug
 > Task :app:packageX64Debug
 > Task :app:createX64DebugApkListingFileRedirect
 > Task :app:assembleX64Debug
@@ -239,7 +241,7 @@ Unable to strip the following libraries, packaging them as they are: libchaquopy
 > Task :app:lintVitalReportArm64Release
 > Task :app:lintVitalArm64Release
 > Task :app:assembleArm64Release
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797445110500.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797445511779.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -247,5 +249,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 9s
+BUILD SUCCESSFUL in 1m 15s
 107 actionable tasks: 107 executed
