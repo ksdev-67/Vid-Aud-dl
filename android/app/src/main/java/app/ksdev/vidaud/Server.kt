@@ -48,7 +48,7 @@ object Server {
                 if (!Python.isStarted()) Python.start(AndroidPlatform(app))
                 Python.getInstance().getModule("android_main").callAttr(
                     "start", port, token, app.filesDir.absolutePath, web.absolutePath,
-                    app.applicationInfo.nativeLibraryDir, BuildConfig.VERSION_NAME, MediaExporter, app,
+                    app.applicationInfo.nativeLibraryDir, BuildConfig.VERSION_NAME, MediaExporter, app, Busy,
                 )
             } catch (t: Throwable) {
                 error = t.message ?: t.toString()

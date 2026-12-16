@@ -178,7 +178,7 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/ci-publish-logs.sh android-emulator smoke.log tools.log logcat.txt storage.txt screenshot.png
+        run: bash scripts/ci-publish-logs.sh android-emulator smoke.log tools.log notify.log logcat.txt storage.txt screenshot.png
 
   release:
     name: Publish the release

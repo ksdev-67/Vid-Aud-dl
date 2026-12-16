@@ -7,7 +7,7 @@ import { prefill, mountDownloader } from "./downloader.js";
 import { mountQueuePage, enqueue } from "./queue.js";
 import { canInstall, dismissInstall, installDismissed, isInstalled, isIos, promptInstall, registerServiceWorker } from "./pwa.js";
 import { DEVICE_ONLY, applyTheme, bus, settings } from "./state.js";
-import { startScheduler } from "./schedule.js";
+import { startDueNow, startScheduler } from "./schedule.js";
 import { installThumbFallbacks, toast } from "./ui.js";
 import { countLabel, readUrlFile } from "./urlfile.js";
 import { extractUrls, platformOfUrl } from "./utils.js";
@@ -145,7 +145,11 @@ onCloud((c) => {
 initCloud();
 
 // Scheduled downloads start from here once the queue exists.
-startScheduler(enqueue);
+// On the phone, tapping the "scheduled download is ready" notification opens the app with ?due=1.
+const openedForDue = isAndroid && new URLSearchParams(location.search).has("due");
+if (openedForDue) history.replaceState(null, "", location.pathname + location.hash);
+window.vidaudDue = startDueNow;
+startScheduler(enqueue, { dueNow: openedForDue });
 
 // ---------------------------------------------------------- install pop-up
 const installBar = document.getElementById("install-bar");

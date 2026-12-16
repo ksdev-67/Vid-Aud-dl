@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test build only: lets the automatic test pretend a download is running or a schedule is waiting. -->
+        <receiver android:name=".DebugReceiver" android:exported="true" />
+    </application>
+</manifest>

@@ -67,11 +67,14 @@ export function urlsFromDataTransfer(dt) {
 export const countLabel = (n) => `${n} ${n === 1 ? "link" : "links"}`;
 
 export function dropZoneHtml() {
+  // A phone has nothing to drop onto: it picks a file instead.
+  const touch = typeof matchMedia === "function" && matchMedia("(hover: none)").matches;
+  const heading = touch ? "Choose a file with links" : "Drop a URL file or drag &amp; drop links here";
   return `
     <div class="drop-zone" data-dropzone role="button" tabindex="0" aria-label="Choose a file with links, or drop one here">
       <span class="drop-ic" aria-hidden="true">${icon("upload", { size: 22 })}</span>
       <span class="drop-text">
-        <b>Drop a URL file or drag &amp; drop links here</b>
+        <b>${heading}</b>
         <span>TXT · CSV · XML · MD · pasted URL list — one URL per row</span>
       </span>
       <input type="file" accept=".txt,.csv,.xml,.md,text/plain,text/csv,text/xml,text/markdown" hidden tabindex="-1" aria-hidden="true">

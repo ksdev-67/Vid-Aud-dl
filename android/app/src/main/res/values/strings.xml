@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">VidAud</string>
-    <string name="channel_name">Downloader</string>
-    <string name="notif_title">VidAud is ready</string>
-    <string name="notif_text">Downloads keep going while the app is closed.</string>
+    <string name="channel_name">Downloads in progress</string>
+    <string name="channel_scheduled">Scheduled downloads</string>
+    <plurals name="notif_downloading">
+        <item quantity="one">Downloading %d file</item>
+        <item quantity="other">Downloading %d files</item>
+    </plurals>
+    <string name="notif_text">Keeps going while you use other apps.</string>
     <string name="notif_stop">Stop</string>
+    <string name="due_one">Your scheduled download is ready</string>
+    <string name="due_many">%d scheduled downloads are ready</string>
+    <string name="due_text">Tap to start downloading.</string>
 </resources>

@@ -3,4 +3,5 @@
     <color name="vidaud_bg">#080B14</color>
     <color name="vidaud_text">#E8ECF8</color>
     <color name="vidaud_muted">#8B95B3</color>
+    <color name="vidaud_accent">#5898F8</color>
 </resources>

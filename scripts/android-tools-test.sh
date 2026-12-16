@@ -10,13 +10,15 @@ fail=0
 ok()  { echo "PASS $1"; }
 bad() { echo "FAIL $1  [$2]"; fail=1; }
 run() { adb shell run-as "$PKG" "$@" 2>&1 | tr -d '\r'; }
+# runsh '<commands>': a shell line run as the app (quoted so redirects happen inside the app, not on the outer shell)
+runsh() { adb shell "run-as $PKG sh -c '$1'" 2>&1 | tr -d '\r'; }
 
 echo "programs in $LIB:"; adb shell ls -la "$LIB" 2>&1 | tr -d '\r'
 
 # ---- QuickJS
 out="$(run "$LIB/libqjs.so" --help | head -2)"; echo "$out"
 case "$out" in *QuickJS*) ok "QuickJS starts" ;; *) bad "QuickJS starts" "$out" ;; esac
-run sh -c "echo 'console.log(6*7)' > files/t.js" >/dev/null
+printf 'console.log(6*7)\n' | adb shell "run-as $PKG sh -c 'cat > files/t.js'" >/dev/null
 out="$(run "$LIB/libqjs.so" --script files/t.js)"
 [ "$out" = "42" ] && ok "QuickJS runs a script" || bad "QuickJS runs a script" "$out"
 
@@ -30,14 +32,14 @@ case "$enc" in *libmp3lame*) ok "MP3 encoder present" ;; *) bad "MP3 encoder pre
 FF="$LIB/libffmpeg.so"
 src="-f s16le -ar 44100 -ac 2 -t 2 -i /dev/zero"
 out="$(run "$FF" -y -hide_banner -loglevel error $src -c:a libmp3lame -b:a 128k files/t.mp3)"
-size="$(run sh -c 'wc -c < files/t.mp3' | tr -d ' ')"
+size="$(runsh 'wc -c < files/t.mp3' | tr -d ' ')"
 [ "${size:-0}" -gt 20000 ] 2>/dev/null && ok "makes an MP3 ($size bytes)" || bad "makes an MP3" "$out size=$size"
 
 out="$(run "$LIB/libffprobe.so" -v error -show_entries stream=codec_name -of default=nw=1 files/t.mp3)"
 case "$out" in *codec_name=mp3*) ok "FFprobe reads it" ;; *) bad "FFprobe reads it" "$out" ;; esac
 
 out="$(run "$FF" -y -hide_banner -loglevel error $src -c:a aac -b:a 128k files/t.m4a)"
-size="$(run sh -c 'wc -c < files/t.m4a' | tr -d ' ')"
+size="$(runsh 'wc -c < files/t.m4a' | tr -d ' ')"
 [ "${size:-0}" -gt 5000 ] 2>/dev/null && ok "makes an AAC file ($size bytes)" || bad "makes an AAC file" "$out size=$size"
 
 out="$(run "$FF" -y -hide_banner -loglevel error -i files/t.m4a -i files/t.mp3 -map 0 -map 1 -c copy files/merged.mkv)"
@@ -47,5 +49,5 @@ n="$(run "$LIB/libffprobe.so" -v error -show_entries stream=index -of csv=p=0 fi
 out="$(run "$FF" -y -hide_banner -loglevel error -i files/t.m4a -c copy -movflags +faststart files/t.mp4)"
 [ -z "$out" ] && ok "writes an MP4 container" || bad "writes an MP4 container" "$out"
 
-run sh -c 'rm -f files/t.js files/t.mp3 files/t.m4a files/t.mp4 files/merged.mkv' >/dev/null
+runsh 'rm -f files/t.js files/t.mp3 files/t.m4a files/t.mp4 files/merged.mkv' >/dev/null
 exit $fail

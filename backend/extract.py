@@ -89,9 +89,9 @@ def fetch_info(url: str, allow_playlist: bool, generic: bool = False) -> dict:
             # pages need each video's formats, so nothing is flattened there.
             "extract_flat": False if generic else "in_playlist",
             "playlistend": config.MAX_PLAYLIST_ITEMS,
-            "socket_timeout": 20,
+            "socket_timeout": config.SOCKET_TIMEOUT,
             "retries": 2,
-            "cachedir": False,
+            "cachedir": config.YTDLP_CACHE_DIR or False,
             "logger": _QuietLogger(),
         }
         if config.PROXY:

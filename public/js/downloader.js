@@ -149,6 +149,11 @@ export function mountDownloader(root, catId) {
     const controller = (s.controller = new AbortController());
     s.status = "loading"; s.error = null; s.info = null;
     renderStage();
+    // Most links read in a few seconds. If this one is slow, say so instead of looking stuck.
+    const slowHint = setTimeout(() => {
+      const line = controller === s.controller && s.status === "loading" ? stage.querySelector(".loading-text span") : null;
+      if (line) line.textContent = "Still reading… the site is slow to answer. You can cancel and try again.";
+    }, 8000);
 
     try {
       if (urls.length > 1) {
@@ -178,6 +183,8 @@ export function mountDownloader(root, catId) {
       s.status = "error";
       s.error = err instanceof ApiError ? err.message : "Something went wrong while reading that link.";
       s.errorCode = err.code || "";
+    } finally {
+      clearTimeout(slowHint);
     }
     renderStage();
   }

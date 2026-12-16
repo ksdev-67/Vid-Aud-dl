@@ -36,6 +36,8 @@ QUICKJS_PATH = os.environ.get("VIDAUD_QUICKJS") or None   # JavaScript runtime Y
 FFMPEG_PATH = os.environ.get("VIDAUD_FFMPEG") or None     # ffmpeg shipped inside the app
 # Set by android_main: called with a finished file; returns (where it is now, folder label) or None.
 ON_SAVED = None
+# Set by android_main: called with how many downloads are running, every time that number changes.
+ON_BUSY = None
 
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/tmp/vidaud"))
 JOBS_DIR = DATA_DIR / "jobs"
@@ -66,6 +68,11 @@ FILE_TTL = _int("FILE_TTL_MINUTES", 30) * 60
 MAX_PLAYLIST_ITEMS = _int("MAX_PLAYLIST_ITEMS", 100)
 INFO_CACHE_TTL = _int("INFO_CACHE_SECONDS", 600)
 INFO_CONCURRENCY = max(1, _int("INFO_CONCURRENCY", 4))
+# yt-dlp keeps what it learned about a site (YouTube's player code, for one) here, so the second
+# link is quicker than the first. Set by the apps; the server leaves it off.
+YTDLP_CACHE_DIR = os.environ.get("VIDAUD_CACHE_DIR") or None
+# How long one network step may stall before it is tried again. The phone app uses a shorter wait.
+SOCKET_TIMEOUT = max(5, _int("VIDAUD_SOCKET_TIMEOUT", 20))
 
 # Per-identity request limits (requests per minute).
 RATE_INFO_PER_MIN = _int("RATE_INFO_PER_MIN", 40)

@@ -16,4 +16,14 @@ for f in backend/*.py; do
 done
 cp -R public/. "$WEB/"
 rm -f "$WEB/sw.js"  # no offline cache inside the app: the screens are already on the phone
+
+# A phone never gets the side menu, not even when it is turned sideways or is a folding phone that is
+# opened up: the screens' "small screen" rules (top bar + bottom tabs) are switched on at every width.
+for css in "$WEB"/css/*.css; do
+  sed -i \
+    -e 's/@media (min-width: 900px) and (max-width: 1099px)/@media not all/g' \
+    -e 's/(max-width: 899px)/(min-width: 0px)/g' \
+    "$css"
+done
+if grep -q "max-width: 899px" "$WEB"/css/*.css; then echo "small-screen rules were not switched on" >&2; exit 1; fi
 echo "python: $(ls "$PY" | wc -l) files, screens: $(find "$WEB" -type f | wc -l) files"

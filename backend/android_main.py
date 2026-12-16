@@ -66,12 +66,51 @@ def _make_exporter(exporter, context):
     return on_saved
 
 
+def _make_busy(busy, context):
+    """Tells the app how many downloads are running. The app shows its notification only while that is above 0."""
+
+    def on_busy(count) -> None:
+        busy.update(context, int(count))
+
+    return on_busy
+
+
+def _prefer_ipv4() -> None:
+    """Try IPv4 addresses first. Many phone networks have a broken IPv6 route; Python would then wait out the
+    whole timeout on it before trying IPv4, which is what made some links take a long time to read."""
+    import socket
+
+    real = socket.getaddrinfo
+
+    def getaddrinfo(*args, **kwargs):
+        found = real(*args, **kwargs)
+        return sorted(found, key=lambda item: item[0] != socket.AF_INET)  # stable: IPv4 first, IPv6 still works
+
+    socket.getaddrinfo = getaddrinfo
+
+
+def _warm_up() -> None:
+    """Load yt-dlp's site readers now, while the person is still pasting a link, not on the first fetch.
+    That load is most of the wait on a phone's very first link."""
+    started = time.time()
+    try:
+        import yt_dlp
+        import yt_dlp.extractor.extractors  # noqa: F401  (all the site readers)
+        import yt_dlp.extractor.youtube  # noqa: F401
+
+        yt_dlp.YoutubeDL({"quiet": True, "logger": None, "cachedir": False}).close()
+        log(f"yt-dlp ready in {time.time() - started:.1f}s")
+    except Exception as exc:  # only a head start; the first fetch loads it itself
+        log(f"warm-up skipped ({exc})")
+
+
 def update_ytdlp(data: Path) -> None:
     """Fetch the newest yt-dlp (a single pure-Python file) for the NEXT start."""
     stamp, target = data / "ytdlp-checked", data / "yt-dlp-update"
     try:
         if stamp.exists() and time.time() - stamp.stat().st_mtime < UPDATE_EVERY:
             return
+        time.sleep(90)  # let the person's first links be read without this download competing for the network
         log("checking for a newer yt-dlp")
         tmp = target.with_suffix(".part")
         req = urllib.request.Request(LATEST_YTDLP, headers={"User-Agent": "VidAud"})
@@ -114,7 +153,7 @@ def _use_downloaded_ytdlp(data: Path) -> None:
             del sys.modules[name]
 
 
-def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=None, context=None) -> None:
+def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=None, context=None, busy=None) -> None:
     """Run the server on 127.0.0.1:port in a background thread and return."""
     global _server
     files, libs = Path(str(files_dir)), Path(str(native_lib_dir))
@@ -128,6 +167,8 @@ def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=
         "DATA_DIR": str(data / "work"), "VIDAUD_SAVE_DIR": str(files / "saved"),
         "VIDAUD_STATIC_DIR": str(static_dir),
         "VIDAUD_EXTRA_ORIGINS": f"http://127.0.0.1:{int(port)}",
+        "VIDAUD_CACHE_DIR": str(data / "ytdlp-cache"),
+        "VIDAUD_SOCKET_TIMEOUT": "10",
     })
     for key, name in (("VIDAUD_QUICKJS", "libqjs.so"), ("VIDAUD_FFMPEG", "libffmpeg.so")):
         if (libs / name).is_file():
@@ -142,6 +183,9 @@ def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=
     config.APP_VERSION = str(version)
     if exporter is not None and context is not None:
         config.ON_SAVED = _make_exporter(exporter, context)
+    if busy is not None and context is not None:
+        config.ON_BUSY = _make_busy(busy, context)
+    _prefer_ipv4()
 
     import uvicorn
 
@@ -153,6 +197,7 @@ def start(port, token, files_dir, static_dir, native_lib_dir, version, exporter=
     threading.Thread(target=_server.run, daemon=True, name="vidaud-server").start()
     threading.Thread(target=update_ytdlp, args=(data,), daemon=True, name="ytdlp-update").start()
     threading.Thread(target=_log_tools, daemon=True, name="tool-check").start()
+    threading.Thread(target=_warm_up, daemon=True, name="warm-up").start()
     log(f"server starting on 127.0.0.1:{int(port)}")
 
 

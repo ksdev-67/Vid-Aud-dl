@@ -178,7 +178,7 @@ def build_download_opts(req: dict, workdir: Path, *, logger, progress_hook, pp_h
         "windowsfilenames": True,
         "overwrites": True,
         "max_filesize": config.MAX_FILESIZE,
-        "cachedir": False,
+        "cachedir": config.YTDLP_CACHE_DIR or False,
     }
     if req["playlist_index"]:
         opts["playlist_items"] = str(req["playlist_index"])
@@ -372,7 +372,22 @@ class JobManager:
             self.jobs[job.id] = job
         job.dir.mkdir(parents=True, exist_ok=True)
         self.pool.submit(self._run, job)
+        self._notify_busy()
         return job
+
+    def active_count(self) -> int:
+        with self.lock:
+            return sum(1 for j in self.jobs.values() if not j.terminal)
+
+    def _notify_busy(self) -> None:
+        """Tell the Android app how many downloads are running, so it shows its notification only then."""
+        hook = config.ON_BUSY
+        if hook is None:
+            return
+        try:
+            hook(self.active_count())
+        except Exception:  # the notification must never break a download
+            pass
 
     def get(self, job_id: str, owner: str | None = None) -> Job | None:
         job = self.jobs.get(job_id)
@@ -385,11 +400,13 @@ class JobManager:
         if not job.terminal:
             job.status = "cancelled"
             job.finished = time.time()
+        self._notify_busy()
 
     # -- worker
     def _run(self, job: Job) -> None:
         if job.cancel.is_set():
             self._cleanup(job)
+            self._notify_busy()
             return
         job.status = "starting"
         cookiefile = None
@@ -456,6 +473,7 @@ class JobManager:
             if job.cancel.is_set():
                 job.status = "cancelled"
                 self._cleanup(job)
+            self._notify_busy()
 
     # -- hooks
     def _on_progress(self, job: Job, d: dict) -> None:

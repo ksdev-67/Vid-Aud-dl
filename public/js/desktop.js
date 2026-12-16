@@ -22,6 +22,9 @@ export const nativePaste = async () => String(native?.paste?.() ?? "");
 /** Android only: the share sheet for a saved file. */
 export const nativeShare = async (uri) => Boolean(native?.shareFile?.(uri));
 
+/** Android only: tells the phone which scheduled downloads are waiting, so it can say "ready" when one is due. */
+export const nativeSchedule = (items) => { try { native?.setSchedule?.(JSON.stringify(items)); } catch { /* not in the app */ } };
+
 /** The key is what stops a website in another tab (or another app) from using the downloader on this device. */
 export const desktopHeaders = () => (isDesktop ? { "X-VidAud-Token": info.token } : {});
 

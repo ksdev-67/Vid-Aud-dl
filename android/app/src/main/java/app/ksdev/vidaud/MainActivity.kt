@@ -28,7 +28,6 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import org.json.JSONObject
 
 /** Hosts VidAud's screens (served by the downloader running inside this app) in a full-screen WebView. */
@@ -39,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var status: TextView
     private var pageShown = false
     private var pendingShare: String? = null
+    private var pendingDue = false
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -51,13 +51,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         readTestOptions(intent)
         pendingShare = sharedText(intent)
+        pendingDue = intent?.getBooleanExtra(EXTRA_DUE, false) == true
         buildScreen()
 
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
 
-        ContextCompat.startForegroundService(this, Intent(this, ServerService::class.java))
         Server.ensureStarted(this)
         openWhenReady()
 
@@ -71,10 +71,16 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_DUE, false)) {
+            if (pageShown) web.evaluateJavascript("window.vidaudDue && window.vidaudDue()", null) else pendingDue = true
+        }
         val text = sharedText(intent) ?: return
         if (pageShown) web.evaluateJavascript("window.vidaudShared && window.vidaudShared(${JSONObject.quote(text)})", null)
         else pendingShare = text
     }
+
+    override fun onResume() { super.onResume(); visible = true }
+    override fun onPause() { visible = false; super.onPause() }
 
     override fun onDestroy() {
         if (::web.isInitialized) { (web.parent as? ViewGroup)?.removeView(web); web.destroy() }
@@ -129,9 +135,13 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 if (ready) {
-                    val shared = pendingShare?.let { "?shared=" + Uri.encode(it) } ?: ""
+                    val query = listOfNotNull(
+                        pendingShare?.let { "shared=" + Uri.encode(it) },
+                        if (pendingDue) "due=1" else null,
+                    ).joinToString("&").let { if (it.isEmpty()) "" else "?$it" }
                     pendingShare = null
-                    web.loadUrl(Server.baseUrl + "/" + shared)
+                    pendingDue = false
+                    web.loadUrl(Server.baseUrl + "/" + query)
                 } else {
                     showProblem(Server.error ?: "The downloader did not start in time.")
                 }
@@ -196,6 +206,12 @@ class MainActivity : AppCompatActivity() {
         Server.testToken = i.getStringExtra("vidaud_token")
     }
 
+    companion object {
+        const val EXTRA_DUE = "due"
+        /** True while VidAud is on screen. */
+        @Volatile var visible = false
+    }
+
     /** What the web page may ask the phone to do. Only files this app saved can be opened or shared. */
     inner class Bridge {
         @JavascriptInterface fun config(): String = Server.configJson()
@@ -217,6 +233,9 @@ class MainActivity : AppCompatActivity() {
             return try { startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true }
             catch (_: ActivityNotFoundException) { false }
         }
+
+        /** The page's list of waiting scheduled downloads, so the phone can say "ready" when one is due. */
+        @JavascriptInterface fun setSchedule(json: String) { Alarms.set(applicationContext, json) }
 
         @JavascriptInterface fun paste(): String {
             val clip = getSystemService(ClipboardManager::class.java).primaryClip

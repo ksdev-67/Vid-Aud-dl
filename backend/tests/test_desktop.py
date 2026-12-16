@@ -141,3 +141,17 @@ def test_unique_path(tmp_path):
     (tmp_path / "a (1).mp4").write_bytes(b"1")
     assert unique_path(tmp_path, "a.mp4").name == "a (2).mp4"
     assert unique_path(tmp_path, "b.mp4").name == "b.mp4"
+
+
+def test_busy_hook_counts_running_downloads(server, monkeypatch, tmp_path):
+    """The Android app shows its notification only while this number is above zero."""
+    desktop_on(monkeypatch, tmp_path)
+    seen = []
+    monkeypatch.setattr(config, "ON_BUSY", seen.append)
+    h = {"X-VidAud-Token": TOKEN}
+    job = start_job(server, h).json()
+    assert wait_done(server, job["id"], h)["status"] == "done"
+    end = time.time() + 5
+    while time.time() < end and (not seen or seen[-1] != 0):
+        time.sleep(0.1)
+    assert seen and seen[0] >= 1 and seen[-1] == 0, seen

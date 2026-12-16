@@ -6,6 +6,7 @@
 // Items that come due while VidAud is closed or asleep are kept as "Missed"
 // and wait in Queue > Scheduled for a click. The list is stored in this browser.
 import { abs } from "./api.js";
+import { isAndroid, nativeSchedule } from "./desktop.js";
 import { icon } from "./icons.js";
 import { bus } from "./state.js";
 import { openModal, thumbImg, toast } from "./ui.js";
@@ -30,6 +31,13 @@ function load() {
 function save() {
   lsSet(KEY, list);
   bus.emit("schedule:change");
+  tellPhone();
+}
+
+/** Android app: the phone wakes VidAud at the scheduled time if the app was closed. */
+function tellPhone() {
+  if (!isAndroid) return;
+  nativeSchedule(list.filter((x) => !x.missed).map((x) => ({ at: x.at, title: x.view?.title || "" })));
 }
 
 // ------------------------------------------------------------------ formats
@@ -109,9 +117,19 @@ function check() {
   return missed;
 }
 
+/** The person tapped the phone's "ready" notification: start everything that is due, even if it is long overdue. */
+export function startDueNow() {
+  const now = Date.now();
+  const due = list.filter((x) => x.at <= now);
+  due.forEach((it) => run(it));
+  return due.length;
+}
+
 /** Called once from app.js with the queue's enqueue function. */
-export function startScheduler(run_) {
+export function startScheduler(run_, { dueNow = false } = {}) {
   runner = run_;
+  tellPhone();
+  if (dueNow) startDueNow();
   const missed = check();
   if (missed) {
     toast(missed === 1 ? "A scheduled download was due while VidAud was closed." : `${missed} scheduled downloads were due while VidAud was closed.`, {
