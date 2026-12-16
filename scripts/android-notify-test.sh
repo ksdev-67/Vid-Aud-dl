@@ -35,7 +35,9 @@ adb shell input keyevent KEYCODE_HOME; sleep 2
 due=$(( $(date +%s) * 1000 + 6000 ))
 debug --es do schedule --es json "'[{\"at\":$due,\"title\":\"Test video\"}]'"
 sleep 2
-adb shell dumpsys alarm | tr -d '\r' | grep -q "$PKG" && ok "alarm is set for the scheduled download" || bad "alarm is set for the scheduled download" "not in dumpsys alarm"
+alarms="$(adb shell dumpsys alarm | tr -d '\r')"   # kept in a variable: "grep -q" would break the pipe under pipefail
+case "$alarms" in *"$PKG"*) found=1 ;; *) found=0 ;; esac
+[ "$found" = 1 ] && ok "alarm is set for the scheduled download" || bad "alarm is set for the scheduled download" "not in dumpsys alarm"
 for _ in $(seq 1 12); do sleep 5; out="$(posted)"; case "$out" in *"scheduled download is ready"*) break ;; esac; done
 case "$out" in *"scheduled download is ready"*) ok "\"ready\" shows when a scheduled download is due" ;; *) bad "\"ready\" shows when a scheduled download is due" "$(echo "$out" | head -8)" ;; esac
 case "$out" in *"Test video"*) ok "it names the download" ;; *) bad "it names the download" "$(echo "$out" | head -8)" ;; esac
