@@ -1,15 +1,20 @@
 PASS the downloader starts
-      up after 8s: yt-dlp 2026.12.12, ffmpeg True, js runtime quickjs
+      up after 10s: yt-dlp 2026.12.12, ffmpeg True, js runtime quickjs
 PASS android mode on
 PASS yt-dlp is there
 PASS ffmpeg found
 PASS JavaScript runtime found
 PASS refuses requests without the key
 PASS refuses a wrong key
-FAIL reads a direct video link (HTTPS works)  [{"ok": false, "error": {"code": "bad_url", "message": "That address could not be found."}}]
-FAIL lists formats  [{"ok": false, "error": {"code": "bad_url", "message": "That address could not be found."}}]
-INFO YouTube link read: False  {"ok": false, "error": {"code": "bad_url", "message": "That address could not be found."}}
+PASS reads a direct video link (HTTPS works)
+PASS lists formats
+PASS download accepted
+PASS video download finishes
+PASS video is in the phone's Movies folder
+PASS mp3 conversion finishes (ffmpeg)
+PASS mp3 is in the phone's Music folder
+INFO YouTube link read: False  {"ok": false, "error": {"code": "bot_check", "message": "YouTube is asking this server to prove it is not a bot. The server owner needs to add cookies or a proxy (see backend/README.md)."}}
 
-FAILED: reads a direct video link (HTTPS works), lists formats
-INFO no Downloading notification was caught during the downloads (they may be too short)
+All checks passed
+INFO a Downloading notification was shown during the downloads
 PASS no notification after the downloads finish
