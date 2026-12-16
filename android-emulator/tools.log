@@ -1,7 +1,7 @@
-programs in /data/app/~~MmnEZKEaaVquhhggQqs-7g==/app.ksdev.vidaud-Q3LZULFQa8mcYiXErJyn-Q==/lib/x86_64:
+programs in /data/app/~~FXkDP3bRkQTmxU3CqYnHzw==/app.ksdev.vidaud-QIg4q3ac78UUN9XpmBE7WA==/lib/x86_64:
 total 33960
-drwxr-xr-x 2 system system     4096 2026-12-16 18:22 .
-drwxr-xr-x 3 system system     4096 2026-12-16 18:22 ..
+drwxr-xr-x 2 system system     4096 2026-12-16 18:28 .
+drwxr-xr-x 3 system system     4096 2026-12-16 18:28 ..
 -rwxr-xr-x 1 system system   163480 1981-01-01 01:01 libchaquopy_java.so
 -rwxr-xr-x 1 system system     3424 1981-01-01 01:01 libcrypto_chaquopy.so
 -rwxr-xr-x 1 system system  3788656 1981-01-01 01:01 libcrypto_python.so
