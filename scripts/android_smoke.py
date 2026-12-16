@@ -75,7 +75,13 @@ check("refuses requests without the key", status == 401, str(status))
 status, _ = call("/api/info", {"url": SAMPLE, "generic": True}, key="wrong")
 check("refuses a wrong key", status == 401, str(status))
 
-status, info = call("/api/info", {"url": SAMPLE, "generic": True})
+# The emulator's network can need a moment after boot: retry while the name is "not found".
+for _attempt in range(6):
+    status, info = call("/api/info", {"url": SAMPLE, "generic": True})
+    if status == 200 or "could not be found" not in json.dumps(info):
+        break
+    print(f"      network not ready yet (try {_attempt + 1}), waiting 10 s")
+    time.sleep(10)
 check("reads a direct video link (HTTPS works)", status == 200 and bool(info.get("title")), json.dumps(info)[:300])
 formats = info.get("video") or []
 check("lists formats", bool(formats), json.dumps(info)[:300])

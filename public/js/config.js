@@ -16,7 +16,7 @@ export const firebaseConfig = {
 // Where the Python backend (backend/) is running, no trailing slash.
 // Example for Hugging Face Spaces: "https://kaviru-vidaud-api.hf.space"
 // People can also override this in Settings > Server.
-// Where the Windows installer (and later the Android app) is published.
+// Where the Windows installer and the Android app is published.
 export const GITHUB_REPO = "ksdev-67/Vid-Aud-dl";
 
 export const DEFAULT_API_BASE = "https://YOUR-SPACE-NAME.hf.space";

@@ -115,20 +115,46 @@ The Windows app carries its own downloader, so nothing has to be hosted. It is t
 3. The Windows app shell is built and packed into the installer (`VidAud_<version>_x64-setup.exe`).
 4. The installer is installed silently, and the installed copy is tested again, including starting the real app and making sure the downloader stops when the app closes.
 
-To get an installer: **Actions → Windows app → Run workflow**, then open the finished run and download *VidAud-windows-installer*. To publish one for the website's **Get the app** page, run the same workflow with **Publish as a release** ticked (it creates the release and attaches the installer), or push a tag:
+To get just an installer to try: **Actions → Windows app → Run workflow**, then open the finished run and download *VidAud-windows-installer*.
 
-```bash
-git tag v1.1.0
-git push origin v1.1.0
-```
+To publish both apps for the website's **Get the app** page, use the single **Release VidAud** workflow (next section).
 
-The website button finds the newest release by itself (the repository must be public for that). The installer is not code-signed yet, so Windows shows "Windows protected your PC": choose **More info**, then **Run anyway**.
+The installer is not code-signed yet, so Windows shows "Windows protected your PC": choose **More info**, then **Run anyway**. The installer is one step: it shows a dark VidAud header and a progress bar, then opens the app. While the downloader starts, a small VidAud start-up window is shown, and the main window appears when it is ready.
 
 `.github/workflows/website.yml` publishes `public/` to Firebase Hosting. Add the repository secret `FIREBASE_SERVICE_ACCOUNT` once, then run it from the Actions tab.
 
-### Android
+## Android app (no server)
 
-Not built yet. It is planned the same way (the downloader runs on the phone), with one risk: YouTube needs a JavaScript runtime that is hard to get on Android, so YouTube may be unreliable there while other sites work. The Android library that would be used is GPL-3.0, so that app's source has to be public.
+The Android app is the same web app inside a WebView, with the downloader running inside the app (Python through Chaquopy, yt-dlp, FFmpeg and QuickJS). Nothing is hosted.
+
+- The phone layout is always used: a bottom tab bar, no side menu.
+- Files are saved to **Movies/VidAud** and **Music/VidAud** through MediaStore, so they show up in Gallery and music apps. **View** opens the file itself.
+- Sharing a link from YouTube or Instagram to VidAud opens it on the right page.
+- A notification (*Downloading N files*, with a Stop button) shows only while downloads are running. Nothing is shown while the app is idle or closed.
+- A scheduled download shows *VidAud: a scheduled download is ready* at its time, only if the app is not open. Tap it to open VidAud, which then starts the download. Scheduled items still start from the page, so nothing downloads while the app is fully closed.
+- The server starts as soon as the app opens (warm-up, cached extractors, IPv4 first, 10 second network timeout), and a slow site shows a *Still reading…* hint with a way to cancel.
+- Two versions are built: `arm64-v8a` (every current phone, the release APK) and `x86_64` (the test build for the emulator).
+
+### Building it on GitHub
+
+`.github/workflows/android.yml` runs on every push that touches `android/` or `backend/`:
+
+1. **Build FFmpeg and QuickJS** (`scripts/build-android-native.sh`, cached): FFmpeg 7.1 built as LGPL (no GPL or non-free parts) with LAME for MP3, and QuickJS-ng for YouTube's JavaScript.
+2. **Build the APK** with Gradle (release for arm64, debug for x86_64).
+3. **Test on an emulator**: the app is started, a link is read, a file is downloaded, MP3 conversion and the JavaScript runtime are checked, then the notification and schedule behaviour. Screenshots and logs are pushed to the `ci-logs` branch.
+4. The release job is manual only.
+
+The APK is signed with `android/vidaud-dev.keystore`. To use your own key, add the repository secrets `VIDAUD_KEYSTORE` (base64 of the keystore file), `VIDAUD_KEYSTORE_PASSWORD`, `VIDAUD_KEY_ALIAS` and `VIDAUD_KEY_PASSWORD`. Updates only install over an earlier APK if both were signed with the same key.
+
+**YouTube on Android** depends on QuickJS solving YouTube's challenge. It is tested for startup only; YouTube blocks data-centre addresses, so a real phone is the only true test. Instagram, other sites and direct video links do not need it.
+
+## Releasing both apps
+
+**Actions → Release VidAud → Run workflow** (on a phone, open the page in your browser's *Desktop site* mode). Type the tag, for example `v1.2.0`, and run it. It builds the Windows installer and the Android APK in parallel, then creates one GitHub release with both files. The website's **Get the app** page reads the newest release by itself, so nothing else has to change. The repository must be public for that.
+
+## Third-party software
+
+VidAud uses and ships: **yt-dlp** (Unlicense), **FFmpeg** (a separate program the app starts; Android: LGPL build without GPL or non-free parts, configuration in `scripts/build-android-native.sh`; Windows: the GPL build from yt-dlp/FFmpeg-Builds, whose source is at ffmpeg.org and github.com/yt-dlp/FFmpeg-Builds), **LAME** (LGPL, MP3 encoding on Android), **QuickJS-ng** (MIT), **Deno** (MIT, Windows), **Python** (PSF), **Chaquopy** (MIT, Android) and **Tauri** (MIT or Apache-2.0, Windows). Their licences allow this use.
 
 ## Try it without yt-dlp
 
