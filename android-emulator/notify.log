@@ -1,4 +1,4 @@
-    topResumedActivity=ActivityRecord{7812c3b u0 app.ksdev.vidaud/.MainActivity} t9}
+    topResumedActivity=ActivityRecord{41c339d u0 app.ksdev.vidaud/.MainActivity} t9}
 PASS no notification while idle
 Broadcast completed: result=0
 PASS download in progress is shown

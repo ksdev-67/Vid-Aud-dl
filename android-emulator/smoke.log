@@ -1,5 +1,5 @@
 PASS the downloader starts
-      up after 5s: yt-dlp 2026.12.12, ffmpeg True, js runtime quickjs
+      up after 7s: yt-dlp 2026.12.12, ffmpeg True, js runtime quickjs
 PASS android mode on
 PASS yt-dlp is there
 PASS ffmpeg found

@@ -1,167 +1,183 @@
-12-16 18:28:48.817   875   875 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:18.099   486   543 V BackupManagerService: [UserID:0] restoreAtInstall pkg=app.ksdev.vidaud token=1 restoreSet=0
-12-16 18:29:18.128   960   960 D MediaPlayerList: Name of package changed: app.ksdev.vidaud
-12-16 18:29:18.154   486   739 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='app.ksdev.vidaud'}
-12-16 18:29:18.253   987   987 D CarrierSvcBindHelper: onPackageAdded: app.ksdev.vidaud
-12-16 18:29:18.311   486  1902 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ksdev.vidaud/.MainActivity (has extras)} from uid 2000
-12-16 18:29:18.577   987   987 D ImsResolver: maybeAddedImsService, packageName: app.ksdev.vidaud
-12-16 18:29:18.680   486  2268 D CoreBackPreview: Window{e1ef3c9 u0 Splash Screen app.ksdev.vidaud}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@71320fc, mPriority=0}
-12-16 18:29:18.897  3644  3644 I pp.ksdev.vidaud: Late-enabling -Xcheck:jni
-12-16 18:29:19.091  3644  3644 I pp.ksdev.vidaud: Using CollectorTypeCC GC.
-12-16 18:29:19.091  3644  3644 W pp.ksdev.vidaud: Unexpected CPU variant for x86: x86_64.
-12-16 18:29:19.091  3644  3644 W pp.ksdev.vidaud: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-16 18:29:19.133   960   960 D MediaPlayerList: Name of package changed: app.ksdev.vidaud
-12-16 18:29:19.218   486   521 I ActivityManager: Start proc 3644:app.ksdev.vidaud/u0a174 for next-top-activity {app.ksdev.vidaud/app.ksdev.vidaud.MainActivity}
-12-16 18:29:19.323   486  1576 W BackupTransportManager: Package app.ksdev.vidaud enabled setting: 0
-12-16 18:29:19.469  3644  3644 W ziparchive: Unable to open '/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/base.dm': No such file or directory
-12-16 18:29:19.470  3644  3644 W ziparchive: Unable to open '/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/base.dm': No such file or directory
-12-16 18:29:19.629  3644  3644 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/lib/x86_64:/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.ksdev.vidaud
-12-16 18:29:19.655  3644  3644 V GraphicsEnvironment: ANGLE Developer option for 'app.ksdev.vidaud' set to: 'default'
-12-16 18:29:19.655  3644  3644 V GraphicsEnvironment: ANGLE GameManagerService for app.ksdev.vidaud: false
-12-16 18:29:19.781   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{2f7b09 com.google.android.apps.messaging/10112} BLOCKED
-12-16 18:29:19.781   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{daa510e com.google.android.gm/10144} BLOCKED
-12-16 18:29:19.781   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{50af72f com.google.android.partnersetup/10104} BLOCKED
-12-16 18:29:19.781   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{a55c13c com.android.remoteprovisioner/10150} BLOCKED
-12-16 18:29:19.782   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{7cbbec5 com.google.android.cellbroadcastreceiver/10161} BLOCKED
-12-16 18:29:19.990  3644  3644 W pp.ksdev.vidaud: Entry not found
-12-16 18:29:19.999   987   987 D CarrierSvcBindHelper: onPackageModified: app.ksdev.vidaud
-12-16 18:29:20.048  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
-12-16 18:29:20.051  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
-12-16 18:29:20.051  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
-12-16 18:29:20.051  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-16 18:29:20.051  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-16 18:29:20.131  3644  3712 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ksdev.vidaud/app_webview/variations_seed_new"
-12-16 18:29:20.133  3644  3712 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ksdev.vidaud/app_webview/variations_seed"
-12-16 18:29:20.419   486  2165 I ActivityManager: Start proc 3720:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.ksdev.vidaud/org.chromium.content.app.SandboxedProcessService0:0}
-12-16 18:29:20.653  3644  3749 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-16 18:29:20.657  3644  3749 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.ksdev.vidaud/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
-12-16 18:29:20.657  3644  3749 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-16 18:29:20.707   987   987 D ImsResolver: maybeAddedImsService, packageName: app.ksdev.vidaud
-12-16 18:29:20.762   486  1507 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{78940a2 com.google.android.as/10117} BLOCKED
-12-16 18:29:20.807  3644  3644 W pp.ksdev.vidaud: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
-12-16 18:29:20.918   486  2166 D CoreBackPreview: Window{7eaac68 u0 app.ksdev.vidaud/app.ksdev.vidaud.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2f22714, mPriority=0}
-12-16 18:29:21.295  3644  3644 W vidaud-start: type=1400 audit(0.0:19): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/zlib.so" dev="dm-34" ino=132327 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.395  3644  3644 W vidaud-start: type=1400 audit(0.0:20): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-34" ino=132315 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.399  3644  3644 W vidaud-start: type=1400 audit(0.0:21): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_ctypes.so" dev="dm-34" ino=132299 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.399  3644  3644 W vidaud-start: type=1400 audit(0.0:22): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_struct.so" dev="dm-34" ino=132323 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.415  3644  3644 W vidaud-start: type=1400 audit(0.0:23): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_bz2.so" dev="dm-34" ino=132319 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.415  3644  3644 W vidaud-start: type=1400 audit(0.0:24): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_lzma.so" dev="dm-34" ino=132322 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.431  3644  3644 W vidaud-start: type=1400 audit(0.0:25): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_datetime.so" dev="dm-34" ino=132326 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:21.603  3644  3644 W vidaud-start: type=1400 audit(0.0:26): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/math.so" dev="dm-34" ino=132316 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.407   486   509 W ziparchive: Unable to open '/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/base.dm': No such file or directory
-12-16 18:29:22.415   486   509 I ActivityTaskManager: Displayed app.ksdev.vidaud/.MainActivity: +4s60ms
-12-16 18:29:22.503  3644  3644 W vidaud-start: type=1400 audit(0.0:32): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_posixsubprocess.so" dev="dm-34" ino=132382 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.589   486  2165 D CoreBackPreview: Window{e1ef3c9 u0 Splash Screen app.ksdev.vidaud}: Setting back callback null
-12-16 18:29:22.591   486   832 W InputManager-JNI: Input channel object 'e1ef3c9 Splash Screen app.ksdev.vidaud (client)' was disposed without first being removed with the input manager!
-12-16 18:29:22.608  1568  1568 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=9, reason=app.ksdev.vidaud is added]
-12-16 18:29:22.619  3644  3644 W vidaud-start: type=1400 audit(0.0:33): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/select.so" dev="dm-34" ino=132397 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.683  3644  3644 W vidaud-start: type=1400 audit(0.0:34): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_hashlib.so" dev="dm-34" ino=131838 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.739  3644  3644 W vidaud-start: type=1400 audit(0.0:35): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_blake2.so" dev="dm-34" ino=132419 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.827  3644  3644 W vidaud-start: type=1400 audit(0.0:36): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_socket.so" dev="dm-34" ino=132436 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
-12-16 18:29:22.935  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.ksdev.vidaud fieldId=-1 fieldName=null extras=null}, false)
-12-16 18:29:23.637  3644  3907 I python.stdout: [vidaud] ffmpeg: /data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/lib/x86_64/libffmpeg.so; quickjs: /data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/lib/x86_64/libqjs.so
-12-16 18:29:23.668  3644  3773 I python.stdout: [vidaud] server starting on 127.0.0.1:18123
-12-16 18:29:23.701  3644  3907 I python.stdout: [vidaud] yt-dlp's view of QuickJS: JsRuntimeInfo(name='quickjs-ng', path='/data/app/~~og6YJwtn32m-JzBDFoaGTw==/app.ksdev.vidaud-ysgXEUbRgw7IFHlA49bLRg==/lib/x86_64/libqjs.so', version='0.18.0', version_tuple=(0, 18, 0), supported=True)
-12-16 18:29:23.675  3909  3909 W libqjs.so: type=1400 audit(0.0:52): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:23.687  3909  3909 W libqjs.so: type=1400 audit(0.0:53): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:23.753  3644  3905 W python.stderr: 2026-12-16 18:29:23,751 INFO VidAud API 1.2.0 ready (auth=False, ffmpeg=True, js=quickjs)
-12-16 18:29:23.687  3909  3909 W libqjs.so: type=1400 audit(0.0:54): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:23.687  3909  3909 W libqjs.so: type=1400 audit(0.0:55): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:23.910  3644  3750 W pp.ksdev.vidaud: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
-12-16 18:29:25.066  3720  3932 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-16 18:29:25.066  3720  3932 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-16 18:29:25.296  3720  3932 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-16 18:29:25.296  3720  3932 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-16 18:29:25.616  3644  3908 I python.stdout: [vidaud] yt-dlp ready in 1.9s
-12-16 18:29:25.643  3979  3979 W libffmpeg.so: type=1400 audit(0.0:60): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:25.643  3979  3979 W libffmpeg.so: type=1400 audit(0.0:61): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:25.643  3979  3979 W libffmpeg.so: type=1400 audit(0.0:62): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:25.643  3979  3979 W libffmpeg.so: type=1400 audit(0.0:63): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:27.305  3644  4028 D ProfileInstaller: Installing profile for app.ksdev.vidaud
-12-16 18:29:27.945  1060  3894 I FontLog : Package app.ksdev.vidaud has no metadata [CONTEXT service_id=132 ]
-12-16 18:29:27.977  1280  4073 I BlockstoreStorage: Clearing Blockstore Data for package app.ksdev.vidaud [CONTEXT service_id=258 ]
-12-16 18:29:29.859  4170  4170 W libffprobe.so: type=1400 audit(0.0:68): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:29.867  4170  4170 W libffprobe.so: type=1400 audit(0.0:69): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:29.867  4170  4170 W libffprobe.so: type=1400 audit(0.0:70): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:29.867  4170  4170 W libffprobe.so: type=1400 audit(0.0:71): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:30.136   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{7655713 com.google.android.googlequicksearchbox/10119} BLOCKED
-12-16 18:29:30.137   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{2600d50 com.google.android.apps.messaging/10112} BLOCKED
-12-16 18:29:30.137   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{2d43b49 com.google.android.settings.intelligence/10107} BLOCKED
-12-16 18:29:31.146   486   486 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
-12-16 18:29:31.329   486   486 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
-12-16 18:29:33.279  4474  4474 W libqjs.so: type=1400 audit(0.0:82): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:33.287  4474  4474 W libqjs.so: type=1400 audit(0.0:83): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:33.287  4474  4474 W libqjs.so: type=1400 audit(0.0:84): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.087  4749  4749 W libqjs.so: type=1400 audit(0.0:88): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.087  4749  4749 W libqjs.so: type=1400 audit(0.0:89): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.087  4749  4749 W libqjs.so: type=1400 audit(0.0:90): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.087  4749  4749 W libqjs.so: type=1400 audit(0.0:91): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.191  4756  4756 W libqjs.so: type=1400 audit(0.0:92): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.191  4756  4756 W libqjs.so: type=1400 audit(0.0:93): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.191  4756  4756 W libqjs.so: type=1400 audit(0.0:94): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:37.191  4756  4756 W libqjs.so: type=1400 audit(0.0:95): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
-12-16 18:29:38.226   486   811 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{a9c6f43 com.google.android.gm/10144} BLOCKED
-12-16 18:29:40.681   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{46f9d6b com.google.android.youtube/10138} BLOCKED
-12-16 18:29:40.681   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{13ed0c8 com.google.android.googlequicksearchbox/10119} BLOCKED
-12-16 18:29:40.681   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{e0c0561 com.google.android.apps.messaging/10112} BLOCKED
-12-16 18:29:40.681   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{ec80886 com.android.camera2/10142} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{b68a547 com.google.android.gm/10144} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{9d43174 com.google.android.apps.docs/10123} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{f916f7d com.google.android.apps.maps/10141} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{a22969d com.google.android.apps.photos/10140} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{87eddd1 com.google.android.calendar/10122} BLOCKED
-12-16 18:29:40.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{50c2712 com.android.remoteprovisioner/10150} BLOCKED
-12-16 18:29:41.017   486  1050 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{28b4afd com.google.android.settings.intelligence/10107} BLOCKED
-12-16 18:29:41.018   486  2782 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{2d633f2 com.google.android.settings.intelligence/10107} BLOCKED
-12-16 18:29:41.771   486  1914 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ksdev.vidaud/.MainActivity} from uid 2000
-12-16 18:29:41.926   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{3f9fcc7 com.google.android.projection.gearhead/10108} BLOCKED
-12-16 18:29:43.157   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{6d35319 com.google.android.gm/10144} BLOCKED
-12-16 18:29:43.157   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{9a22fde com.google.android.setupwizard/10115} BLOCKED
-12-16 18:29:43.157   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{85835bf com.google.android.settings.intelligence/10107} BLOCKED
-12-16 18:29:43.884  5033  5033 I HibernationPolicy: Usage stats for user 0: {com.google.android.networkstack.tethering=Wed Dec 16 18:28:49 UTC 2026, com.android.cts.priv.ctsshim=Thu Jan 01 00:00:00 UTC 1970, com.google.android.youtube=Wed Dec 16 18:28:58 UTC 2026, com.android.internal.display.cutout.emulation.corner=Thu Jan 01 00:00:00 UTC 1970, com.google.android.ext.services=Wed Dec 16 18:28:49 UTC 2026, com.android.internal.display.cutout.emulation.double=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.telephony=Thu Jan 01 00:00:00 UTC 1970, com.android.dynsystem=Thu Jan 01 00:00:00 UTC 1970, com.google.android.googlequicksearchbox=Wed Dec 16 18:29:29 UTC 2026, com.google.android.cellbroadcastservice=Wed Dec 16 18:28:50 UTC 2026, com.android.providers.calendar=Wed Dec 16 18:29:14 UTC 2026, com.android.providers.media=Wed Dec 16 18:28:56 UTC 2026, com.google.android.onetimeinitializer=Thu Jan 01 00:00:00 UTC 1970, com.google.android.ext.shared=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.gestural_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpapercropper=Thu Jan 01 00:00:00 UTC 1970, com.android.managedprovisioning.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_3_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.simappdialog.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.externalstorage=Thu Jan 01 00:00:00 UTC 1970, com.android.htmlviewer=Thu Jan 01 00:00:00 UTC 1970, com.android.companiondevicemanager=Thu Jan 01 00:00:00 UTC 1970, com.android.mms.service=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.downloads=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.messaging=Wed Dec 16 18:29:40 UTC 2026, com.google.android.soundpicker=Thu Jan 01 00:00:00 UTC 1970, app.ksdev.vidaud=Wed Dec 16 18:29:19 UTC 2026, com.breel.wallpapers18=Thu Jan 01 00:00:00 UTC 1970, com.google.android.marvin.talkbackoverlay=Thu Jan 01 00:00:00 UTC 1970, com.google.android.configupdater=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3a_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6_pro=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7_pro=Thu Jan 01 00:00:00 UTC 1970, com.google.android.providers.media.module=Wed Dec 16 18:29:29 UTC 2026, com.android.internal.emulation.pixel_3a=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4a=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6a=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googlewebview=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.plugin.globalactions.wallet=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.downloads.ui=Thu Jan 01 00:00:00 UTC 1970, com.google.android.hotspot2.osulogin=Thu Jan 01 00:00:00 UTC 1970, com.android.vending=Thu Jan 01 00:00:00 UTC 1970, com.android.pacprocessor=Thu Jan 01 00:00:00 UTC 1970, com.android.simappdialog=Thu Jan 01 00:00:00 UTC 1970, com.google.android.adservices.api=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.hole=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.tall=Thu Jan 01 00:00:00 UTC 1970, com.android.certinstaller=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig=Wed Dec 16 18:28:56 UTC 2026, com.google.android.marvin.talkback=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.threebutton=Thu Jan 01 00:00:00 UTC 1970, android=Thu Jan 01 00:00:00 UTC 1970, com.google.android.sdksandbox=Thu Jan 01 00:00:00 UTC 1970, com.android.egg=Thu Jan 01 00:00:00 UTC 1970, com.android.mtp=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc=Thu Jan 01 00:00:00 UTC 1970, com.android.ons=Wed Dec 16 18:28:54 UTC 2026, com.android.stk=Wed Dec 16 18:28:52 UTC 2026, com.android.backupconfirm=Thu Jan 01 00:00
-12-16 18:29:51.258  4701  4701 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:51.912  5593  5593 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:52.672  5626  5626 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:52.935  5648  5648 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:53.776  5702  5702 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:54.238  5725  5725 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:54.618  5745  5745 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:54.853  5764  5764 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.099  5783  5783 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.285  5802  5802 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.454  5820  5820 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.676  5838  5838 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.825  5855  5855 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:55.998  5874  5874 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:56.181  5895  5895 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:56.271  5913  5913 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:56.391  5931  5931 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:56.505  5952  5952 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:29:59.180   486  2742 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{24d7da7 com.google.android.settings.intelligence/10107} BLOCKED
-12-16 18:29:59.373   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{6b20a6f com.google.android.as/10117} BLOCKED
-12-16 18:30:02.646  6143  6143 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:02.774  6166  6166 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:02.904  6184  6184 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:03.204  6203  6203 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:03.278  6221  6221 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:03.400  6240  6240 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:07.581  6333  6333 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:07.736  6359  6359 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:08.847  6379  6379 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:11.482  6438  6438 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:11.572  6462  6462 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:13.044  6511  6511 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:13.102  6529  6529 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:13.397  6561  6561 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:25.562   486   486 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
-12-16 18:30:25.669  6977  6977 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:25.924  6998  6998 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:27.682   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{e8a14a9 com.google.android.apps.messaging/10112} BLOCKED
-12-16 18:30:32.856  7196  7196 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:36.747  7243  7243 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:36.846  7261  7261 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:36.893  7278  7278 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:40.376  7329  7329 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:40.461  7346  7346 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:40.554  7363  7363 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-16 18:30:42.940   486   543 I AppsFilter: interaction: PackageSetting{ca57410 app.ksdev.vidaud/10174} -> PackageSetting{bd65a27 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-17 05:31:24.722   887   887 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:31:46.514   484   542 V BackupManagerService: [UserID:0] restoreAtInstall pkg=app.ksdev.vidaud token=1 restoreSet=0
+12-17 05:31:46.978   484  2096 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ksdev.vidaud/.MainActivity (has extras)} from uid 2000
+12-17 05:31:47.625  3389  3389 I pp.ksdev.vidaud: Late-enabling -Xcheck:jni
+12-17 05:31:47.664   484   734 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='app.ksdev.vidaud'}
+12-17 05:31:47.674   955   955 D MediaPlayerList: Name of package changed: app.ksdev.vidaud
+12-17 05:31:47.796  3389  3389 I pp.ksdev.vidaud: Using CollectorTypeCC GC.
+12-17 05:31:47.797  3389  3389 W pp.ksdev.vidaud: Unexpected CPU variant for x86: x86_64.
+12-17 05:31:47.797  3389  3389 W pp.ksdev.vidaud: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-17 05:31:47.835   484   519 I ActivityManager: Start proc 3389:app.ksdev.vidaud/u0a174 for next-top-activity {app.ksdev.vidaud/app.ksdev.vidaud.MainActivity}
+12-17 05:31:48.037   484  2019 D CoreBackPreview: Window{8182989 u0 Splash Screen app.ksdev.vidaud}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6ae80c1, mPriority=0}
+12-17 05:31:48.472  3389  3389 W ziparchive: Unable to open '/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/base.dm': No such file or directory
+12-17 05:31:48.472  3389  3389 W ziparchive: Unable to open '/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/base.dm': No such file or directory
+12-17 05:31:48.789  3389  3389 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/lib/x86_64:/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.ksdev.vidaud
+12-17 05:31:48.851   990   990 D CarrierSvcBindHelper: onPackageAdded: app.ksdev.vidaud
+12-17 05:31:48.893  3389  3389 V GraphicsEnvironment: ANGLE Developer option for 'app.ksdev.vidaud' set to: 'default'
+12-17 05:31:48.993  3389  3389 V GraphicsEnvironment: ANGLE GameManagerService for app.ksdev.vidaud: false
+12-17 05:31:49.699  3389  3389 W pp.ksdev.vidaud: Entry not found
+12-17 05:31:49.761  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-17 05:31:49.761  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-17 05:31:49.761  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-17 05:31:49.762  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-17 05:31:49.762  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-17 05:31:49.800  3389  3489 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ksdev.vidaud/app_webview/variations_seed_new"
+12-17 05:31:49.801  3389  3489 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ksdev.vidaud/app_webview/variations_seed"
+12-17 05:31:49.887   484   519 I ActivityManager: Start proc 3507:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.ksdev.vidaud/org.chromium.content.app.SandboxedProcessService0:0}
+12-17 05:31:49.893   955   955 D MediaPlayerList: Name of package changed: app.ksdev.vidaud
+12-17 05:31:50.165   484  1591 W BackupTransportManager: Package app.ksdev.vidaud enabled setting: 0
+12-17 05:31:50.364   990   990 D ImsResolver: maybeAddedImsService, packageName: app.ksdev.vidaud
+12-17 05:31:50.367  3389  3503 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.ksdev.vidaud/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-17 05:31:50.367  3389  3503 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-17 05:31:50.367  3389  3504 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.ksdev.vidaud/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-17 05:31:50.367  3389  3504 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-17 05:31:50.576   990   990 D CarrierSvcBindHelper: onPackageModified: app.ksdev.vidaud
+12-17 05:31:50.592   990   990 D ImsResolver: maybeAddedImsService, packageName: app.ksdev.vidaud
+12-17 05:31:50.647   484  1244 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{5b49b6f com.google.android.as/10117} BLOCKED
+12-17 05:31:50.676  3389  3389 W pp.ksdev.vidaud: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-17 05:31:50.760   484  1804 D CoreBackPreview: Window{35f67d6 u0 app.ksdev.vidaud/app.ksdev.vidaud.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be06944, mPriority=0}
+12-17 05:31:50.852   484  1495 W InputManager-JNI: Input channel object '35f67d6 app.ksdev.vidaud/app.ksdev.vidaud.MainActivity (client)' was disposed without first being removed with the input manager!
+12-17 05:31:50.882   484   815 E WindowManager: setOnBackInvokedCallback(): No window state for package:app.ksdev.vidaud
+12-17 05:31:50.993   484  2023 D CoreBackPreview: Window{4b56c5 u0 app.ksdev.vidaud/app.ksdev.vidaud.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8eaabe6, mPriority=0}
+12-17 05:31:51.212  3389  3389 W vidaud-start: type=1400 audit(0.0:15): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/zlib.so" dev="dm-34" ino=132102 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:51.600  3389  3389 W vidaud-start: type=1400 audit(0.0:16): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-34" ino=132085 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:51.616  3389  3389 W vidaud-start: type=1400 audit(0.0:17): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_ctypes.so" dev="dm-34" ino=132090 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:51.800  3389  3389 W vidaud-start: type=1400 audit(0.0:18): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_struct.so" dev="dm-34" ino=132096 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:51.936  3389  3389 W vidaud-start: type=1400 audit(0.0:19): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_bz2.so" dev="dm-34" ino=132094 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.186   484  2030 I WindowManager: finishDrawing of relaunch: Window{4b56c5 u0 app.ksdev.vidaud/app.ksdev.vidaud.MainActivity} 4247ms
+12-17 05:31:51.936  3389  3389 W vidaud-start: type=1400 audit(0.0:20): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_lzma.so" dev="dm-34" ino=132095 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.044  3389  3389 W vidaud-start: type=1400 audit(0.0:21): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/bootstrap-native/x86_64/_datetime.so" dev="dm-34" ino=132100 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.366   484   507 W ziparchive: Unable to open '/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/base.dm': No such file or directory
+12-17 05:31:52.367   484   507 I ActivityTaskManager: Displayed app.ksdev.vidaud/.MainActivity: +5s274ms
+12-17 05:31:52.401  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.ksdev.vidaud fieldId=-1 fieldName=null extras=null}, false)
+12-17 05:31:52.494   484  1804 D CoreBackPreview: Window{8182989 u0 Splash Screen app.ksdev.vidaud EXITING}: Setting back callback null
+12-17 05:31:52.522   484  2024 W InputManager-JNI: Input channel object '8182989 Splash Screen app.ksdev.vidaud (client)' was disposed without first being removed with the input manager!
+12-17 05:31:52.744  3389  3389 W vidaud-start: type=1400 audit(0.0:30): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_hashlib.so" dev="dm-34" ino=132129 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.772  3389  3389 W vidaud-start: type=1400 audit(0.0:31): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_blake2.so" dev="dm-34" ino=132130 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.816  3389  3389 W vidaud-start: type=1400 audit(0.0:32): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_socket.so" dev="dm-34" ino=132131 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.836  3389  3389 W vidaud-start: type=1400 audit(0.0:33): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/array.so" dev="dm-34" ino=132132 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:52.868  3389  3389 W vidaud-start: type=1400 audit(0.0:34): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_ssl.so" dev="dm-34" ino=132133 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:53.784  3389  3389 W vidaud-start: type=1400 audit(0.0:46): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/_elementtree.so" dev="dm-34" ino=132229 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:53.804  3389  3389 W vidaud-start: type=1400 audit(0.0:47): avc: granted { execute } for path="/data/data/app.ksdev.vidaud/files/chaquopy/AssetFinder/stdlib-x86_64/pyexpat.so" dev="dm-34" ino=132233 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.ksdev.vidaud
+12-17 05:31:53.956  3389  3713 I python.stdout: [vidaud] ffmpeg: /data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/lib/x86_64/libffmpeg.so; quickjs: /data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/lib/x86_64/libqjs.so
+12-17 05:31:53.958  3389  3583 I python.stdout: [vidaud] server starting on 127.0.0.1:18123
+12-17 05:31:53.960  3716  3716 W libqjs.so: type=1400 audit(0.0:48): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:53.976  3389  3713 I python.stdout: [vidaud] yt-dlp's view of QuickJS: JsRuntimeInfo(name='quickjs-ng', path='/data/app/~~cJtSxVmNyktMYoI6TTc5fQ==/app.ksdev.vidaud-hxoO1iuxT4APN667IFoaog==/lib/x86_64/libqjs.so', version='0.18.0', version_tuple=(0, 18, 0), supported=True)
+12-17 05:31:53.981  3389  3711 W python.stderr: 2026-12-17 05:31:53,981 INFO VidAud API 1.2.0 ready (auth=False, ffmpeg=True, js=quickjs)
+12-17 05:31:53.960  3716  3716 W libqjs.so: type=1400 audit(0.0:49): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:53.960  3716  3716 W libqjs.so: type=1400 audit(0.0:50): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:54.083  3389  3519 W pp.ksdev.vidaud: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-17 05:31:54.316  3389  3715 I python.stdout: [vidaud] yt-dlp ready in 0.4s
+12-17 05:31:54.495   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{fbe9173 com.google.android.apps.messaging/10112} BLOCKED
+12-17 05:31:54.524   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{6672830 com.google.android.gm/10145} BLOCKED
+12-17 05:31:54.570   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{f0ec11d com.google.android.cellbroadcastreceiver/10159} BLOCKED
+12-17 05:31:55.585  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:55.585  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:55.832  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:55.832  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:55.984  3850  3850 W libffmpeg.so: type=1400 audit(0.0:52): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:55.984  3850  3850 W libffmpeg.so: type=1400 audit(0.0:53): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:56.111  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:56.114  3507  3731 E chromium: [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-17 05:31:55.984  3850  3850 W libffmpeg.so: type=1400 audit(0.0:54): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:55.984  3850  3850 W libffmpeg.so: type=1400 audit(0.0:55): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:31:58.203  3389  3920 D ProfileInstaller: Installing profile for app.ksdev.vidaud
+12-17 05:31:58.246  3389  3400 W pp.ksdev.vidaud: Cleared Reference was only reachable from finalizer (only reported once)
+12-17 05:31:58.268  3389  3400 I pp.ksdev.vidaud: Background concurrent copying GC freed 63323(4136KB) AllocSpace objects, 30(15MB) LOS objects, 49% free, 3816KB/7632KB, paused 6.936ms,13us total 279.230ms
+12-17 05:32:00.160  4006  4006 W libffprobe.so: type=1400 audit(0.0:56): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:00.160  4006  4006 W libffprobe.so: type=1400 audit(0.0:57): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:00.160  4006  4006 W libffprobe.so: type=1400 audit(0.0:58): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:00.160  4006  4006 W libffprobe.so: type=1400 audit(0.0:59): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:01.064   484   484 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
+12-17 05:32:01.226   484   484 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
+12-17 05:32:01.976  1573  1573 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=91, reason=app.ksdev.vidaud is added]
+12-17 05:32:02.523  1290  2866 I BlockstoreStorage: Clearing Blockstore Data for package app.ksdev.vidaud [CONTEXT service_id=258 ]
+12-17 05:32:02.564  1071  3806 I FontLog : Package app.ksdev.vidaud has no metadata [CONTEXT service_id=132 ]
+12-17 05:32:03.068  4103  4103 W libqjs.so: type=1400 audit(0.0:70): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:03.076  4103  4103 W libqjs.so: type=1400 audit(0.0:71): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:03.080  4103  4103 W libqjs.so: type=1400 audit(0.0:72): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:03.080  4103  4103 W libqjs.so: type=1400 audit(0.0:73): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:04.815   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{9e29df2 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-17 05:32:04.815   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{cc92c43 com.google.android.apps.messaging/10112} BLOCKED
+12-17 05:32:04.815   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{bf672c0 com.google.android.apps.docs/10122} BLOCKED
+12-17 05:32:04.815   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{f658bf9 com.google.android.settings.intelligence/10107} BLOCKED
+12-17 05:32:04.815   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{a78a73e com.android.remoteprovisioner/10151} BLOCKED
+12-17 05:32:06.864  4510  4510 W libqjs.so: type=1400 audit(0.0:78): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:06.864  4510  4510 W libqjs.so: type=1400 audit(0.0:79): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:06.864  4510  4510 W libqjs.so: type=1400 audit(0.0:80): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:06.864  4510  4510 W libqjs.so: type=1400 audit(0.0:81): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.060  4535  4535 W libqjs.so: type=1400 audit(0.0:82): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.068  4535  4535 W libqjs.so: type=1400 audit(0.0:83): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.068  4535  4535 W libqjs.so: type=1400 audit(0.0:84): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.068  4535  4535 W libqjs.so: type=1400 audit(0.0:85): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.888  4624  4624 W libffprobe.so: type=1400 audit(0.0:110): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.896  4624  4624 W libffprobe.so: type=1400 audit(0.0:111): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.896  4624  4624 W libffprobe.so: type=1400 audit(0.0:112): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.896  4624  4624 W libffprobe.so: type=1400 audit(0.0:113): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:07.988  4628  4628 W libffmpeg.so: type=1400 audit(0.0:114): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=app.ksdev.vidaud
+12-17 05:32:11.887   484   850 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{a1efada com.google.android.gm/10145} BLOCKED
+12-17 05:32:12.177   484   815 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ksdev.vidaud/.MainActivity} from uid 2000
+12-17 05:32:14.054   484  1075 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{d90551 com.google.android.settings.intelligence/10107} BLOCKED
+12-17 05:32:14.055   484  1075 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{9ac21b6 com.google.android.settings.intelligence/10107} BLOCKED
+12-17 05:32:14.946   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{e140f6e com.google.android.youtube/10138} BLOCKED
+12-17 05:32:14.946   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{852460f com.google.android.googlequicksearchbox/10119} BLOCKED
+12-17 05:32:14.946   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{afa969c com.google.android.apps.messaging/10112} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{f3dd8a5 com.android.camera2/10141} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{9f5b47a com.google.android.gm/10145} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{af7342b com.google.android.setupwizard/10116} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{1688088 com.google.android.apps.docs/10122} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{3d60f02 com.google.android.apps.maps/10142} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{1d85a21 com.google.android.apps.photos/10140} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{e056b03 com.google.android.calendar/10123} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{b1a9e46 com.google.android.settings.intelligence/10107} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{6c4842e com.google.android.projection.gearhead/10108} BLOCKED
+12-17 05:32:14.947   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{6b2e807 com.android.remoteprovisioner/10151} BLOCKED
+12-17 05:32:16.191   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{e54641d com.google.android.gm/10145} BLOCKED
+12-17 05:32:19.363   484   484 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package app.ksdev.vidaud
+12-17 05:32:19.379   757   757 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package app.ksdev.vidaud
+12-17 05:32:23.108   484   484 I NotificationService: Cannot find enqueued record for key: 0|app.ksdev.vidaud|1|null|10174
+12-17 05:32:23.248  4760  4760 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:23.758  5427  5427 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:26.337  5530  5530 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:26.541  5557  5557 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:26.763  5578  5578 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:26.928  5599  5599 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:27.159  5622  5622 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:27.360  5650  5650 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:27.736  5672  5672 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:28.327  5691  5691 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.037  5710  5710 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.241  5732  5732 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.500  5756  5756 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.670  5775  5775 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.794  5793  5793 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:29.926  5810  5810 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:30.077  5828  5828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:30.193  5846  5846 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:32.622   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{1e7a4d0 com.google.android.as/10117} BLOCKED
+12-17 05:32:36.600   484   505 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{d2bc87b com.google.android.settings.intelligence/10107} BLOCKED
+12-17 05:32:37.484   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{518939d com.google.android.googlequicksearchbox/10119} BLOCKED
+12-17 05:32:42.501  6133  6133 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:42.594  6151  6151 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:42.696  6168  6168 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:42.743  6186  6186 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:45.870  6256  6256 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:45.960  6274  6274 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:46.028  6292  6292 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:46.134  6310  6310 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:46.202  6328  6328 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:47.726   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{893db5d com.google.android.apps.messaging/10112} BLOCKED
+12-17 05:32:51.465  6495  6495 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:51.588  6514  6514 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:51.704  6532  6532 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:54.225  6580  6580 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:54.314  6600  6600 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:54.366  6619  6619 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:32:54.452  6637  6637 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:00.697  6697  6697 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:00.995  6730  6730 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:01.177  6755  6755 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:02.143  6961  6961 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:14.122   484   542 I AppsFilter: interaction: PackageSetting{c9ede4e app.ksdev.vidaud/10174} -> PackageSetting{6abedd1 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-17 05:33:17.444  7358  7358 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-17 05:33:17.651  7376  7376 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
