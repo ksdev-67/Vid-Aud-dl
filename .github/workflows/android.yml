@@ -147,6 +147,18 @@ jobs:
           name: android-test-apk
           path: out/test-x86_64-debug.apk
 
+      # TEMPORARY: puts the phone APK on a throw-away branch so it can be fetched without signing in.
+      - name: Hand the APK over
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          src="$PWD/out"; d="$(mktemp -d)"; cp "$src"/VidAud-*-android-arm64.apk "$d/"
+          cd "$d"; git init -q -b ci-apk; git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "apk (run $GITHUB_RUN_ID, commit $GITHUB_SHA)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-apk
+
       - name: Keep the log where it can be read
         if: always()
         env:

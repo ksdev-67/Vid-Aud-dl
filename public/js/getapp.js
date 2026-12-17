@@ -1,14 +1,14 @@
 // "Get the app": the Windows installer and the Android app (both come from the newest release).
 // The apps carry their own downloader, so they need no server. The website itself
 // cannot download from YouTube and similar sites, which is why the apps exist.
-import { GITHUB_REPO } from "./config.js";
+import { DOWNLOADS_REPO, GITHUB_REPO } from "./config.js";
 import { icon } from "./icons.js";
 import { esc, formatBytes } from "./utils.js";
 
-const RELEASES = `https://github.com/${GITHUB_REPO}/releases/latest`;
+const RELEASES = `https://github.com/${DOWNLOADS_REPO}/releases/latest`;
 
-async function latestRelease() {
-  const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+async function releaseOf(repo) {
+  const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
     headers: { Accept: "application/vnd.github+json" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -18,6 +18,18 @@ async function latestRelease() {
   const exe = assets.find((a) => /setup\.exe$/i.test(a.name)) || assets.find((a) => /\.exe$/i.test(a.name));
   const apk = assets.find((a) => /\.apk$/i.test(a.name));
   return { version: String(rel.tag_name || "").replace(/^v/, ""), windows: exe && pick(exe), android: apk && pick(apk) };
+}
+
+// The downloads repository first; the main repository still holds older releases.
+async function latestRelease() {
+  let last;
+  for (const repo of [DOWNLOADS_REPO, GITHUB_REPO]) {
+    try {
+      const r = await releaseOf(repo);
+      if (r.windows || r.android) return r;
+    } catch (e) { last = e; }
+  }
+  throw last || new Error("no release");
 }
 
 export function mountGetApp(root) {

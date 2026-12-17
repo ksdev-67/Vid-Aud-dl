@@ -2,7 +2,12 @@
 # waits for every test to pass, then publishes both on ONE release page.
 #
 # Actions > "Release VidAud" > Run workflow > type the version (for example v1.2.0) > Run workflow.
-# The website's "Get the app" page links to the newest release.
+# The files are published on the downloads repository (ksdev-67/Vid-Aud-dl_Downloads) when the secret
+# DOWNLOADS_TOKEN is set, and on this repository otherwise. File names never change, so these links
+# always give the newest version:
+#   https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud-setup.exe
+#   https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud.apk
+# The website's "Get the app" page reads the newest release from there.
 name: Release VidAud
 
 on:
@@ -35,6 +40,11 @@ jobs:
     name: Publish the release
     needs: [windows, android]
     runs-on: ubuntu-latest
+    env:
+      NOTES: |
+        **Windows:** download `VidAud-setup.exe` and run it. Windows may warn that the app is unsigned: choose "More info", then "Run anyway".
+
+        **Android:** download `VidAud.apk`, open it, and allow installs from this source if your phone asks. Play Protect may warn that the app is new: choose "Install anyway".
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -44,16 +54,39 @@ jobs:
         with:
           name: VidAud-android
           path: release-files
-      - name: What will be published
-        run: ls -la release-files
-      - uses: softprops/action-gh-release@v2
+      - name: Give the files fixed names
+        run: |
+          set -e
+          cd release-files
+          mv ./*-setup.exe VidAud-setup.exe
+          mv ./*.apk VidAud.apk
+          ls -la
+      - name: Check which repository gets the release
+        id: where
+        env:
+          TOKEN: ${{ secrets.DOWNLOADS_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "downloads=true" >> "$GITHUB_OUTPUT"; echo "Publishing on ksdev-67/Vid-Aud-dl_Downloads"
+          else echo "downloads=false" >> "$GITHUB_OUTPUT"; echo "DOWNLOADS_TOKEN is not set: publishing on this repository"; fi
+      - name: Publish on the downloads repository
+        if: steps.where.outputs.downloads == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ksdev-67/Vid-Aud-dl_Downloads
+          token: ${{ secrets.DOWNLOADS_TOKEN }}
+          tag_name: ${{ inputs.tag }}
+          name: VidAud ${{ inputs.tag }}
+          body: ${{ env.NOTES }}
+          files: |
+            release-files/VidAud-setup.exe
+            release-files/VidAud.apk
+      - name: Publish on this repository
+        if: steps.where.outputs.downloads != 'true'
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
           name: VidAud ${{ inputs.tag }}
-          body: |
-            **Windows:** download the file ending in `-setup.exe` and run it. Windows may warn that the app is unsigned: choose "More info", then "Run anyway".
-
-            **Android:** download the `.apk`, open it, and allow installs from this source if your phone asks. Play Protect may warn that the app is unsigned by Google: choose "Install anyway".
+          body: ${{ env.NOTES }}
           files: |
-            release-files/*-setup.exe
-            release-files/*.apk
+            release-files/VidAud-setup.exe
+            release-files/VidAud.apk

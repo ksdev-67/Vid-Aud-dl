@@ -150,7 +150,19 @@ The APK is signed with `android/vidaud-dev.keystore`. To use your own key, add t
 
 ## Releasing both apps
 
-**Actions → Release VidAud → Run workflow** (on a phone, open the page in your browser's *Desktop site* mode). Type the tag, for example `v1.2.0`, and run it. It builds the Windows installer and the Android APK in parallel, then creates one GitHub release with both files. The website's **Get the app** page reads the newest release by itself, so nothing else has to change. The repository must be public for that.
+**Actions → Release VidAud → Run workflow** (on a phone, open the page in your browser's *Desktop site* mode). Type the tag, for example `v1.2.0`, and run it. It builds the Windows installer and the Android APK in parallel, then publishes one release with both files.
+
+The files always have the same names, so these links always give the newest version:
+
+- `https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud-setup.exe`
+- `https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud.apk`
+
+**One-time setup for the downloads repository** (`ksdev-67/Vid-Aud-dl_Downloads`, public, with a README so it is not empty):
+
+1. GitHub → your profile picture → Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate new token. Repository access: *Only select repositories* → `Vid-Aud-dl_Downloads`. Permissions → Repository permissions → *Contents: Read and write*.
+2. In `Vid-Aud-dl` → Settings → Secrets and variables → Actions → New repository secret. Name `DOWNLOADS_TOKEN`, value the token.
+
+Without that secret, the same workflow publishes the release on this repository instead. The website's **Get the app** page reads the newest release from the downloads repository first and from this repository second.
 
 ## Third-party software
 
