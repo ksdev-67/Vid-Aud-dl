@@ -7,14 +7,25 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---- menu bar: full-width at the top, a floating pill once you scroll
 const nav = document.getElementById("siteNav");
 if (nav) {
-  let ticking = false;
-  const update = () => {
-    const p = Math.min(1, Math.max(0, window.scrollY / 150));
-    nav.style.setProperty("--p", p.toFixed(3));
-    ticking = false;
+  // --p (0 = full-width bar, 1 = floating pill) eases towards the scroll position, so even a quick jump
+  // glides instead of snapping. It is time-based, so it feels the same at 60 and 120 Hz.
+  const target = () => Math.min(1, Math.max(0, window.scrollY / 150));
+  let cur = target(), running = false, last = 0;
+  const paint = () => nav.style.setProperty("--p", cur.toFixed(4));
+  const step = (now) => {
+    const dt = Math.min(64, now - last || 16);
+    last = now;
+    const goal = target();
+    cur += (goal - cur) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(goal - cur) < 0.001) { cur = goal; running = false; } else { requestAnimationFrame(step); }
+    paint();
   };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
+  const kick = () => {
+    if (reduce) { cur = target(); paint(); return; }
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+  };
+  addEventListener("scroll", kick, { passive: true });
+  paint();
 }
 
 // ---- phone menu
