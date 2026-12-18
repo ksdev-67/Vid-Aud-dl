@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head Report a problem or suggest a feature | Tell us about a bug or an idea for VidAud. The form writes a clear report that you can post on GitHub. | report.html | report.css}}
+</head>
+<body>
+{{nav report}}
+
+<main id="main">
+<div class="wrap">
+
+  <section class="page-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <h1 class="rise" style="--i:0"><span class="mark" id="repTitle">Report a bug</span></h1>
+    <p class="lead rise" style="--i:1" id="repLead">Tell us what happened. The more detail, the faster it gets fixed.</p>
+  </section>
+
+  <div class="rep-tabs-wrap"><div class="tabs" role="tablist" aria-label="Type of report">
+    <button class="tab" role="tab" id="tab-bug" data-type="bug" aria-selected="true" type="button">{{icon bug}} Bug</button>
+    <button class="tab" role="tab" id="tab-feature" data-type="feature" aria-selected="false" type="button">{{icon bulb}} Feature</button>
+  </div></div>
+
+  <div class="rep-grid">
+    <form class="rep-form glass" id="repForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="f-app">Which VidAud?</label>
+        <select id="f-app">
+          <option>Windows app</option>
+          <option>Android app</option>
+          <option>Web version</option>
+        </select>
+      </div>
+
+      <div class="field" data-only="bug">
+        <label for="f-version">Version <span class="opt">optional</span></label>
+        <input id="f-version" type="text" placeholder="For example 1.2.0" inputmode="decimal">
+        <p class="hint">Open Settings, then About, to see it.</p>
+      </div>
+      <div class="field" data-only="bug">
+        <label for="f-device">Your device <span class="opt">optional</span></label>
+        <input id="f-device" type="text" placeholder="Windows 11, or Pixel 7 with Android 15">
+      </div>
+      <div class="field" data-only="bug">
+        <label for="f-url">The link <span class="opt">optional</span></label>
+        <input id="f-url" type="url" placeholder="https://" inputmode="url" spellcheck="false">
+        <p class="hint">The link that failed. Remove anything private from the address first.</p>
+      </div>
+
+      <div class="field" data-only="feature" hidden>
+        <label for="f-idea">What would you like? <span class="req">required</span></label>
+        <input id="f-idea" type="text" placeholder="For example: download a whole channel">
+      </div>
+
+      <div class="field">
+        <label for="f-what" id="l-what">What happened? <span class="req">required</span></label>
+        <textarea id="f-what" rows="4" placeholder="What did you do, and what did VidAud do?"></textarea>
+        <p class="hint" id="f-what-err" role="alert" hidden></p>
+      </div>
+      <div class="field" data-only="bug">
+        <label for="f-steps">Steps to repeat it <span class="opt">optional</span></label>
+        <textarea id="f-steps" rows="3" placeholder="1. Paste the link&#10;2. Press Fetch&#10;3. ..."></textarea>
+      </div>
+      <div class="field" data-only="bug">
+        <label for="f-log">The log <span class="opt">optional</span></label>
+        <textarea id="f-log" rows="3" placeholder="In Queue, press Log on the failed item and paste it here"></textarea>
+      </div>
+
+      <div class="rep-actions">
+        <button class="btn btn-lg" type="button" id="repOpen">{{icon github}}Open on GitHub</button>
+        <button class="btn btn-lg btn-ghost" type="button" id="repCopy">{{icon copy}}Copy report</button>
+      </div>
+      <p class="hint" id="repNote">GitHub opens with your report filled in. You need a free GitHub account to post it. Do not include passwords or private links.</p>
+    </form>
+
+    <aside class="rep-preview glass" aria-label="Preview">
+      <p class="rep-prev-title">Your report</p>
+      <pre id="repPreview" aria-live="polite"></pre>
+    </aside>
+  </div>
+
+</div>
+</main>
+
+{{footer}}
+<script type="module" src="js/report.js"></script>
+</body>
+</html>

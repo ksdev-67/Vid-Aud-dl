@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs | VidAud</title>
+<meta name="description" content="How to install and use VidAud: downloading, quality and sizes, batches, the queue, schedule, history, settings, file names and troubleshooting.">
+<link rel="canonical" href="https://vidaud-official.pages.dev/docs.html">
+<meta name="theme-color" content="#070b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2fd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="VidAud">
+<meta name="author" content="KS">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VidAud">
+<meta property="og:title" content="Docs | VidAud">
+<meta property="og:description" content="How to install and use VidAud: downloading, quality and sizes, batches, the queue, schedule, history, settings, file names and troubleshooting.">
+<meta property="og:url" content="https://vidaud-official.pages.dev/docs.html">
+<meta property="og:image" content="https://vidaud-official.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docs | VidAud">
+<meta name="twitter:description" content="How to install and use VidAud: downloading, quality and sizes, batches, the queue, schedule, history, settings, file names and troubleshooting.">
+<meta name="twitter:image" content="https://vidaud-official.pages.dev/img/og.png">
+<link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/docs.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-tex" aria-hidden="true"></div>
+<header class="site-nav" id="siteNav">
+  <div class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="VidAud home">
+        <img src="img/icon-192.png" alt="" width="30" height="30">
+        <span class="wordmark" aria-hidden="true"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></span>
+        <span class="by">by KS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a><a href="docs.html" aria-current="page">Docs</a><a href="report.html">Report</a></nav>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Get VidAud</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu"><a href="index.html">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a><a href="docs.html" aria-current="page">Docs</a><a href="report.html">Report</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-top wrap">
+  <button class="docs-menu-btn" id="docsMenu" type="button" aria-expanded="false" aria-controls="docsSide"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#menu"/></svg><span>Contents</span></button>
+  <button class="docs-search-btn" id="docsSearchBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#search"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+</div>
+
+<div class="docs-shell wrap">
+  <aside class="docs-side" id="docsSide" aria-label="Docs contents"><nav id="docsNav"></nav></aside>
+
+  <div class="docs-main" id="docsMain">
+
+<!-- ===================== START ===================== -->
+<article class="doc" id="welcome" data-title="Welcome to VidAud" data-group="Start" data-desc="What VidAud is and how to use it in a minute.">
+  <h1>Welcome to VidAud</h1>
+  <p class="doc-lead">VidAud downloads videos and audio from YouTube, Instagram and over a thousand other sites. Before anything downloads, it shows the title, the thumbnail and the video size and audio size of every quality.</p>
+
+  <h2>Quick start</h2>
+  <ol>
+    <li>Open the page for your site: <b>YouTube</b>, <b>Instagram</b>, <b>Others</b> or <b>Any site</b>.</li>
+    <li>Paste the link and press <b>Fetch</b>.</li>
+    <li>Pick a quality, or use a quick choice: <b>Best quality</b>, <b>Smallest</b> or <b>Audio only</b>.</li>
+    <li>Press <b>Download</b>. Watch it in <b>Queue</b>, then press <b>View</b> to open the file.</li>
+  </ol>
+
+  <h2>Where VidAud runs</h2>
+  <table>
+    <thead><tr><th></th><th>Windows</th><th>Android</th><th>Web</th></tr></thead>
+    <tbody>
+      <tr><td>Downloader</td><td>Inside the app</td><td>Inside the app</td><td>A server you choose</td></tr>
+      <tr><td>Account</td><td>None</td><td>None</td><td>Private, anonymous</td></tr>
+      <tr><td>Files go to</td><td><code>Downloads\VidAud</code></td><td><code>Movies/VidAud</code> and <code>Music/VidAud</code></td><td>Your browser's download folder</td></tr>
+    </tbody>
+  </table>
+
+  <h2>White and blue</h2>
+  <p>White means video and blue means audio. You will see it in the size bars and in the VidAud name.</p>
+  <p class="doc-next">Next: <a href="#install-windows">Install on Windows</a> or <a href="#install-android">Install on Android</a>.</p>
+</article>
+
+<article class="doc" id="install-windows" data-title="Install on Windows" data-group="Start" data-desc="Requirements, the installer and where your files go.">
+  <h1>Install on Windows</h1>
+  <h2>Requirements</h2>
+  <ul><li>Windows 10 or 11, 64-bit.</li><li>An internet connection to download videos.</li></ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Get <code>VidAud-setup.exe</code> from the <a href="get.html">Get VidAud</a> page and open it.</li>
+    <li>If Windows says <b>Windows protected your PC</b>, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li>Wait while the installer works. VidAud opens by itself when it is ready.</li>
+  </ol>
+  <div class="callout warn"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#alert"/></svg><span><b>Why the warning?</b> The installer is not code-signed yet, so Windows SmartScreen does not know it. Only run installers you got from the official Get VidAud page.</span></div>
+
+  <h2>The first start</h2>
+  <p>The downloader starts a moment after the window opens. It can take a little longer the very first time, while Windows checks the files. VidAud waits for it, so there is nothing to do.</p>
+
+  <h2>Where things are</h2>
+  <ul>
+    <li>Downloaded files: <code>Downloads\VidAud</code>.</li>
+    <li>History and settings: on this PC only.</li>
+    <li>The downloader's log, if you need to send it with a report: <code>%LOCALAPPDATA%\app.ksdev.vidaud\downloader\downloader.log</code>.</li>
+  </ul>
+
+  <h2>Update or remove</h2>
+  <p>To update, download the newest installer and run it the same way. To remove VidAud, use Settings, Apps, Installed apps in Windows.</p>
+</article>
+
+<article class="doc" id="install-android" data-title="Install on Android" data-group="Start" data-desc="Requirements, allowing the install, sharing links to VidAud.">
+  <h1>Install on Android</h1>
+  <h2>Requirements</h2>
+  <ul><li>Android 10 or newer.</li><li>A 64-bit phone or tablet (arm64).</li></ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>On your phone, get <code>VidAud.apk</code> from the <a href="get.html">Get VidAud</a> page.</li>
+    <li>Open the file. If Android asks, allow installs from your browser or Files app. This is normal for apps that do not come from Google Play.</li>
+    <li>If Play Protect says the app is new, choose <b>Install anyway</b>.</li>
+  </ol>
+
+  <h2>Share a link to VidAud</h2>
+  <p>In YouTube, Instagram or your browser, tap <b>Share</b>, then <b>VidAud</b>. The link opens on the right page, ready to fetch.</p>
+
+  <h2>Where files go</h2>
+  <p>Videos are saved to <code>Movies/VidAud</code> and audio to <code>Music/VidAud</code>, so they show up in your gallery and music apps. In the queue, <b>View</b> plays a file and <b>Share</b> opens the share sheet.</p>
+
+  <h2>Notifications</h2>
+  <p>VidAud shows a notification only while downloads are running, or when a scheduled download is due. When nothing is happening, it stays quiet.</p>
+
+  <h2>Update</h2>
+  <p>Download the newest <code>VidAud.apk</code> and open it. It installs over the old version.</p>
+</article>
+
+<article class="doc" id="web-app" data-title="The web version" data-group="Start" data-desc="VidAud in a browser needs a download server.">
+  <h1>The web version</h1>
+  <p class="doc-lead">VidAud also runs in a browser. A website cannot read YouTube or Instagram pages itself, so the web version talks to a download server that you choose.</p>
+  <h2>Connect it</h2>
+  <ol>
+    <li>Open the web app.</li>
+    <li>Go to <b>Settings</b>, then <b>Server</b>, and enter the address of your download server.</li>
+    <li>Press <b>Test</b>. VidAud checks that the server answers.</li>
+  </ol>
+  <h2>Install it like an app</h2>
+  <p>Use your browser's menu to install VidAud. It then opens in its own window.</p>
+  <div class="callout"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#info"/></svg><span>The Windows and Android apps do not need a server. If you do not run your own, use an app.</span></div>
+</article>
+
+<!-- ===================== USING ===================== -->
+<article class="doc" id="download" data-title="Download a video" data-group="Using VidAud" data-desc="Fetch a link, choose a quality, download.">
+  <h1>Download a video</h1>
+  <h2 id="read-a-link">Read a link</h2>
+  <p>Paste a link and press <b>Fetch</b>. VidAud shows the title, the uploader, the length and the thumbnail. On a phone you can also share a link straight to VidAud. If you copied a link already, <b>Paste</b> drops it in for you.</p>
+
+  <h2 id="choose-a-quality">Choose a quality</h2>
+  <p>The <b>Video</b> tab lists every quality with its format and codec. Each row shows two sizes: the video in white and the audio in blue, plus the total. VidAud joins them into one file for you.</p>
+  <ul>
+    <li><b>Best quality</b> picks the sharpest video that fits your format setting.</li>
+    <li><b>Smallest</b> picks the smallest file.</li>
+    <li><b>Audio only</b> saves just the sound.</li>
+  </ul>
+  <p>The bar at the bottom shows your choice and the total size. It has the <b>Schedule</b> and <b>Download</b> buttons.</p>
+
+  <h2 id="audio-and-mp3">Audio and MP3</h2>
+  <p>Open the <b>Audio</b> tab to save only the audio. Under <b>Convert to MP3</b> on that tab you can choose an MP3 instead.</p>
+
+  <h2 id="subtitles">Subtitles</h2>
+  <p>Open the <b>Subtitles</b> tab, choose the languages and download them as <code>.srt</code> files. To put them inside the video instead, open <b>More options</b> and turn on <b>Embed selected subtitles in the video</b>.</p>
+
+  <h2 id="more-options">More options</h2>
+  <p>Under <b>More options</b> you can change a few things for this download only: embed the thumbnail as cover art, embed title and artist tags, embed subtitles, and (on YouTube) mark or cut sponsor segments. It also shows the file name the download will get.</p>
+
+  <h2 id="playlists">Playlists</h2>
+  <p>When a link belongs to a playlist, VidAud lists every video in it. You can switch this off in Settings, Downloads.</p>
+</article>
+
+<article class="doc" id="sites" data-title="YouTube, Instagram, Others and Any site" data-group="Using VidAud" data-desc="Which page to use for which link.">
+  <h1>YouTube, Instagram, Others and Any site</h1>
+  <p class="doc-lead">The four pages use the same steps. They differ in the links they expect.</p>
+  <table>
+    <thead><tr><th>Page</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>YouTube</td><td>Videos, Shorts and playlists.</td></tr>
+      <tr><td>Instagram</td><td>Reels, posts and videos that anyone can see.</td></tr>
+      <tr><td>Others</td><td>Facebook, TikTok, X, Vimeo and over a thousand more sites.</td></tr>
+      <tr><td>Any site</td><td>A web page that has a video, or a direct link ending in <code>.mp4</code> or <code>.m3u8</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>Any site</h2>
+  <p>Paste a page address. VidAud looks for videos on it and lists each one in a table with its type, resolution, codec and size. Pick the one you want and download it.</p>
+  <div class="callout"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#info"/></svg><span>VidAud cannot download private, members-only or sign-in-only videos. It does not sign in to any site.</span></div>
+</article>
+
+<article class="doc" id="batches" data-title="Many links at once" data-group="Using VidAud" data-desc="Paste a list or drop a file of links.">
+  <h1>Many links at once</h1>
+  <h2>Paste a list</h2>
+  <p>Paste several links into the link box, one on each row. VidAud reads them and lets you fetch them together.</p>
+  <h2>Drop a file of links</h2>
+  <p>Drag a file onto the page, or choose one with the file button. Phones use the button. These files work:</p>
+  <ul><li><code>.txt</code>, <code>.csv</code>, <code>.xml</code> and <code>.md</code></li><li>Up to 100 links and 1 MB in one file.</li></ul>
+  <p>VidAud picks out the links, so a CSV or a Markdown list with other text around the links works too.</p>
+  <h2>How many at a time</h2>
+  <p>In Settings, Downloads, choose how many downloads run at once, from 1 to 4. The others wait in the queue.</p>
+</article>
+
+<article class="doc" id="queue" data-title="The queue" data-group="Using VidAud" data-desc="Progress, pause, retry, View and Share.">
+  <h1>The queue</h1>
+  <p class="doc-lead">Every download appears in <b>Queue</b>, with live progress, speed and time left.</p>
+  <h2>What the states mean</h2>
+  <table>
+    <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Waiting</td><td>It is in line. Another download is using the free slots.</td></tr>
+      <tr><td>Preparing</td><td>VidAud is getting it ready.</td></tr>
+      <tr><td>Downloading</td><td>Bytes are coming in. You see speed and time left.</td></tr>
+      <tr><td>Merging</td><td>VidAud is joining the video and the audio into one file.</td></tr>
+      <tr><td>Ready</td><td>The file is saved.</td></tr>
+      <tr><td>Failed</td><td>Something went wrong. Press <b>Log</b> to see what, or <b>Try again</b>.</td></tr>
+      <tr><td>Cancelled</td><td>You stopped it.</td></tr>
+    </tbody>
+  </table>
+  <h2>What you can do</h2>
+  <ul>
+    <li><b>Pause and resume</b> the whole queue.</li>
+    <li><b>Cancel</b> one download or all of them, and <b>clear</b> the finished ones.</li>
+    <li><b>Try again</b> restarts a failed download without fetching the link again.</li>
+    <li><b>View</b> opens the file. On Windows, <b>Show in folder</b> opens its folder. On Android, <b>Share</b> opens the share sheet.</li>
+  </ul>
+</article>
+
+<article class="doc" id="schedule" data-title="Schedule a download" data-group="Using VidAud" data-desc="Start a download later, up to 14 days ahead.">
+  <h1>Schedule a download</h1>
+  <p class="doc-lead">Choose <b>Schedule</b> next to the Download button to start a download later, for example tonight at 11 PM.</p>
+  <h2>How to schedule</h2>
+  <ol>
+    <li>Fetch a link and choose a quality as usual.</li>
+    <li>Press <b>Schedule</b>.</li>
+    <li>Pick a quick time, or set an exact date and time up to 14 days ahead.</li>
+  </ol>
+  <p>Scheduled items wait in <b>Queue</b>, under <b>Scheduled</b>. You can start one now or remove it.</p>
+  <h2>Keep VidAud open</h2>
+  <p>VidAud starts a scheduled download at its time only while the app is open. If it was closed or asleep, the item shows as <b>Missed</b> and waits for you to start it.</p>
+  <div class="callout"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#bell"/></svg><span><b>On Android</b>, VidAud also shows a notification when a scheduled download is due. The download starts when you open the app.</span></div>
+</article>
+
+<article class="doc" id="history" data-title="History" data-group="Using VidAud" data-desc="Find and download again.">
+  <h1>History</h1>
+  <p>Every download is kept in <b>History</b> with its thumbnail. Your history is stored on your device.</p>
+  <ul>
+    <li><b>Search</b> by title, and <b>filter</b> by site.</li>
+    <li><b>Download again</b> puts it back in the queue.</li>
+    <li><b>Copy the link</b>, or <b>open the original page</b>.</li>
+    <li>Remove single items, or clear everything.</li>
+  </ul>
+</article>
+
+<!-- ===================== SETTINGS ===================== -->
+<article class="doc" id="settings" data-title="Settings" data-group="Settings" data-desc="Every setting, tab by tab.">
+  <h1>Settings</h1>
+  <h2 id="appearance">Appearance</h2>
+  <ul><li><b>Theme</b>: dark, light, or match your device.</li><li><b>Compact sidebar</b>: show only icons in the side menu on large screens. Ctrl+B switches it. Phones use a bottom tab bar instead.</li></ul>
+  <h2 id="downloads">Downloads</h2>
+  <ul>
+    <li><b>Quick choice</b>: what VidAud selects after it reads a link. Best quality, Smallest file or Audio only, or Best and let me change it.</li>
+    <li><b>Preferred video format</b>: MP4 or WebM when a quality comes in both.</li>
+    <li><b>Downloads at once</b>: 1 to 4.</li>
+    <li><b>Open playlists</b>: list every video when a link belongs to a playlist.</li>
+    <li><b>Paste from clipboard</b>: fill the link box with a copied link when you open a download page.</li>
+    <li><b>Embed the thumbnail</b> and <b>Embed title and artist</b>: write them into the file.</li>
+    <li><b>Video file name</b>, <b>Audio file name</b> and <b>Plain file names</b>: see <a href="#file-names">File names</a>.</li>
+    <li><b>Reset settings</b> puts everything back to the defaults.</li>
+  </ul>
+  <h2 id="extras">Extras</h2>
+  <p><b>Handle sponsor segments</b> uses the community SponsorBlock database for YouTube videos. Choose what to do with them, <b>Mark as chapters</b> or <b>Cut out</b>, and which segments to handle: sponsors, self-promotion, subscribe reminders, intros, outros, previews and recaps, off-topic music and filler.</p>
+  <p>Subtitles are chosen for each download, on the Subtitles tab of a video you fetch.</p>
+  <h2 id="notifications">Notifications</h2>
+  <p>Turn on <b>Show notifications</b>, then choose when you want one: when a download is ready, when it fails, when the whole queue is finished, and when something is added to the queue. <b>Play a short sound</b> is optional, and <b>Send a test</b> checks that it works.</p>
+  <h2 id="server">Server</h2>
+  <p>In the Windows and Android apps, this tab shows the built-in downloader and checks the <b>required components</b>: yt-dlp and FFmpeg. In the web version it is where you enter your download server.</p>
+</article>
+
+<article class="doc" id="file-names" data-title="File names" data-group="Settings" data-desc="Ready-made styles and your own templates.">
+  <h1>File names</h1>
+  <p class="doc-lead">In Settings, Downloads, pick a ready-made style under <b>Presets</b> or write your own template. A line under the box, <b>Saved as</b>, shows the result as you type.</p>
+  <h2>Ready-made styles</h2>
+  <table>
+    <thead><tr><th>For</th><th>Style</th></tr></thead>
+    <tbody>
+      <tr><td>Video</td><td>Title and quality, Title only, Title and video ID, Channel and title</td></tr>
+      <tr><td>Audio</td><td>Title and bitrate, Title only, Artist and title</td></tr>
+    </tbody>
+  </table>
+  <h2>Write your own</h2>
+  <p>A template uses fields between <code>%(</code> and <code>)s</code>. For example:</p>
+  <pre><code>%(title).150s [%(height)sp].%(ext)s</code></pre>
+  <p>This gives a name like <code>My video [1080p].mp4</code>. The <code>.150</code> keeps the title to 150 characters.</p>
+  <h2>Fields you can use</h2>
+  <table>
+    <thead><tr><th>Field</th><th>Gives</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td>The video title</td></tr>
+      <tr><td><code>uploader</code> or <code>channel</code></td><td>The channel or account</td></tr>
+      <tr><td><code>id</code></td><td>The video's id on the site</td></tr>
+      <tr><td><code>height</code></td><td>The height in pixels, such as 1080</td></tr>
+      <tr><td><code>fps</code></td><td>Frames per second</td></tr>
+      <tr><td><code>abr</code></td><td>The audio bitrate, in kbps</td></tr>
+      <tr><td><code>upload_date</code></td><td>The upload date, such as 20261114</td></tr>
+      <tr><td><code>ext</code></td><td>The file ending. Keep it at the end of the template.</td></tr>
+    </tbody>
+  </table>
+  <h2>Plain file names</h2>
+  <p>Turn this on to keep only letters, numbers and underscores. It suits older devices and shared drives.</p>
+</article>
+
+<!-- ===================== HELP ===================== -->
+<article class="doc" id="troubleshooting" data-title="Troubleshooting" data-group="Help" data-desc="What to do when a link or an install does not work.">
+  <h1>Troubleshooting</h1>
+  <h2 id="link-fails">A link will not load</h2>
+  <table>
+    <thead><tr><th>You see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>YouTube asks to prove you are not a bot</td><td>YouTube sometimes refuses requests. Wait a while and try again, or try another network. VidAud cannot sign in to YouTube.</td></tr>
+      <tr><td>The video is private, members-only or age-restricted</td><td>VidAud cannot download it, because it does not sign in to any site.</td></tr>
+      <tr><td>Instagram is limiting requests</td><td>Wait a few minutes and try again. Only public posts and reels work.</td></tr>
+      <tr><td>Not available in your country</td><td>The site blocks it where you are.</td></tr>
+      <tr><td>A live stream</td><td>Wait until the stream has ended, then fetch the link again.</td></tr>
+      <tr><td>That link is not supported</td><td>Try the <b>Others</b> page, or <b>Any site</b> for a page with a video.</td></tr>
+      <tr><td>The site took too long to answer</td><td>Try again. Android gives up on a stalled connection after 10 seconds.</td></tr>
+      <tr><td>A quality is no longer available</td><td>Fetch the link again and pick another quality.</td></tr>
+    </tbody>
+  </table>
+  <p>Sites change often. The apps update yt-dlp every 12 hours while you are online, so a link that fails today may work tomorrow.</p>
+
+  <h2 id="install-problems">Install problems</h2>
+  <ul>
+    <li><b>Windows says "Windows protected your PC".</b> Choose <b>More info</b>, then <b>Run anyway</b>. The installer is not code-signed yet.</li>
+    <li><b>Android will not open the file.</b> Allow installs from your browser or Files app in the prompt, or in Settings, Apps, Special access, Install unknown apps.</li>
+    <li><b>Play Protect warns about a new app.</b> Choose <b>Install anyway</b>.</li>
+  </ul>
+
+  <h2 id="still-stuck">Still stuck?</h2>
+  <p>Open <b>Queue</b> and press <b>Log</b> on the failed item to see what happened. Then <a href="report.html">send a report</a> with the link, your device and what the log says.</p>
+</article>
+
+<article class="doc" id="privacy" data-title="Privacy and your data" data-group="Help" data-desc="What the apps and this website do with your data.">
+  <h1>Privacy and your data</h1>
+  <h2>The Windows and Android apps</h2>
+  <ul>
+    <li>The downloader runs on your device. Links and files go straight between your device and the site you download from.</li>
+    <li>There is no sign-up and no sign-in.</li>
+    <li>Your history and settings are saved on your device only.</li>
+    <li>On Windows the downloader listens only on your own computer and needs a private key that changes every time the app starts, so web pages cannot use it.</li>
+  </ul>
+  <h2>The web version</h2>
+  <p>It uses the download server you choose, which sees the links you fetch. It also uses a private, anonymous account so your history can follow you. No email or password is asked for.</p>
+  <h2>This website</h2>
+  <p>It has no ads, no cookies and no analytics. The download buttons ask GitHub for the newest version, so GitHub sees that request.</p>
+</article>
+
+<article class="doc" id="legal" data-title="Responsible use and credits" data-group="Help" data-desc="Use it lawfully, and the software VidAud is built on.">
+  <h1>Responsible use and credits</h1>
+  <h2>Use it responsibly</h2>
+  <p>VidAud is a general-purpose tool for saving media. You are responsible for following the law, the terms of the websites you use and the rights of the people who made the videos. Save what you have the right to save, such as your own uploads, free-to-download media and files you are allowed to keep for personal use.</p>
+  <h2>Built on open software</h2>
+  <p>VidAud starts these programs. Each keeps its own licence.</p>
+  <table>
+    <thead><tr><th>Software</th><th>Licence</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>yt-dlp</td><td>The Unlicense</td><td>Reads links and downloads</td></tr>
+      <tr><td>FFmpeg</td><td>LGPL on Android, GPL on Windows</td><td>Joins video and audio, converts to MP3. A separate program.</td></tr>
+      <tr><td>LAME</td><td>LGPL</td><td>MP3 encoding on Android</td></tr>
+      <tr><td>QuickJS-ng and Deno</td><td>MIT</td><td>Run the scripts some sites need (Android and Windows)</td></tr>
+      <tr><td>Python and Chaquopy</td><td>PSF and MIT</td><td>Run the downloader</td></tr>
+    </tbody>
+  </table>
+  <p>YouTube, Instagram and the other names in VidAud belong to their owners. VidAud is not affiliated with them.</p>
+</article>
+
+    <nav class="docs-pager" id="docsPager" aria-label="Pages"></nav>
+  </div>
+
+  <aside class="docs-toc" id="docsToc" aria-label="On this page"></aside>
+</div>
+</main>
+
+<div class="docs-search" id="docsSearch" hidden>
+  <div class="docs-search-box" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <div class="docs-search-input"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#search"/></svg><input id="docsQuery" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-controls="docsResults"><button type="button" id="docsClose" aria-label="Close search"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#x"/></svg></button></div>
+    <ul id="docsResults" class="docs-results" role="listbox"></ul>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html" aria-label="VidAud home"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></a>
+        <p>Download videos and audio, and see the size before you start.</p>
+        <div class="byks"><img src="img/ks.png" alt="" width="30" height="30"><span><b>By KS</b><span>Kaviru Sadil</span></span></div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div class="fl-col"><b>VidAud</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a></div>
+        <div class="fl-col"><b>Help</b><a href="docs.html">Docs</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="report.html">Report a bug</a></div>
+        <div class="fl-col"><b>Links</b><a href="https://vidaud.pages.dev/" target="_blank" rel="noopener">Web app</a><a href="https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases" target="_blank" rel="noopener">All releases</a><a href="https://github.com/ksdev-67/Vid-Aud-dl_Downloads/issues" target="_blank" rel="noopener">Issues on GitHub</a></div>
+      </nav>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="footer-legal"><b>Use it responsibly.</b> VidAud is a general-purpose tool for saving media. You are responsible for following the law, the terms of the websites you use and the rights of the people who made the videos. Save what you have the right to save, such as your own uploads, free-to-download media and files you are allowed to keep for personal use.</p>
+    <p class="footer-copy">&copy; 2026 KS. VidAud is made by Kaviru Sadil. YouTube, Instagram and the other names on this site belong to their owners; VidAud is not affiliated with them.</p>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/docs.js"></script>
+</body>
+</html>

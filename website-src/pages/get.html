@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head Get VidAud | Download VidAud for Windows or Android. The apps carry their own downloader, so there is no server to set up. | get.html}}
+</head>
+<body>
+{{nav get}}
+
+<main id="main">
+<div class="wrap">
+
+  <section class="page-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <h1 class="rise" style="--i:0">Get <span class="mark">VidAud</span></h1>
+    <p class="lead rise" style="--i:1">Pick your device. The apps carry their own downloader, so there is no server to set up.</p>
+    <p class="rise" style="--i:2"><span class="badge">Version <span data-version>1.2</span></span></p>
+  </section>
+
+  <p class="callout gt-other" id="otherOs" hidden style="max-width:900px;margin:0 auto 1.2rem">{{icon info}}<span>VidAud has apps for Windows and Android. On this device you can use the <a href="{{webapp}}" target="_blank" rel="noopener">web app</a>, which needs a download server.</span></p>
+
+  <div class="gt-grid">
+    <section class="gt-card glass" id="card-windows" aria-labelledby="gt-win">
+      <span class="gt-badge tag" hidden>Your device</span>
+      <span class="gt-ico">{{icon monitor}}</span>
+      <h2 id="gt-win">VidAud for Windows</h2>
+      <p>Windows 10 and 11, 64-bit. One installer with the downloader, FFmpeg and yt-dlp inside.</p>
+      <p class="gt-meta" data-meta="windows"><span class="spin" aria-hidden="true"></span> Checking the newest version</p>
+      <a class="btn btn-lg" data-dl="windows" href="{{downloads}}/releases">{{icon download}}<span data-label="windows">Download for Windows</span></a>
+    </section>
+    <section class="gt-card glass" id="card-android" aria-labelledby="gt-and">
+      <span class="gt-badge tag" hidden>Your device</span>
+      <span class="gt-ico">{{icon phone}}</span>
+      <h2 id="gt-and">VidAud for Android</h2>
+      <p>Android 10 or newer, 64-bit phones and tablets. The downloader runs inside the app.</p>
+      <p class="gt-meta" data-meta="android"><span class="spin" aria-hidden="true"></span> Checking the newest version</p>
+      <a class="btn btn-lg" data-dl="android" href="{{downloads}}/releases">{{icon download}}<span data-label="android">Download for Android</span></a>
+    </section>
+  </div>
+
+  <div class="gt-web glass">
+    <p><b>VidAud on the web.</b> Open it in your browser and connect it to a download server in Settings, Server. The apps above do not need a server.</p>
+    <a class="btn btn-ghost" href="{{webapp}}" target="_blank" rel="noopener">{{icon external}}Open the web app</a>
+  </div>
+
+  <div class="gt-callouts">
+    <p class="callout warn">{{icon alert}}<span><b>Windows may warn you.</b> The installer is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC". Choose <b>More info</b>, then <b>Run anyway</b>.</span></p>
+    <p class="callout">{{icon info}}<span><b>Why an app?</b> A website is not allowed to read YouTube or Instagram pages, and it cannot run the tools that merge video and audio. The apps can, because the downloader runs on your own device.</span></p>
+  </div>
+
+  <section class="sec" aria-labelledby="before-title">
+    <div class="sec-head center reveal"><h2 class="sec-title" id="before-title">Before you install</h2></div>
+    <div class="gt-blocks reveal">
+      <div class="gt-block glass">
+        <h3>Windows</h3>
+        <ol>
+          <li>Download <code class="k">VidAud-setup.exe</code> and open it.</li>
+          <li>If you see "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Wait for the installer to finish. VidAud opens by itself.</li>
+          <li>Your files go to <code class="k">Downloads\VidAud</code>.</li>
+        </ol>
+        <p class="note">To remove it later, use Settings, Apps, Installed apps.</p>
+      </div>
+      <div class="gt-block glass">
+        <h3>Android</h3>
+        <ol>
+          <li>Download <code class="k">VidAud.apk</code> on your phone and open it.</li>
+          <li>If your phone asks, allow installs from your browser or Files app.</li>
+          <li>If Play Protect says the app is new, choose <b>Install anyway</b>.</li>
+          <li>Your videos go to <code class="k">Movies/VidAud</code> and audio to <code class="k">Music/VidAud</code>.</li>
+        </ol>
+        <p class="note">Updates install over the old version. Install the new file the same way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="links-title">
+    <div class="sec-head center reveal"><h2 class="sec-title" id="links-title">Direct links</h2><p class="sec-lead">These always give the newest version.</p></div>
+    <div class="gt-blocks reveal" style="grid-template-columns:1fr">
+      <div class="gt-block glass">
+        <ul style="list-style:none;padding:0;gap:.8rem">
+          <li style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><code class="k" style="word-break:break-all;flex:1;min-width:14rem" id="lnk-win">https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud-setup.exe</code><button class="btn btn-ghost btn-sm" type="button" data-copy="lnk-win">{{icon copy}}Copy</button></li>
+          <li style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><code class="k" style="word-break:break-all;flex:1;min-width:14rem" id="lnk-and">https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases/latest/download/VidAud.apk</code><button class="btn btn-ghost btn-sm" type="button" data-copy="lnk-and">{{icon copy}}Copy</button></li>
+        </ul>
+        <p class="note">Older versions are on the <a href="{{downloads}}/releases" target="_blank" rel="noopener">releases page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+{{footer}}
+<script type="module" src="js/get.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VidAud: download videos and audio, and see the size first</title>
+<meta name="description" content="VidAud shows the title, thumbnail and the video and audio size of every quality before you download. YouTube, Instagram and over a thousand other sites, on Windows, Android and the web.">
+<link rel="canonical" href="https://vidaud-official.pages.dev/">
+<meta name="theme-color" content="#070b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2fd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="VidAud">
+<meta name="author" content="KS">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VidAud">
+<meta property="og:title" content="VidAud: download videos and audio, and see the size first">
+<meta property="og:description" content="VidAud shows the title, thumbnail and the video and audio size of every quality before you download. YouTube, Instagram and over a thousand other sites, on Windows, Android and the web.">
+<meta property="og:url" content="https://vidaud-official.pages.dev/">
+<meta property="og:image" content="https://vidaud-official.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VidAud: download videos and audio, and see the size first">
+<meta name="twitter:description" content="VidAud shows the title, thumbnail and the video and audio size of every quality before you download. YouTube, Instagram and over a thousand other sites, on Windows, Android and the web.">
+<meta name="twitter:image" content="https://vidaud-official.pages.dev/img/og.png">
+<link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VidAud","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, Android 10 or newer","description":"Download videos and audio from YouTube, Instagram and over a thousand other sites, and see the size of every quality before you download.","author":{"@type":"Person","name":"Kaviru Sadil"},"publisher":{"@type":"Organization","name":"KS"},"url":"https://vidaud-official.pages.dev/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-tex" aria-hidden="true"></div>
+<header class="site-nav" id="siteNav">
+  <div class="nav-shell">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="VidAud home">
+        <img src="img/icon-192.png" alt="" width="30" height="30">
+        <span class="wordmark" aria-hidden="true"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></span>
+        <span class="by">by KS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a><a href="docs.html">Docs</a><a href="report.html">Report</a></nav>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Get VidAud</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a><a href="docs.html">Docs</a><a href="report.html">Report</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <a class="announce rise" style="--i:0" href="get.html"><span class="announce-dot" aria-hidden="true"></span><span data-announce>Apps for Windows and Android</span></a>
+    <h1 class="rise" style="--i:1" id="hero-title">Know the <span class="mark">size</span> before you download.</h1>
+    <p class="lead rise" style="--i:2">VidAud reads a link and shows the title, the thumbnail and the video and audio size of every quality. Then it downloads from YouTube, Instagram and over a thousand other sites.</p>
+    <div class="btn-group rise" style="--i:3" data-primary-os>
+      <a class="btn btn-lg" data-dl="windows" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#monitor"/></svg>Download for Windows</a>
+      <a class="btn btn-lg btn-ghost" data-dl="android" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#phone"/></svg>Download for Android</a>
+    </div>
+    <p class="hero-note rise" style="--i:4">Windows 10 and 11 (64-bit) &middot; Android 10 or newer &middot; Runs on your device, no server needed</p>
+
+    <div class="stage rise" style="--i:5">
+      <div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-result.webp" alt="VidAud on Windows showing a video with the video and audio size of every quality" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="phone"><img class="shot" src="img/phone-queue.webp" alt="VidAud on Android showing finished downloads with View and Share buttons" width="786" height="1704" loading="eager" fetchpriority="high" decoding="async"></div>
+    </div>
+  </section>
+
+  <div class="works-with reveal" aria-label="Works with">
+    <span class="lbl">Works with</span>
+    <span class="site">YouTube</span><span class="site">Instagram</span><span class="site">Facebook</span><span class="site">TikTok</span><span class="site">X</span><span class="site">Vimeo</span><span class="site">Any page with a video</span><span class="site">1,000+ more</span>
+  </div>
+
+  <div class="stats reveal" style="margin-top:2.4rem">
+    <div class="stat"><div class="stat-num">1,000+</div><div class="stat-label">sites supported</div></div>
+    <div class="stat"><div class="stat-num">100</div><div class="stat-label">links in one batch</div></div>
+    <div class="stat"><div class="stat-num">14<span class="u"> days</span></div><div class="stat-label">to schedule ahead</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">accounts needed in the apps</div></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="how" aria-labelledby="how-title">
+    <div class="how">
+      <div class="reveal">
+        <h2 class="sec-title" id="how-title">From link to file in three steps</h2>
+        <ol class="steps">
+          <li><div><b>Paste a link</b><p>Copy a link from YouTube, Instagram or any other site. On Android you can also share it straight to VidAud. VidAud reads it and shows the title and thumbnail.</p></div></li>
+          <li><div><b>Choose what you get</b><p>Every quality lists its video size in white and its audio size in blue, with the total. Tap Best quality, Smallest or Audio only, or pick a quality, MP3 or subtitles yourself.</p></div></li>
+          <li><div><b>Download and open</b><p>Files are saved for you, into Downloads\VidAud on Windows and Movies/VidAud or Music/VidAud on Android. View opens the file itself.</p></div></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-result-light.webp" alt="VidAud in its light theme with sizes shown for each quality" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section class="sec" id="apps" aria-labelledby="apps-title">
+    <div class="sec-head center reveal">
+      <h2 class="sec-title" id="apps-title">One VidAud, three ways to use it</h2>
+      <p class="sec-lead">The Windows and Android apps carry their own downloader, so nothing is hosted anywhere. The web version is for people who run their own download server.</p>
+    </div>
+    <div class="platforms reveal">
+      <div class="platform-tile glass">
+        <span class="p-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#monitor"/></svg></span>
+        <h3>VidAud for Windows</h3>
+        <p>A one-click installer with everything inside: the downloader, FFmpeg and yt-dlp.</p>
+        <ul><li>Saves into Downloads\VidAud</li><li>View opens the file, not the folder</li><li>Keeps yt-dlp up to date while you are online</li></ul>
+        <a class="btn" data-dl="windows" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Download</a>
+      </div>
+      <div class="platform-tile glass">
+        <span class="p-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#phone"/></svg></span>
+        <h3>VidAud for Android</h3>
+        <p>The same downloader inside the app. Share a link from YouTube or Instagram and it opens on the right page.</p>
+        <ul><li>Saves to Movies/VidAud and Music/VidAud</li><li>View and Share from the queue</li><li>A notification only while downloads run</li></ul>
+        <a class="btn" data-dl="android" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Download</a>
+      </div>
+      <div class="platform-tile glass">
+        <span class="p-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#globe"/></svg></span>
+        <h3>VidAud on the web</h3>
+        <p>Open VidAud in your browser. It connects to a download server that you choose in Settings.</p>
+        <ul><li>Install it from the browser like an app</li><li>Dark and light themes</li><li>Needs a download server (Settings, Server)</li></ul>
+        <a class="btn btn-ghost" href="https://vidaud.pages.dev/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#external"/></svg>Open the web app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec" id="features" aria-labelledby="feat-title">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="feat-title">Everything between the link and the file</h2>
+      <p class="sec-lead">Made for people who want to know what they are getting. <a href="features.html">See every feature</a>.</p>
+    </div>
+    <div class="bento">
+      <article class="feature glass wide reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#ruler"/></svg></span>
+        <h3>Sizes first</h3>
+        <p>Every quality shows its video size and its audio size before anything downloads. White is video, blue is audio.</p>
+        <div class="sizes" role="img" aria-label="Example: 1080p is 63.3 MB, 720p is 33.3 MB">
+          <div><b>1080p MP4</b><span class="sizebar" style="--v:95%"><i></i><i></i></span><span>63.3 MB</span></div>
+          <div><b>720p MP4</b><span class="sizebar" style="--v:90%"><i></i><i></i></span><span>33.3 MB</span></div>
+          <div><b>Audio only</b><span class="sizebar" style="--v:0%"><i></i><i></i></span><span>3.5 MB</span></div>
+        </div>
+      </article>
+      <article class="feature glass reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#scan"/></svg></span>
+        <h3>Any site</h3>
+        <p>Paste a page that has a video, or a link ending in .mp4 or .m3u8. If a page holds several videos, VidAud lists them all.</p>
+      </article>
+      <article class="feature glass reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#music"/></svg></span>
+        <h3>Audio and MP3</h3>
+        <p>Save just the audio, or convert it to MP3. The title, artist and cover can be written into the file.</p>
+      </article>
+      <article class="feature glass wide reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#layers"/></svg></span>
+        <h3>Playlists and batches</h3>
+        <p>Open a whole playlist, paste many links, or drop a file full of links. VidAud finds the links and loads up to 100 at once.</p>
+        <div class="chips"><span class="chip">.txt</span><span class="chip">.csv</span><span class="chip">.xml</span><span class="chip">.md</span><span class="chip">pasted list</span></div>
+      </article>
+      <article class="feature glass wide reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#clock"/></svg></span>
+        <h3>Schedule it</h3>
+        <p>Start a big download later: pick a quick time or an exact one, up to 14 days ahead. VidAud starts it at that time while the app is open. On Android it also reminds you when one is due.</p>
+      </article>
+      <article class="feature glass reveal">
+        <span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#history"/></svg></span>
+        <h3>Queue and history</h3>
+        <p>Pause, retry or cancel. History keeps your downloads on your device, with thumbnails, search and Download again.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="sec" id="screens" aria-labelledby="screens-title">
+    <div class="sec-head center reveal">
+      <h2 class="sec-title" id="screens-title">See VidAud on your devices</h2>
+      <p class="sec-lead">The Windows app and the Android app, with made-up sample videos.</p>
+    </div>
+    <div data-gallery>
+      <div class="tabs-wrap"><div class="tabs" role="tablist" aria-label="Device">
+        <button class="tab" role="tab" id="tab-win" data-device="windows" aria-selected="true" aria-controls="panel-win" type="button">Windows</button>
+        <button class="tab" role="tab" id="tab-and" data-device="android" aria-selected="false" aria-controls="panel-and" type="button">Android</button>
+      </div></div>
+
+      <div class="viewer" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+        <div class="frame">
+          <figure data-label="Choose a quality"><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-result.webp" alt="Windows: a video with the size of every quality" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Choose a quality.</b> Video and audio sizes for every option, and one-tap choices for Best quality, Smallest and Audio only.</figcaption></figure>
+          <figure data-label="Queue" hidden><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-queue.webp" alt="Windows: the queue with finished downloads and View and Show in folder buttons" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Queue.</b> Live progress, speed and time left. View opens the file, Show in folder opens its folder.</figcaption></figure>
+          <figure data-label="Schedule" hidden><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-schedule.webp" alt="Windows: the Schedule this download window" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Schedule.</b> Pick a quick time or an exact one, up to 14 days ahead.</figcaption></figure>
+          <figure data-label="History" hidden><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-history.webp" alt="Windows: the history of downloads with thumbnails" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>History.</b> Your downloads, saved on this device only. Search, filter by site, or download again.</figcaption></figure>
+          <figure data-label="Settings" hidden><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-settings-downloads.webp" alt="Windows: the Downloads settings" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Settings.</b> Quality, how many downloads run at once, tags and file names with a live preview.</figcaption></figure>
+          <figure data-label="Light theme" hidden><div class="win"><div class="win-bar"><img src="img/icon-192.png" alt="" width="16" height="16"><span>VidAud</span><span class="win-ctl" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></i></span></div><img class="shot" src="img/win-result-light.webp" alt="Windows: the light theme" width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption><b>Light theme.</b> Dark, light, or match your device.</figcaption></figure>
+        </div>
+        <div class="thumbs" role="group" aria-label="Windows screens"></div>
+      </div>
+
+      <div class="viewer" id="panel-and" role="tabpanel" aria-labelledby="tab-and" hidden>
+        <div class="frame">
+          <figure data-label="Paste a link"><div class="phone"><img class="shot" src="img/phone-home.webp" alt="Android: the YouTube page ready for a link" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Paste a link.</b> Bottom tabs, no side menu. Share a link from another app and it lands here.</figcaption></figure>
+          <figure data-label="Choose a quality" hidden><div class="phone"><img class="shot" src="img/phone-result.webp" alt="Android: a video with the size of every quality" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Choose a quality.</b> The same sizes as on Windows, made to fit a phone.</figcaption></figure>
+          <figure data-label="Queue" hidden><div class="phone"><img class="shot" src="img/phone-queue.webp" alt="Android: finished downloads with View and Share buttons" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Queue.</b> View plays the file in your video or music app. Share opens the share sheet.</figcaption></figure>
+          <figure data-label="Schedule" hidden><div class="phone"><img class="shot" src="img/phone-schedule.webp" alt="Android: the Schedule this download sheet" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Schedule.</b> Quick times or an exact time. You get a reminder when it is due.</figcaption></figure>
+          <figure data-label="History" hidden><div class="phone"><img class="shot" src="img/phone-history.webp" alt="Android: the history of downloads" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>History.</b> Everything you downloaded, kept on your phone.</figcaption></figure>
+          <figure data-label="Settings" hidden><div class="phone"><img class="shot" src="img/phone-settings-downloads.webp" alt="Android: the Downloads settings" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Settings.</b> Quality, file names, tags and more.</figcaption></figure>
+          <figure data-label="Light theme" hidden><div class="phone"><img class="shot" src="img/phone-result-light.webp" alt="Android: the light theme" width="786" height="1704" loading="lazy" decoding="async"></div><figcaption><b>Light theme.</b> It follows your phone, or you can choose.</figcaption></figure>
+        </div>
+        <div class="thumbs" role="group" aria-label="Android screens"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEW -->
+  <section class="sec" id="whats-new" aria-labelledby="new-title">
+    <div class="sec-head center reveal">
+      <h2 class="sec-title" id="new-title">What's new</h2>
+    </div>
+    <div class="cl">
+      <article class="cl-card glass reveal">
+        <div class="cl-head"><h3>VidAud 1.2</h3><span class="tag">Windows and Android</span></div>
+        <ul>
+          <li>The Android app: the downloader runs inside the app, so there is no server to set up.</li>
+          <li>A new Windows installer with a VidAud start-up screen and one-click setup.</li>
+          <li>A faster start on Android. The downloader warms up as the app opens and gives up on a stalled connection after 10 seconds.</li>
+          <li>View opens the video itself instead of its folder.</li>
+          <li>Phones get a bottom tab bar and no side menu.</li>
+          <li>Android shows a notification only while downloads run, or when a scheduled download is due.</li>
+        </ul>
+      </article>
+      <article class="cl-card glass reveal">
+        <div class="cl-head"><h3>VidAud 1.1</h3></div>
+        <ul>
+          <li>Any site: paste a page with a video, or a link ending in .mp4 or .m3u8.</li>
+          <li>Drop a file of links (.txt, .csv, .xml or .md) to load a whole batch.</li>
+          <li>Schedule a download for later, up to 14 days ahead.</li>
+          <li>The Download button shows pending, added or failed, and ignores double taps.</li>
+          <li>Required components in Settings: check that yt-dlp and FFmpeg are in place.</li>
+        </ul>
+      </article>
+      <article class="cl-card glass reveal">
+        <div class="cl-head"><h3>VidAud 1.0</h3></div>
+        <ul>
+          <li>YouTube, Instagram and Others pages with the title, thumbnail and size of every quality.</li>
+          <li>Queue, history, dark and light themes.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="sec" id="install" aria-labelledby="install-title">
+    <div class="sec-head center reveal">
+      <h2 class="sec-title" id="install-title">Install in a minute</h2>
+    </div>
+    <div class="methods reveal">
+      <div class="method glass">
+        <h3><span class="p-ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--aud-ink)"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#monitor"/></svg></span>Windows</h3>
+        <ol>
+          <li>Download the installer, <code class="k">VidAud-setup.exe</code>.</li>
+          <li>Open it. If Windows says "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Wait a moment. VidAud opens by itself when it is ready.</li>
+        </ol>
+        <p class="note">The installer is not code-signed yet, which is why Windows warns you.</p>
+        <a class="btn" data-dl="windows" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Download for Windows</a>
+      </div>
+      <div class="method glass">
+        <h3><span class="p-ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--aud-ink)"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#phone"/></svg></span>Android</h3>
+        <ol>
+          <li>Download <code class="k">VidAud.apk</code> on your phone.</li>
+          <li>Open it. If your phone asks, allow installs from your browser or Files app.</li>
+          <li>If Play Protect says the app is new, choose <b>Install anyway</b>.</li>
+        </ol>
+        <p class="note">Needs Android 10 or newer on a 64-bit phone.</p>
+        <a class="btn" data-dl="android" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg>Download for Android</a>
+      </div>
+      <div class="method glass">
+        <h3><span class="p-ic" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--aud-ink)"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#globe"/></svg></span>Web</h3>
+        <ol>
+          <li>Open the web app.</li>
+          <li>Go to <b>Settings, Server</b> and enter the address of your download server.</li>
+          <li>Optional: install it from your browser's menu.</li>
+        </ol>
+        <p class="note">The web version needs a download server. The apps do not.</p>
+        <a class="btn btn-ghost" href="https://vidaud.pages.dev/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#external"/></svg>Open the web app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="sec" id="privacy" aria-labelledby="privacy-title">
+    <div class="sec-head center reveal">
+      <h2 class="sec-title" id="privacy-title">Your downloads stay yours</h2>
+      <p class="sec-lead">What the Windows and Android apps do with your data, which is very little.</p>
+    </div>
+    <div class="privacy-grid reveal">
+      <div class="privacy-item glass"><span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#device"/></svg></span><div><b>Runs on your device</b><p>Links and files go straight between your device and the site you download from.</p></div></div>
+      <div class="privacy-item glass"><span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#ban"/></svg></span><div><b>No account</b><p>There is no sign-up and no sign-in in the apps.</p></div></div>
+      <div class="privacy-item glass"><span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#history"/></svg></span><div><b>History stays here</b><p>Your history and settings are saved on your device and nowhere else.</p></div></div>
+      <div class="privacy-item glass"><span class="f-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#lock"/></svg></span><div><b>Locked to the app</b><p>On Windows the downloader listens only on your own computer and needs a private key that changes every time the app starts.</p></div></div>
+    </div>
+    <p class="sec-lead reveal" style="text-align:center;max-width:40rem;margin:1.8rem auto 0;font-size:.95rem">This website has no ads, no cookies and no analytics. The download buttons ask GitHub for the newest version.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="faq-split">
+      <div class="sec-head reveal">
+        <h2 class="sec-title" id="faq-title">Questions people ask</h2>
+        <p class="sec-lead">More in the <a href="docs.html">docs</a>.</p>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Which sites does VidAud work with?</summary><div class="ans"><p>YouTube and Instagram have their own pages. The Others page handles Facebook, TikTok, X, Vimeo and over a thousand more sites. Any site reads pages that have a video, and direct links ending in .mp4 or .m3u8.</p></div></details>
+        <details><summary>Do I need to set up a server?</summary><div class="ans"><p>Not for the Windows and Android apps: the downloader runs inside the app. Only the web version needs a download server.</p></div></details>
+        <details><summary>Why does Windows say "Windows protected your PC"?</summary><div class="ans"><p>The installer is not code-signed yet, so Windows does not know it. Choose <b>More info</b>, then <b>Run anyway</b>.</p></div></details>
+        <details><summary>Where are my files saved?</summary><div class="ans"><p>On Windows, in <code class="k">Downloads\VidAud</code>. On Android, videos go to <code class="k">Movies/VidAud</code> and audio to <code class="k">Music/VidAud</code>, so they show up in your gallery and music apps.</p></div></details>
+        <details><summary>Do scheduled downloads run when the app is closed?</summary><div class="ans"><p>No. VidAud starts a scheduled download at its time only while the app is open. If it was closed, the item shows as Missed and waits for you under Queue, Scheduled. On Android you also get a reminder when one is due.</p></div></details>
+        <details><summary>Can I download private videos?</summary><div class="ans"><p>No. Private, members-only and sign-in-only videos can't be downloaded, and age-restricted videos need a signed-in account, which VidAud does not use.</p></div></details>
+        <details><summary>A link will not load. What can I do?</summary><div class="ans"><p>Sites change often and sometimes refuse requests. The apps update yt-dlp every 12 hours while you are online, so try again later. If it keeps failing, <a href="report.html">send a report</a> with the link.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="sec" aria-label="Report a problem or suggest something">
+    <div class="split-cta reveal">
+      <div class="cta-panel"><h2>Found a bug?</h2><p>Tell us what happened and which link it was. The form writes the report for you.</p><a class="btn" href="report.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#bug"/></svg>Report a bug</a></div>
+      <div class="cta-panel"><h2>Missing something?</h2><p>Suggest a feature or a site you would like VidAud to handle better.</p><a class="btn btn-ghost" href="report.html?type=feature"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#bulb"/></svg>Suggest a feature</a></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="sec" aria-labelledby="cta-title">
+    <div class="cta-panel reveal">
+      <h2 id="cta-title">Get <span class="wordmark"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></span> and see the size first.</h2>
+      <p>For Windows and Android. It runs on your device, so there is nothing to host.</p>
+      <div class="btn-group" data-primary-os>
+        <a class="btn btn-lg" data-dl="windows" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#monitor"/></svg>Download for Windows</a>
+        <a class="btn btn-lg btn-ghost" data-dl="android" href="get.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#phone"/></svg>Download for Android</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html" aria-label="VidAud home"><span class="wm-vid">Vid</span><span class="wm-aud">Aud</span></a>
+        <p>Download videos and audio, and see the size before you start.</p>
+        <div class="byks"><img src="img/ks.png" alt="" width="30" height="30"><span><b>By KS</b><span>Kaviru Sadil</span></span></div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div class="fl-col"><b>VidAud</b><a href="index.html">Home</a><a href="features.html">Features</a><a href="get.html">Get VidAud</a></div>
+        <div class="fl-col"><b>Help</b><a href="docs.html">Docs</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="report.html">Report a bug</a></div>
+        <div class="fl-col"><b>Links</b><a href="https://vidaud.pages.dev/" target="_blank" rel="noopener">Web app</a><a href="https://github.com/ksdev-67/Vid-Aud-dl_Downloads/releases" target="_blank" rel="noopener">All releases</a><a href="https://github.com/ksdev-67/Vid-Aud-dl_Downloads/issues" target="_blank" rel="noopener">Issues on GitHub</a></div>
+      </nav>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="footer-legal"><b>Use it responsibly.</b> VidAud is a general-purpose tool for saving media. You are responsible for following the law, the terms of the websites you use and the rights of the people who made the videos. Save what you have the right to save, such as your own uploads, free-to-download media and files you are allowed to keep for personal use.</p>
+    <p class="footer-copy">&copy; 2026 KS. VidAud is made by Kaviru Sadil. YouTube, Instagram and the other names on this site belong to their owners; VidAud is not affiliated with them.</p>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
