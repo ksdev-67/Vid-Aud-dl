@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vidaud-official.pages.dev/sitemap.xml
+Sitemap: https://vidaud.pages.dev/sitemap.xml

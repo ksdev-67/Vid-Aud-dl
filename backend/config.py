@@ -47,7 +47,7 @@ ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
         "ALLOWED_ORIGINS",
-        "https://vidaud.web.app,https://vidaud.firebaseapp.com,https://vidaud.pages.dev,"
+        "https://vidaud.web.app,https://vidaud.firebaseapp.com,https://vidaud-dl.pages.dev,"
         "http://localhost:5000,http://127.0.0.1:5000,http://localhost:5173",
     ).split(",")
     if o.strip()

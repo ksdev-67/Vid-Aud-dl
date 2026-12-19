@@ -5,7 +5,8 @@ Download videos and audio from YouTube, Instagram and over a thousand other site
 By KS. Developer and owner: Kaviru Sadil.
 
 ```
-public/    the website / PWA (static files, no build step) -> Firebase Hosting
+public/    the web app / PWA (static files, no build step) -> vidaud-dl.pages.dev
+website/   the official website (built from website-src/)  -> vidaud.pages.dev
 backend/   the download server (Python, yt-dlp, ffmpeg)    -> any Docker host
 dev/       a demo server with fake data, for trying the UI without yt-dlp
 ```
@@ -43,7 +44,7 @@ In the [Firebase console](https://console.firebase.google.com/):
 
 1. **Build → Authentication → Sign-in method → Anonymous → Enable.**
 2. **Build → Firestore Database → Create database** (any region).
-3. Add your site to **Authentication → Settings → Authorized domains** if you use another address (`vidaud.web.app` is added for you). For the Cloudflare Pages site, add `vidaud.pages.dev`.
+3. Add your site to **Authentication → Settings → Authorized domains** if you use another address (`vidaud.web.app` is added for you). For the Cloudflare Pages web app, add `vidaud-dl.pages.dev`.
 
 Until Anonymous sign-in is enabled, the server (which requires sign-in by default) rejects requests, and the app shows a message saying what to switch on. If Firestore is missing, history is kept in the browser instead, and **Settings → Account** says why. For a quick test you can run the server with `REQUIRE_AUTH=0`.
 
@@ -60,13 +61,15 @@ firebase deploy --only hosting:vidaud
 
 | Setting | Value |
 |---|---|
-| Project name | `vidaud` (gives `vidaud.pages.dev`) |
+| Project name | `vidaud-dl` (gives `vidaud-dl.pages.dev`) |
 | Production branch | `main` |
 | Framework preset | None |
 | Build command | *(leave empty)* |
 | Build output directory | `public` |
 
-Then add `vidaud.pages.dev` to Firebase **Authorized domains** (step 3). The site is plain files, so there is nothing to build.
+Then add `vidaud-dl.pages.dev` to Firebase **Authorized domains** (step 3). The web app is plain files, so there is nothing to build.
+
+**The official website** is a second Cloudflare Pages project in the same repository: project name `vidaud` (gives `vidaud.pages.dev`), build command empty, build output directory `website`. Its pages are written in `website-src/pages/` and built with `python3 scripts/build_website.py`; commit the result in `website/`. The addresses of the site and the web app are the two lines at the top of that script.
 
 **Firestore rules.** `firestore.rules` lets each person read and write only their own data. If `ks-anymouse` has no other rules, publish it as it is (`firebase deploy --only firestore:rules`). If the project already has rules, **do not deploy this file, because it replaces them**. Paste the two `match /users/...` blocks from it into your existing rules, inside `match /databases/{database}/documents { ... }`, and leave out the final `match /{document=**}` block.
 

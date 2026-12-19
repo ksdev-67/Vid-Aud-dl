@@ -2,7 +2,7 @@
 .docs-top { padding-top: calc(var(--nav-h) + 1rem); display: flex; gap: .6rem; align-items: center; }
 .docs-search-btn, .docs-menu-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border-radius: var(--r); border: 1px solid var(--glass-border); background: var(--glass); color: var(--ink-2); font: 500 .92rem var(--font); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color .15s, color .15s; }
 .docs-search-btn { flex: 1; max-width: 26rem; }
-.docs-search-btn:hover, .docs-menu-btn:hover { border-color: var(--accent-line); color: var(--ink); }
+@media (hover: hover) { .docs-search-btn:hover, .docs-menu-btn:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); } }
 .docs-search-btn kbd { margin-left: auto; font: 500 .72rem var(--mono); padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-3); }
 .docs-menu-btn { display: none; }
 .docs-menu-btn svg, .docs-search-btn svg { width: 18px; height: 18px; }
@@ -32,7 +32,7 @@
 .doc pre { position: relative; margin: 0 0 1.1rem; padding: 1rem 3.4rem 1rem 1.1rem; border-radius: var(--r); background: var(--glass-code); border: 1px solid var(--glass-border); overflow-x: auto; max-width: 44rem; }
 .doc pre code { padding: 0; border: 0; background: none; font-size: .88rem; word-break: normal; white-space: pre; }
 .copy-btn { position: absolute; top: .55rem; right: .55rem; padding: .25rem .6rem; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--ink-2); font: 500 .76rem var(--font); cursor: pointer; }
-.copy-btn:hover { color: var(--ink); border-color: var(--accent-line); }
+@media (hover: hover) { .copy-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 30%, transparent); } }
 .doc table { width: 100%; max-width: 46rem; border-collapse: separate; border-spacing: 0; margin: 0 0 1.2rem; font-size: .93rem; border: 1px solid var(--glass-border); border-radius: var(--r); overflow: hidden; background: var(--glass); display: block; overflow-x: auto; }
 .doc th, .doc td { text-align: left; padding: .7rem .95rem; vertical-align: top; border-bottom: 1px solid var(--line); }
 .doc thead th { font-size: .8rem; font-weight: 700; color: var(--ink-3); background: rgba(120, 150, 255, .07); white-space: nowrap; }

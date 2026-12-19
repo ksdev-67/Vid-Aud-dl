@@ -25,8 +25,8 @@ SRC = ROOT / "website-src" / "pages"
 OUT = ROOT / "website"
 
 # The address of the official site (used in links, the sitemap and social cards).
-SITE = "https://vidaud-official.pages.dev"
-WEB_APP = "https://vidaud.pages.dev/"
+SITE = "https://vidaud.pages.dev"
+WEB_APP = "https://vidaud-dl.pages.dev/"
 DOWNLOADS = "https://github.com/ksdev-67/Vid-Aud-dl_Downloads"
 
 NAV = [("home", "index.html", "Home"), ("features", "features.html", "Features"), ("get", "get.html", "Get VidAud"),

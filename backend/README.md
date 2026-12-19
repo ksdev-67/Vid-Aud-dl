@@ -45,7 +45,7 @@ Sizes marked `estimated` are worked out from the bitrate and duration when a sit
 | --- | --- | --- |
 | `REQUIRE_AUTH` | `1` | Require a valid Firebase ID token on every call. |
 | `FIREBASE_PROJECT_ID` | `ks-anymouse` | Project that issues the tokens. |
-| `ALLOWED_ORIGINS` | `vidaud.web.app`, `vidaud.firebaseapp.com`, `vidaud.pages.dev`, localhost | Comma-separated sites allowed to call the API. Use `*` for an Android or desktop wrapper. |
+| `ALLOWED_ORIGINS` | `vidaud.web.app`, `vidaud.firebaseapp.com`, `vidaud-dl.pages.dev`, localhost | Comma-separated sites allowed to call the API. Use `*` for an Android or desktop wrapper. |
 | `SECRET_KEY` | random per start | Signs file and thumbnail links. Set it if you run more than one instance. |
 | `MAX_CONCURRENT_JOBS` | `2` | Downloads running at once on this server. |
 | `MAX_ACTIVE_JOBS_PER_USER` | `6` | Queued plus running jobs per person. |
