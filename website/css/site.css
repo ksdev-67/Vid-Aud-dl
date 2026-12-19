@@ -467,3 +467,8 @@ svg.ic { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke
 a, button, summary, label, [role="tab"], [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .btn, button, summary, [role="tab"], [role="button"], .brand, .nav-links a, .mobile-menu a, .announce, .thumb, .cat-nav a, .fl-col a, .byks, img { -webkit-user-select: none; user-select: none; }
 img { -webkit-user-drag: none; }
+
+/* cards lift and tilt on hover (the motion itself is driven by site.js); the shadow is neutral */
+@media (hover: hover) and (pointer: fine) {
+  :is(.feature, .card.glass, .privacy-item, .platform-tile, .method, .cl-card, .gt-card):hover { box-shadow: var(--glass-hi), 0 28px 50px -28px rgba(0, 0, 0, .55); }
+}

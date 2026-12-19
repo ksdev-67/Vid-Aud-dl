@@ -76,6 +76,8 @@ def head(title: str, desc: str, page: str, extra: str = "") -> str:
 def nav(current: str) -> str:
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for k, h, t in NAV)
+    # the "Get VidAud" button is left out on the Get VidAud page itself
+    get_btn = "" if current == "get" else f'<a class="btn btn-sm" href="get.html">{icon("download")}Get VidAud</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <div class="grid-tex" aria-hidden="true"></div>
 <header class="site-nav" id="siteNav">
@@ -88,7 +90,7 @@ def nav(current: str) -> str:
       </a>
       <nav class="nav-links" aria-label="Main">{links}</nav>
       <div class="nav-actions">
-        <a class="btn btn-sm" href="get.html">{icon("download")}Get VidAud</a>
+        {get_btn}
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">{icon("menu")}</button>
       </div>
     </div>

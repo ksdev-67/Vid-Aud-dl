@@ -28,6 +28,55 @@ if (nav) {
   paint();
 }
 
+// ---- cards: glide up and tilt gently towards the cursor (mouse only, same easing as the menu bar)
+if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const SEL = ".feature, .card.glass, .privacy-item, .platform-tile, .method, .cl-card, .gt-card";
+  const cards = new Map(); // element -> { x, y, h (current), tx, ty, th (target) }
+  let current = null, raf = 0, last = 0;
+  const rest = (el) => { el.style.transform = ""; el.style.transition = ""; el.style.willChange = ""; cards.delete(el); };
+  const frame = (now) => {
+    const dt = Math.min(64, now - last || 16);
+    last = now;
+    const k = 1 - Math.exp(-dt / 110);
+    for (const [el, s] of cards) {
+      s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k; s.h += (s.th - s.h) * k;
+      if (s.th === 0 && s.h < 0.003) { rest(el); continue; }
+      const m = s.max * s.h;
+      el.style.transform = `perspective(1100px) translate3d(0, ${(-5 * s.h).toFixed(2)}px, 0) rotateX(${(-s.y * m).toFixed(3)}deg) rotateY(${(s.x * m).toFixed(3)}deg) scale(${(1 + 0.012 * s.h).toFixed(4)})`;
+    }
+    raf = cards.size ? requestAnimationFrame(frame) : 0;
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const leave = () => { if (current) { const s = cards.get(current); if (s) s.th = 0; current = null; wake(); } };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.target instanceof Element ? e.target.closest(SEL) : null;
+    if (el !== current) {
+      leave();
+      current = el;
+      if (el) {
+        let s = cards.get(el);
+        if (!s) {
+          s = { x: 0, y: 0, h: 0, tx: 0, ty: 0, th: 1, max: 4 };
+          cards.set(el, s);
+          el.style.transition = "opacity .6s, background-color .2s, border-color .2s, box-shadow .3s"; // no CSS transition on transform: the loop eases it
+          el.style.willChange = "transform";
+        }
+        s.th = 1;
+      }
+    }
+    if (el) {
+      const r = el.getBoundingClientRect(), s = cards.get(el);
+      s.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      s.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      s.max = Math.max(1.2, Math.min(5, 1800 / r.width));
+      wake();
+    }
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", leave);
+  addEventListener("blur", leave);
+}
+
 // ---- phone menu
 const btn = document.getElementById("menuBtn");
 const menu = document.getElementById("mobileMenu");
